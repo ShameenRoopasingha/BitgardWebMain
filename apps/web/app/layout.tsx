@@ -17,6 +17,8 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import GradualBlur from "@/components/ui/GradualBlur";
 import DarkVeil from "@/components/backgrounds/DarkVeil";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { createOrganizationSchema, createWebsiteSchema, getSiteUrl } from "@/lib/seo";
 import "./globals.css";
 
 export const dynamic = "force-dynamic";
@@ -50,41 +52,53 @@ const geistMono = localFont({
 // SEO Metadata Configuration
 // -----------------------------------------------------------------------------
 
+const siteUrl = getSiteUrl();
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Bitgard | Dreams Forged in Code",
     template: "%s | Bitgard",
   },
   description:
-    "Bitgard is a leading software development company specializing in SaaS products including POS & IMS systems, Tax Filing solutions, custom websites, and mobile applications. Transform your business with our innovative solutions.",
+    "Bitgard builds commercial desktop and cloud SaaS software including Vigil Tour Management & Fleet OS, Bitgard POS & Inventory Management, and HRM systems for Sri Lanka and global businesses.",
   keywords: [
-    "software development",
-    "SaaS products",
-    "POS systems",
-    "inventory management",
-    "tax filing software",
-    "web development",
-    "mobile apps",
     "Bitgard",
+    "Vigil tour management software",
+    "fleet management software Sri Lanka",
+    "tour operator software",
+    "POS software Sri Lanka",
+    "inventory management software",
+    "offline-first desktop SaaS",
+    "HRM payroll software",
   ],
-  authors: [{ name: "Bitgard", url: "https://bitgard.com" }],
+  authors: [{ name: "Bitgard", url: siteUrl }],
   creator: "Bitgard",
   publisher: "Bitgard",
+  alternates: {
+    canonical: "/",
+  },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://bitgard.com",
+    url: siteUrl,
     siteName: "Bitgard",
     title: "Bitgard | Dreams Forged in Code",
     description:
-      "Transform your business with innovative SaaS solutions from Bitgard.",
+      "Commercial SaaS and offline-first desktop suites: Vigil Tour & Fleet OS, Bitgard POS + Inventory, and Enterprise HRM.",
     images: [
       {
-        url: "/og-image.png",
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
         alt: "Bitgard - Dreams Forged in Code",
@@ -95,13 +109,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Bitgard | Dreams Forged in Code",
     description:
-      "Transform your business with innovative SaaS solutions from Bitgard.",
-    images: ["/og-image.png"],
-  },
-  icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon-16x16.png",
-    apple: "/apple-touch-icon.png",
+      "Commercial SaaS and offline-first desktop suites: Vigil Tour & Fleet OS, Bitgard POS + Inventory, and Enterprise HRM.",
+    images: ["/twitter-image"],
   },
 };
 
@@ -138,6 +147,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       suppressHydrationWarning
     >
       <body>
+        <JsonLd data={[createOrganizationSchema(), createWebsiteSchema()]} />
         <ReduxProvider>
           <LenisProvider>
             {/* Skip to main content link for accessibility */}

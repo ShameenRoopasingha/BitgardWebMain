@@ -22,66 +22,28 @@ import { HomepageBenefits } from "@/components/sections/HomepageBenefits";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { HomepageFaq } from "@/components/sections/HomepageFaq";
 import { HomepageCta } from "@/components/sections/HomepageCta";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { HOMEPAGE_FAQS } from "@/lib/faq-data";
+import {
+  createFaqSchema,
+  createPosSoftwareSchema,
+  createVigilSoftwareSchema,
+} from "@/lib/seo";
 
 export default function Home() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "Vigil Tour Management & Fleet OS",
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Windows 10, Windows 11, macOS, Linux",
-        "description": "Commercial tour operations and fleet management desktop suite with live GPS telematics and precision invoicing.",
-        "offers": {
-          "@type": "Offer",
-          "price": "21",
-          "priceCurrency": "USD"
-        }
-      },
-      {
-        "@type": "SoftwareApplication",
-        "name": "Bitgard POS & Inventory Management",
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Windows 10, Windows 11, macOS, Linux, Web",
-        "description": "High-throughput point of sale and batch inventory tracking suite with sub-second barcode checkout and multi-store cloud sync.",
-        "offers": {
-          "@type": "Offer",
-          "price": "29",
-          "priceCurrency": "USD"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Do you offer a free trial or demo version?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Bitgard provides commercial, enterprise grade software with dedicated local infrastructure, instant cryptographic license provisioning, and guaranteed uptime. You can subscribe month to month with no long term lock in and cancel at any time."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can the software work completely offline?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Both Vigil and Bitgard POS are engineered as native desktop applications with local SQLite database storage. You can continue billing, scanning items, and registering driver duties even during complete internet blackouts."
-            }
-          }
-        ]
-      }
-    ]
+      createVigilSoftwareSchema(),
+      createPosSoftwareSchema(),
+      createFaqSchema(HOMEPAGE_FAQS),
+    ],
   };
 
   return (
     <div className="bg-[#000000] text-foreground min-h-screen font-sans selection:bg-primary selection:text-white">
-      {/* Structured Data for SEO / AEO */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      {/* Structured Data for SEO / AEO / GEO */}
+      <JsonLd data={jsonLd} />
 
       {/* 1. Above the fold: Hero Section & Product Showcase Mockup */}
       <HomepageHero />

@@ -2,44 +2,11 @@
 
 import React, { useState } from "react";
 import { ChevronDown, HelpCircle } from "lucide-react";
+import { HOMEPAGE_FAQS } from "@/lib/faq-data";
 
 export function HomepageFaq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-
-  const faqs = [
-    {
-      q: "Do you offer a free trial or demo version?",
-      a: "No. Bitgard provides commercial, enterprise grade software with dedicated local infrastructure, instant cryptographic license provisioning, and guaranteed uptime. You can subscribe month to month with no long term lock in and cancel at any time."
-    },
-    {
-      q: "Can the software work completely offline?",
-      a: "Yes. Both Vigil and Bitgard POS are engineered as native desktop applications with local SQLite database storage. You can continue billing, scanning items, and registering driver duties even during complete internet blackouts. All data synchronizes seamlessly when connectivity resumes."
-    },
-    {
-      q: "What hardware does Bitgard POS support?",
-      a: "Bitgard POS works with standard USB and network thermal receipt printers (ESC/POS), barcode scanners, cash drawers, customer displays, and touchscreen Windows terminals."
-    },
-    {
-      q: "How is licensing activated after purchase?",
-      a: "Upon completing subscription checkout via our secure payment gateway, your unique software license key is generated immediately and sent via email alongside direct desktop installer download links."
-    },
-    {
-      q: "Can I manage multiple stores or fleet hubs?",
-      a: "Yes. Our Business and Enterprise tiers support multi location inventory transfers, centralized financial analytics, and distributed fleet dispatch across multiple branch depots."
-    },
-    {
-      q: "What are the computer system requirements?",
-      a: "Our desktop applications are lightweight and run smoothly on modern 64 bit Windows (Windows 10 or 11), macOS, or Linux computers with a minimum of 4 GB RAM."
-    },
-    {
-      q: "How do I manage or cancel my subscription?",
-      a: "You have access to a self service customer billing portal where you can upgrade, downgrade, or cancel your active subscription at any time with zero termination fees or penalties."
-    },
-    {
-      q: "Do you provide technical support and software updates?",
-      a: "Yes. All active subscriptions include regular software updates, security patches, new feature additions, and direct priority technical support."
-    }
-  ];
+  const faqs = HOMEPAGE_FAQS;
 
   return (
     <section id="faq" className="py-24 md:py-32 bg-[#000000] border-b border-white/10 relative">

@@ -1,0 +1,249 @@
+import type { Metadata } from "next";
+import type { FaqItem } from "./faq-data";
+
+export function getSiteUrl(): string {
+  const raw = process.env.NEXT_PUBLIC_WEB_URL?.trim();
+  if (!raw) {
+    return "https://bitgard.tech";
+  }
+  const normalized = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+  return normalized.replace(/\/+$/, "");
+}
+
+export interface PageSeoInput {
+  title: string;
+  description: string;
+  path: string;
+  keywords?: string[];
+  noIndex?: boolean;
+  type?: "website" | "article";
+}
+
+export function buildPageMetadata({
+  title,
+  description,
+  path,
+  keywords,
+  noIndex = false,
+  type = "website",
+}: PageSeoInput): Metadata {
+  const siteUrl = getSiteUrl();
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  const canonicalUrl = `${siteUrl}${normalizedPath === "/" ? "" : normalizedPath}`;
+
+  return {
+    title,
+    description,
+    keywords,
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    robots: noIndex
+      ? { index: false, follow: false }
+      : { index: true, follow: true },
+    openGraph: {
+      type,
+      locale: "en_US",
+      url: canonicalUrl,
+      siteName: "Bitgard",
+      title: `${title} | Bitgard`,
+      description,
+      images: [
+        {
+          url: "/opengraph-image",
+          width: 1200,
+          height: 630,
+          alt: `${title} — Bitgard`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | Bitgard`,
+      description,
+      images: ["/twitter-image"],
+    },
+  };
+}
+
+export function createOrganizationSchema() {
+  const siteUrl = getSiteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${siteUrl}/#organization`,
+    name: "Bitgard",
+    url: siteUrl,
+    logo: `${siteUrl}/logo.png`,
+    description:
+      "Commercial business operating systems including Vigil Tour Management & Fleet OS, Bitgard POS & Inventory Management, and HRM software for Sri Lanka and global teams.",
+    areaServed: [
+      { "@type": "Country", name: "Sri Lanka" },
+      { "@type": "Place", name: "Worldwide" },
+    ],
+    knowsAbout: [
+      "Tour Management Software",
+      "Fleet Management & GPS Telematics",
+      "Point of Sale (POS) Systems",
+      "Inventory Management Software",
+      "Human Resource Management (HRM)",
+      "Offline-First Desktop SaaS",
+    ],
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      url: `${siteUrl}/contact`,
+      availableLanguage: ["English"],
+    },
+  };
+}
+
+export function createWebsiteSchema() {
+  const siteUrl = getSiteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteUrl}/#website`,
+    url: siteUrl,
+    name: "Bitgard",
+    description: "Dreams Forged in Code — Commercial SaaS & Desktop Software Suite",
+    publisher: { "@id": `${siteUrl}/#organization` },
+  };
+}
+
+export function createBreadcrumbSchema(items: Array<{ name: string; path: string }>) {
+  const siteUrl = getSiteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.name,
+      item: `${siteUrl}${item.path === "/" ? "" : item.path}`,
+    })),
+  };
+}
+
+export function createFaqSchema(faqs: FaqItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.a,
+      },
+    })),
+  };
+}
+
+export function createVigilSoftwareSchema() {
+  const siteUrl = getSiteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": `${siteUrl}/products/vigil#software`,
+    name: "Vigil Tour Management & Fleet OS",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Windows 10, Windows 11, macOS, Linux, Web",
+    url: `${siteUrl}/products/vigil`,
+    description:
+      "Commercial tour operations, chauffeur dispatch, precision billing, itinerary builder, and live GPS fleet telematics software for travel agencies and vehicle rental companies.",
+    featureList: [
+      "Tour itinerary & quotation builder",
+      "Live driver GPS telematics & radar",
+      "Vehicle utilization, maintenance & swap logs",
+      "Multi-currency precision invoicing",
+      "Offline-capable Windows desktop suite with cloud sync",
+      "Metered extra-vehicle scaling per tier",
+    ],
+    areaServed: [
+      { "@type": "Country", name: "Sri Lanka" },
+      { "@type": "Place", name: "Worldwide" },
+    ],
+    publisher: { "@id": `${siteUrl}/#organization` },
+    offers: {
+      "@type": "AggregateOffer",
+      lowPrice: "17.50",
+      highPrice: "117",
+      priceCurrency: "USD",
+      offerCount: 3,
+      offers: [
+        {
+          "@type": "Offer",
+          name: "Vigil Starter (Up to 10 Vehicles)",
+          price: "21",
+          priceCurrency: "USD",
+          url: `${siteUrl}/checkout/vigil?tier=starter`,
+        },
+        {
+          "@type": "Offer",
+          name: "Vigil Professional (Up to 25 Vehicles)",
+          price: "45",
+          priceCurrency: "USD",
+          url: `${siteUrl}/checkout/vigil?tier=professional`,
+        },
+        {
+          "@type": "Offer",
+          name: "Vigil Enterprise (Up to 75 Vehicles)",
+          price: "117",
+          priceCurrency: "USD",
+          url: `${siteUrl}/checkout/vigil?tier=enterprise`,
+        },
+      ],
+    },
+  };
+}
+
+export function createPosSoftwareSchema() {
+  const siteUrl = getSiteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": `${siteUrl}/products/pos#software`,
+    name: "Bitgard POS & Inventory Management",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Windows 10, Windows 11, macOS, Linux, Web",
+    url: `${siteUrl}/products/pos`,
+    description:
+      "High-throughput point of sale and batch inventory management platform with offline SQLite resilience, thermal ESC/POS printing, and multi-store real-time cloud sync.",
+    areaServed: [
+      { "@type": "Country", name: "Sri Lanka" },
+      { "@type": "Place", name: "Worldwide" },
+    ],
+    publisher: { "@id": `${siteUrl}/#organization` },
+    offers: {
+      "@type": "AggregateOffer",
+      lowPrice: "24",
+      highPrice: "199",
+      priceCurrency: "USD",
+      offerCount: 3,
+    },
+  };
+}
+
+export function createHrmSoftwareSchema() {
+  const siteUrl = getSiteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": `${siteUrl}/products/hrm#software`,
+    name: "Bitgard HRM System",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web, Windows, macOS",
+    url: `${siteUrl}/products/hrm`,
+    description:
+      "End-to-end human resource management platform for attendance tracking, automated payroll processing, leave management, and recruitment.",
+    publisher: { "@id": `${siteUrl}/#organization` },
+    offers: {
+      "@type": "AggregateOffer",
+      lowPrice: "1.60",
+      highPrice: "8",
+      priceCurrency: "USD",
+      offerCount: 3,
+    },
+  };
+}

@@ -23,11 +23,11 @@ const DEFAULT_MSI_URL =
 function resolveVigilBaseUrl(): string {
   const syncUrl =
     process.env.VIGIL_SYNC_URL?.trim() ||
-    'https://vigil-pos.vercel.app/api/bitgard/subscription-sync';
+    'https://vigil.bitgard.tech/api/bitgard/subscription-sync';
   try {
     return new URL(syncUrl).origin;
   } catch {
-    return 'https://vigil-pos.vercel.app';
+    return 'https://vigil.bitgard.tech';
   }
 }
 

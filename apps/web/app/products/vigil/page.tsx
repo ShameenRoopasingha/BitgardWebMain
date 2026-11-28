@@ -40,7 +40,7 @@ const VIGIL_EXE_URL =
 const VIGIL_MSI_URL =
   process.env.NEXT_PUBLIC_VIGIL_WINDOWS_MSI_URL ||
   "https://zrlsaiygvlgaizedpbdr.supabase.co/storage/v1/object/public/bitgard-releases/vigil/Vigil-Setup-v0.1.0-x64.msi";
-const VIGIL_PORTAL_BASE = "https://vigil-pos.vercel.app";
+const VIGIL_PORTAL_BASE = "https://vigil.bitgard.tech";
 
 interface SessionVerifyState {
   loading: boolean;

@@ -7,11 +7,11 @@ export const dynamic = "force-dynamic";
 function resolveVigilOrigin(): string {
   const raw =
     process.env.VIGIL_SYNC_URL?.trim() ||
-    "https://vigil-pos.vercel.app/api/bitgard/subscription-sync";
+    "https://vigil.bitgard.tech/api/bitgard/subscription-sync";
   try {
     return new URL(raw).origin;
   } catch {
-    return "https://vigil-pos.vercel.app";
+    return "https://vigil.bitgard.tech";
   }
 }
 
