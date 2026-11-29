@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ShieldCheck,
   Lock,
@@ -11,6 +11,7 @@ import {
   Loader2,
   Eye,
   EyeOff,
+  MailCheck,
 } from 'lucide-react';
 
 interface DodoCheckoutProps {
@@ -38,12 +39,122 @@ export function DodoCheckout({
   const [address, setAddress] = useState('');
   const [country, setCountry] = useState('LK');
   const [error, setError] = useState<string | null>(null);
+
+  // Pre-checkout email OTP verification state
+  const [otpSent, setOtpSent] = useState(false);
+  const [otpSending, setOtpSending] = useState(false);
+  const [otpCode, setOtpCode] = useState('');
+  const [otpVerifying, setOtpVerifying] = useState(false);
+  const [otpNotice, setOtpNotice] = useState<string | null>(null);
+  const [resendCooldown, setResendCooldown] = useState(0);
+  const [verifiedEmail, setVerifiedEmail] = useState<string | null>(null);
+  const [emailVerificationToken, setEmailVerificationToken] = useState<string | null>(null);
+
+  const normalizedEmail = email.trim().toLowerCase();
+  const isEmailVerified = Boolean(emailVerificationToken && verifiedEmail === normalizedEmail);
   const isAnnual = billingCycle === 'ANNUAL';
   const passwordsMismatch = Boolean(confirmPassword && password !== confirmPassword);
+
+  useEffect(() => {
+    if (resendCooldown <= 0) return;
+    const timer = setTimeout(() => setResendCooldown((prev) => prev - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [resendCooldown]);
+
+  const handleEmailChange = (nextEmail: string) => {
+    setEmail(nextEmail);
+    if (verifiedEmail && nextEmail.trim().toLowerCase() !== verifiedEmail) {
+      setVerifiedEmail(null);
+      setEmailVerificationToken(null);
+      setOtpSent(false);
+      setOtpCode('');
+      setOtpNotice(null);
+    }
+  };
+
+  const handleSendOtp = async () => {
+    setError(null);
+    setOtpNotice(null);
+
+    if (!normalizedEmail || !normalizedEmail.includes('@')) {
+      setError('Please enter a valid business email address first.');
+      return;
+    }
+
+    setOtpSending(true);
+    try {
+      const res = await fetch('/api/dodo/email-otp/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: normalizedEmail,
+          companyName,
+          contactName,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        setError(data.error || 'Could not send verification code.');
+        return;
+      }
+
+      setOtpSent(true);
+      setResendCooldown(60);
+      setOtpNotice(
+        data.devOtpCode
+          ? `Dev code: ${data.devOtpCode} (also logged on server)`
+          : `6-digit code sent to ${normalizedEmail}. Check your inbox.`
+      );
+    } catch {
+      setError('Network error while sending verification code.');
+    } finally {
+      setOtpSending(false);
+    }
+  };
+
+  const handleVerifyOtp = async () => {
+    setError(null);
+    const cleaned = otpCode.replace(/\D/g, '').slice(0, 6);
+    if (cleaned.length !== 6) {
+      setError('Please enter the 6-digit verification code from your email.');
+      return;
+    }
+
+    setOtpVerifying(true);
+    try {
+      const res = await fetch('/api/dodo/email-otp/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: normalizedEmail,
+          otpCode: cleaned,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success || !data.verificationToken) {
+        setError(data.error || 'Verification failed. Please check the code and try again.');
+        return;
+      }
+
+      setVerifiedEmail(normalizedEmail);
+      setEmailVerificationToken(data.verificationToken);
+      setOtpSent(false);
+      setOtpNotice(null);
+    } catch {
+      setError('Network error while verifying code.');
+    } finally {
+      setOtpVerifying(false);
+    }
+  };
 
   const handleCheckout = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+
+    if (!isEmailVerified || !emailVerificationToken) {
+      setError('Please verify your business email with the 6-digit code before proceeding to payment.');
+      return;
+    }
 
     if (password.length < 8) {
       setError('Password must be at least 8 characters long.');
@@ -64,7 +175,8 @@ export function DodoCheckout({
         body: JSON.stringify({
           planName,
           billingCycle,
-          email,
+          email: normalizedEmail,
+          emailVerificationToken,
           password,
           confirmPassword,
           companyName,
@@ -222,18 +334,71 @@ export function DodoCheckout({
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-neutral-300 mb-1.5">
-              Login Username (Business Email) <span className="text-primary">*</span>
-            </label>
-            <input
-              required
-              type="email"
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full bg-black/70 border border-white/15 focus:border-primary focus:ring-1 focus:ring-primary rounded-xl px-4 py-3 text-white placeholder-neutral-600 text-sm transition-all outline-none"
-              placeholder="operations@skylinetours.com"
-            />
+            <div className="flex items-center justify-between mb-1.5">
+              <label className="block text-xs font-medium text-neutral-300">
+                Login Username (Business Email) <span className="text-primary">*</span>
+              </label>
+              {isEmailVerified && (
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-400">
+                  <MailCheck className="w-3.5 h-3.5" />
+                  Verified
+                </span>
+              )}
+            </div>
+            <div className="flex gap-2">
+              <input
+                required
+                type="email"
+                autoComplete="email"
+                value={email}
+                onChange={(e) => handleEmailChange(e.target.value)}
+                className="flex-1 bg-black/70 border border-white/15 focus:border-primary focus:ring-1 focus:ring-primary rounded-xl px-4 py-3 text-white placeholder-neutral-600 text-sm transition-all outline-none"
+                placeholder="operations@skylinetours.com"
+              />
+              {!isEmailVerified && (
+                <button
+                  type="button"
+                  onClick={handleSendOtp}
+                  disabled={otpSending || resendCooldown > 0 || !normalizedEmail}
+                  className="shrink-0 px-4 py-3 rounded-xl bg-white/10 hover:bg-primary hover:text-white disabled:opacity-50 border border-white/15 text-xs font-semibold text-white transition-all whitespace-nowrap cursor-pointer"
+                >
+                  {otpSending
+                    ? 'Sending...'
+                    : resendCooldown > 0
+                    ? `Resend (${resendCooldown}s)`
+                    : otpSent
+                    ? 'Resend Code'
+                    : 'Verify Email'}
+                </button>
+              )}
+            </div>
+
+            {otpSent && !isEmailVerified && (
+              <div className="mt-2.5 p-3 rounded-xl bg-black/60 border border-primary/30 space-y-2">
+                {otpNotice && (
+                  <p className="text-[11px] text-neutral-300">{otpNotice}</p>
+                )}
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={6}
+                    value={otpCode}
+                    onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                    placeholder="Enter 6-digit code"
+                    className="flex-1 bg-black/80 border border-white/15 focus:border-primary focus:ring-1 focus:ring-primary rounded-lg px-3 py-2 text-white font-mono tracking-widest text-sm outline-none"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleVerifyOtp}
+                    disabled={otpVerifying || otpCode.length !== 6}
+                    className="px-4 py-2 rounded-lg bg-primary hover:bg-primary-600 disabled:opacity-50 text-white text-xs font-bold transition-all cursor-pointer"
+                  >
+                    {otpVerifying ? 'Checking...' : 'Confirm Code'}
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -326,8 +491,8 @@ export function DodoCheckout({
 
         <button
           type="submit"
-          disabled={loading}
-          className="w-full py-4 rounded-xl bg-primary hover:bg-primary-600 disabled:opacity-50 text-white font-bold text-sm shadow-[0_0_25px_rgba(232,115,42,0.4)] transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer"
+          disabled={loading || !isEmailVerified}
+          className="w-full py-4 rounded-xl bg-primary hover:bg-primary-600 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold text-sm shadow-[0_0_25px_rgba(232,115,42,0.4)] transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer"
         >
           {loading ? (
             <>

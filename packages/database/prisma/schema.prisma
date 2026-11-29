@@ -135,6 +135,20 @@ model PendingCheckoutSetup {
   @@index([expiresAt])
 }
 
+model CheckoutEmailVerification {
+  id                String    @id @default(cuid())
+  email             String    @unique
+  otpHash           String
+  attempts          Int       @default(0)
+  verifiedTokenHash String?
+  verifiedAt        DateTime?
+  expiresAt         DateTime
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@index([expiresAt])
+}
+
 // ==================== HERO SECTION ====================
 model HeroContent {
   id          String   @id @default(cuid())

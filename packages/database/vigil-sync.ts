@@ -49,6 +49,7 @@ export interface VigilSyncPayload {
   note?: string | null;
   initialAdminPassword?: string;
   initialAdminPasswordHash?: string;
+  emailVerified?: boolean;
 }
 
 export interface VigilSyncResult {

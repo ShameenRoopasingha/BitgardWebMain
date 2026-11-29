@@ -49,6 +49,7 @@ interface DodoWebhookPayload {
       plan?: string;
       billing_cycle?: string;
       billingCycle?: string;
+      email_verified?: string;
     };
   };
 }
@@ -315,6 +316,7 @@ export async function POST(request: Request) {
       currentPeriodEnd: subscription.currentPeriodEnd?.toISOString() ?? null,
       note: subscription.grantNote,
       initialAdminPasswordHash: pendingSetup?.passwordHash || undefined,
+      emailVerified: data?.metadata?.email_verified === 'true' ? true : undefined,
     });
 
     if (syncResult.synced && pendingSetup) {

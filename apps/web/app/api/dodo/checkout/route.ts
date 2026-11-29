@@ -9,12 +9,18 @@ import {
   type VigilBillingCycle,
   type VigilTier,
 } from '@bitgard/database';
+import { verifyEmailSyntaxAndMx, verifyOtpHash } from '@/lib/checkout-email-otp';
 
 const checkoutSchema = z
   .object({
     planName: z.string().trim().min(1).max(40),
     billingCycle: z.enum(['MONTHLY', 'ANNUAL']).optional().default('MONTHLY'),
     email: z.string().trim().email().max(254),
+    emailVerificationToken: z
+      .string()
+      .trim()
+      .min(32, 'Please verify your email address with the 6-digit code before checkout.')
+      .max(128),
     password: z
       .string()
       .min(8, 'Password must be at least 8 characters long.')
@@ -88,7 +94,28 @@ export async function POST(request: Request) {
 
     const tier = mapPlanToTier(parsed.data.planName);
     const billingCycle = mapBillingCycle(parsed.data.billingCycle);
-    const email = parsed.data.email.toLowerCase();
+    const emailCheck = await verifyEmailSyntaxAndMx(parsed.data.email);
+    if (!emailCheck.valid) {
+      return NextResponse.json({ error: emailCheck.error }, { status: 400 });
+    }
+    const email = emailCheck.normalizedEmail;
+
+    const emailVerification = await prisma.checkoutEmailVerification.findUnique({
+      where: { email },
+    });
+    if (
+      !emailVerification ||
+      !emailVerification.verifiedAt ||
+      !emailVerification.verifiedTokenHash ||
+      emailVerification.expiresAt < new Date() ||
+      !verifyOtpHash(`${email}:${parsed.data.emailVerificationToken}`, emailVerification.verifiedTokenHash)
+    ) {
+      return NextResponse.json(
+        { error: 'Your email verification has expired or is invalid. Please verify your email code again.' },
+        { status: 403 }
+      );
+    }
+
     const passwordHash = await bcrypt.hash(parsed.data.password, 10);
     const companyName = parsed.data.companyName;
     const contactName = parsed.data.contactName || '';
@@ -134,6 +161,7 @@ export async function POST(request: Request) {
             country,
             plan: tier,
             billing_cycle: billingCycle,
+            email_verified: 'true',
             software: 'Vigil',
           },
         }),
@@ -162,6 +190,9 @@ export async function POST(request: Request) {
           create: { sessionId: dodoSessionId, email, passwordHash, expiresAt },
         });
       }
+
+      // Single-use proof consumption once checkout session is issued
+      await prisma.checkoutEmailVerification.deleteMany({ where: { email } }).catch(() => {});
 
       return NextResponse.json({
         checkoutUrl: dodoData.checkout_url,

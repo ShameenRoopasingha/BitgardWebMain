@@ -321,6 +321,7 @@ export async function GET(request: Request) {
       currentPeriodEnd: subscription.currentPeriodEnd?.toISOString() ?? null,
       note: subscription.grantNote,
       initialAdminPasswordHash: pendingPasswordHash,
+      emailVerified: true,
     });
 
     if (syncResult.synced) {
