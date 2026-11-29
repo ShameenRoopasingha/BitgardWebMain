@@ -18,19 +18,19 @@ export function HomepageHero() {
             {/* Eyebrow badge */}
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#181818] border border-white/10 text-neutral-200 text-xs font-medium uppercase tracking-wider mb-5">
               <Shield className="w-3.5 h-3.5 text-primary shrink-0" />
-              <span>Commercial desktop and cloud suite</span>
+              <span>Independent desktop and cloud software</span>
             </div>
 
             {/* Heading: Left-to-right gradient text (#FFFFFF -> #9B9B9B), max-w-[680px], text-balance, meaningful line break */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight max-w-[680px] text-balance bg-gradient-to-r from-white to-[#9B9B9B] bg-clip-text text-transparent leading-tight mb-5">
-              Run fleet and retail
+              Dedicated software for
               <br />
-              in one unified suite
+              fleets and retail stores
             </h1>
 
             {/* Subheading: max-w-[680px], text-pretty */}
             <p className="text-base sm:text-lg text-neutral-300 max-w-[680px] text-pretty leading-relaxed mb-7">
-              Desktop and cloud software built for tour operators and retail stores. Dispatch vehicles with live GPS radar, bill faster offline, and stop revenue leakage.
+              Standalone products engineered for each industry. Choose Vigil for tour operations and live GPS fleet tracking, or Bitgard POS for offline retail billing and inventory control.
             </p>
 
             {/* Primary CTA + Non-competing secondary link */}
