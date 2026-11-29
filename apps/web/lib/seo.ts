@@ -75,6 +75,8 @@ export function createOrganizationSchema() {
     name: "Bitgard",
     url: siteUrl,
     logo: `${siteUrl}/logo.png`,
+    email: "support@bitgard.com",
+    sameAs: ["https://vigil.bitgard.tech"],
     description:
       "Commercial business operating systems including Vigil Tour Management & Fleet OS, Bitgard POS & Inventory Management, and HRM software for Sri Lanka and global teams.",
     areaServed: [
@@ -149,7 +151,13 @@ export function createVigilSoftwareSchema() {
     name: "Vigil Tour Management & Fleet OS",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Windows 10, Windows 11, macOS, Linux, Web",
+    softwareVersion: "0.1.1",
     url: `${siteUrl}/products/vigil`,
+    downloadUrl:
+      process.env.NEXT_PUBLIC_VIGIL_WINDOWS_EXE_URL ||
+      "https://zrlsaiygvlgaizedpbdr.supabase.co/storage/v1/object/public/bitgard-releases/vigil/Vigil-Setup-v0.1.1-x64.exe",
+    image: `${siteUrl}/opengraph-image`,
+    screenshot: `${siteUrl}/opengraph-image`,
     description:
       "Commercial tour operations, chauffeur dispatch, precision billing, itinerary builder, and live GPS fleet telematics software for travel agencies and vehicle rental companies.",
     featureList: [
@@ -245,5 +253,22 @@ export function createHrmSoftwareSchema() {
       priceCurrency: "USD",
       offerCount: 3,
     },
+  };
+}
+
+export function createDocsTechArticleSchema() {
+  const siteUrl = getSiteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "@id": `${siteUrl}/docs#techarticle`,
+    headline: "Bitgard Developer Documentation, REST API & Webhooks",
+    description:
+      "Technical documentation for Bitgard REST APIs, cryptographic webhook signature verification, tenant subscription synchronization, and fleet telemetry.",
+    url: `${siteUrl}/docs`,
+    author: { "@id": `${siteUrl}/#organization` },
+    publisher: { "@id": `${siteUrl}/#organization` },
+    mainEntityOfPage: `${siteUrl}/docs`,
+    proficiencyLevel: "Expert",
   };
 }

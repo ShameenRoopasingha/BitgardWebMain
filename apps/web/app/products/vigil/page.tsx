@@ -36,10 +36,10 @@ import {
 
 const VIGIL_EXE_URL =
   process.env.NEXT_PUBLIC_VIGIL_WINDOWS_EXE_URL ||
-  "https://zrlsaiygvlgaizedpbdr.supabase.co/storage/v1/object/public/bitgard-releases/vigil/Vigil-Setup-v0.1.0-x64.exe";
+  "https://zrlsaiygvlgaizedpbdr.supabase.co/storage/v1/object/public/bitgard-releases/vigil/Vigil-Setup-v0.1.1-x64.exe";
 const VIGIL_MSI_URL =
   process.env.NEXT_PUBLIC_VIGIL_WINDOWS_MSI_URL ||
-  "https://zrlsaiygvlgaizedpbdr.supabase.co/storage/v1/object/public/bitgard-releases/vigil/Vigil-Setup-v0.1.0-x64.msi";
+  "https://zrlsaiygvlgaizedpbdr.supabase.co/storage/v1/object/public/bitgard-releases/vigil/Vigil-Setup-v0.1.1-x64.msi";
 const VIGIL_PORTAL_BASE = "https://vigil.bitgard.tech";
 
 interface SessionVerifyState {
@@ -193,7 +193,7 @@ function StatusNotification() {
 
               <a
                 href={exeHref}
-                download="Vigil-Setup-v0.1.0-x64.exe"
+                download="Vigil-Setup-v0.1.1-x64.exe"
                 className="bg-emerald-500 hover:bg-emerald-400 text-black font-bold px-5 py-3 rounded-xl transition-all shadow-[0_0_20px_rgba(16,185,129,0.4)] whitespace-nowrap flex items-center gap-2"
               >
                 <Download className="w-4 h-4" />
@@ -217,10 +217,10 @@ function StatusNotification() {
                   <div className="text-neutral-400">Alternative Installer</div>
                   <a
                     href={msiHref}
-                    download="Vigil-Setup-v0.1.0-x64.msi"
+                    download="Vigil-Setup-v0.1.1-x64.msi"
                     className="text-primary hover:underline font-semibold mt-0.5 inline-block"
                   >
-                    Windows .MSI (2.7 MB) &rarr;
+                    Windows .MSI (2.8 MB) &rarr;
                   </a>
                 </div>
                 <a
@@ -1389,6 +1389,62 @@ export default function VigilProductPage() {
               Bitgard provides Vigil exclusively as a subscription-based commercial platform. We do not offer free tiers, ad-supported versions, or trial licenses. Subscribed operators receive complete desktop installer download rights, driver APK access, regular platform upgrades, and license key activation via Dodo Payments.
             </div>
           </div>
+
+          {/* AEO/GEO Structured Comparison Table */}
+          <div className="max-w-6xl mx-auto mt-14 rounded-2xl bg-[#080808] border border-white/10 overflow-hidden">
+            <div className="p-6 border-b border-white/10">
+              <h3 className="text-xl font-heading font-bold text-white">
+                Vigil Plan Comparison &amp; Operator Guide
+              </h3>
+              <p className="text-xs sm:text-sm text-neutral-400 mt-1">
+                Built for Sri Lanka &amp; global tour agencies: compare fleet limits, workstation seats, GPS radar, and multi-currency invoicing across tiers.
+              </p>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr className="border-b border-white/10 bg-white/[0.02]">
+                    <th className="p-4 text-neutral-300 font-semibold">Capability</th>
+                    <th className="p-4 text-neutral-300 font-semibold">Starter ($21/mo)</th>
+                    <th className="p-4 text-primary font-bold">Professional ($45/mo)</th>
+                    <th className="p-4 text-white font-semibold">Enterprise ($117/mo)</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/5 text-neutral-300">
+                  <tr>
+                    <td className="p-4 font-medium text-white">Included Fleet Vehicles</td>
+                    <td className="p-4">Up to 10 (+$2.10/extra)</td>
+                    <td className="p-4">Up to 25 (+$1.80/extra)</td>
+                    <td className="p-4">Up to 75 (+$1.56/extra)</td>
+                  </tr>
+                  <tr>
+                    <td className="p-4 font-medium text-white">Office Workstations</td>
+                    <td className="p-4">1 Workstation + Cloud</td>
+                    <td className="p-4">3 Workstations + Cloud</td>
+                    <td className="p-4">10 Workstations + Cloud</td>
+                  </tr>
+                  <tr>
+                    <td className="p-4 font-medium text-white">Tour Quotations &amp; Multi-Currency Billing</td>
+                    <td className="p-4">Included (LKR, USD, EUR, GBP)</td>
+                    <td className="p-4">Included + Route OSRM Sync</td>
+                    <td className="p-4">Included + Audit Swap Logs</td>
+                  </tr>
+                  <tr>
+                    <td className="p-4 font-medium text-white">Live Driver GPS Radar &amp; Mobile Sync</td>
+                    <td className="p-4 text-neutral-500">Upgrade to Pro</td>
+                    <td className="p-4 text-emerald-400 font-medium">Included (Real-Time)</td>
+                    <td className="p-4 text-emerald-400 font-medium">Included + Priority SLA</td>
+                  </tr>
+                  <tr>
+                    <td className="p-4 font-medium text-white">Security Controls</td>
+                    <td className="p-4">TOTP 2FA &amp; PostgreSQL RLS</td>
+                    <td className="p-4">TOTP 2FA, RLS &amp; CSP Nonce</td>
+                    <td className="p-4">Full Audit Trails &amp; Device Revoke</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1455,7 +1511,7 @@ export default function VigilProductPage() {
                   </span>
                 </div>
                 <p className="text-neutral-400 text-sm mb-3">
-                  Windows 10 / 11 / Windows Server (64-bit) &bull; Setup Size: 1.8 MB (.exe) / 2.7 MB (.msi)
+                  Windows 10 / 11 / Windows Server (64-bit) &bull; Setup Size: 1.8 MB (.exe) / 2.8 MB (.msi)
                 </p>
                 <div className="flex items-center gap-4 text-xs text-neutral-500">
                   <span>Signed Desktop Launcher</span>
@@ -1470,7 +1526,7 @@ export default function VigilProductPage() {
             <div className="flex flex-col sm:flex-row md:flex-col gap-3 w-full md:w-auto shrink-0">
               <a
                 href={VIGIL_EXE_URL}
-                download="Vigil-Setup-v0.1.0-x64.exe"
+                download="Vigil-Setup-v0.1.1-x64.exe"
                 className="bg-primary hover:bg-primary-600 text-white font-bold px-8 py-4 rounded-xl shadow-[0_0_20px_rgba(232,115,42,0.4)] transition-all flex items-center justify-center gap-2 text-center"
               >
                 <Download className="w-5 h-5" />
@@ -1479,7 +1535,7 @@ export default function VigilProductPage() {
               <div className="flex items-center justify-center gap-3 text-xs text-neutral-400 py-1">
                 <a
                   href={VIGIL_MSI_URL}
-                  download="Vigil-Setup-v0.1.0-x64.msi"
+                  download="Vigil-Setup-v0.1.1-x64.msi"
                   className="hover:text-white underline transition-colors"
                 >
                   Download .MSI

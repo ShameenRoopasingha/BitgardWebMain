@@ -22,6 +22,7 @@ export function GET() {
 ## Key Pages
 
 - [Homepage](${siteUrl}/)
+- [Full AI Technical Reference (llms-full.txt)](${siteUrl}/llms-full.txt)
 - [Products Overview](${siteUrl}/products)
 - [Vigil Tour & Fleet OS](${siteUrl}/products/vigil)
 - [Bitgard POS & Inventory](${siteUrl}/products/pos)

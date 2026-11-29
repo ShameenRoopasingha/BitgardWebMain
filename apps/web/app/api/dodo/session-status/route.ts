@@ -16,9 +16,9 @@ import {
 export const dynamic = 'force-dynamic';
 
 const DEFAULT_EXE_URL =
-  'https://zrlsaiygvlgaizedpbdr.supabase.co/storage/v1/object/public/bitgard-releases/vigil/Vigil-Setup-v0.1.0-x64.exe';
+  'https://zrlsaiygvlgaizedpbdr.supabase.co/storage/v1/object/public/bitgard-releases/vigil/Vigil-Setup-v0.1.1-x64.exe';
 const DEFAULT_MSI_URL =
-  'https://zrlsaiygvlgaizedpbdr.supabase.co/storage/v1/object/public/bitgard-releases/vigil/Vigil-Setup-v0.1.0-x64.msi';
+  'https://zrlsaiygvlgaizedpbdr.supabase.co/storage/v1/object/public/bitgard-releases/vigil/Vigil-Setup-v0.1.1-x64.msi';
 
 function resolveVigilBaseUrl(): string {
   const syncUrl =
