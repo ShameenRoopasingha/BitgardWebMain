@@ -9,7 +9,12 @@ import {
   type VigilBillingCycle,
   type VigilTier,
 } from '@bitgard/database';
-import { verifyEmailSyntaxAndMx, verifyOtpHash } from '@/lib/checkout-email-otp';
+import {
+  CHECKOUT_SESSION_COOKIE,
+  signCheckoutSessionCookieValue,
+  verifyEmailSyntaxAndMx,
+  verifyOtpHash,
+} from '@/lib/checkout-email-otp';
 
 const checkoutSchema = z
   .object({
@@ -194,10 +199,23 @@ export async function POST(request: Request) {
       // Single-use proof consumption once checkout session is issued
       await prisma.checkoutEmailVerification.deleteMany({ where: { email } }).catch(() => {});
 
-      return NextResponse.json({
-        checkoutUrl: dodoData.checkout_url,
-        sessionId: dodoData.session_id,
-      });
+      const response = NextResponse.json(
+        {
+          checkoutUrl: dodoData.checkout_url,
+          sessionId: dodoData.session_id,
+        },
+        { headers: { 'Cache-Control': 'no-store' } }
+      );
+      if (dodoSessionId) {
+        response.cookies.set(CHECKOUT_SESSION_COOKIE, signCheckoutSessionCookieValue(dodoSessionId), {
+          httpOnly: true,
+          sameSite: 'lax',
+          secure: process.env.NODE_ENV === 'production',
+          path: '/',
+          maxAge: 2 * 60 * 60,
+        });
+      }
+      return response;
     }
 
     if (process.env.NODE_ENV === 'production') {

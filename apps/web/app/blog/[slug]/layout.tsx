@@ -56,13 +56,14 @@ async function resolvePostMeta(slug: string) {
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const post = await resolvePostMeta(params.slug);
+  const { slug } = await params;
+  const post = await resolvePostMeta(slug);
   return buildPageMetadata({
     title: post.title,
     description: post.description,
-    path: `/blog/${params.slug}`,
+    path: `/blog/${slug}`,
     type: "article",
   });
 }
@@ -72,10 +73,11 @@ export default async function BlogArticleLayout({
   params,
 }: {
   children: React.ReactNode;
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
+  const { slug } = await params;
   const siteUrl = getSiteUrl();
-  const post = await resolvePostMeta(params.slug);
+  const post = await resolvePostMeta(slug);
 
   const blogPostingSchema = {
     "@context": "https://schema.org",
@@ -93,7 +95,7 @@ export default async function BlogArticleLayout({
     },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `${siteUrl}/blog/${params.slug}`,
+      "@id": `${siteUrl}/blog/${slug}`,
     },
   };
 
@@ -102,7 +104,7 @@ export default async function BlogArticleLayout({
       breadcrumbs={[
         { name: "Home", path: "/" },
         { name: "Blog", path: "/blog" },
-        { name: post.title, path: `/blog/${params.slug}` },
+        { name: post.title, path: `/blog/${slug}` },
       ]}
       schemas={[blogPostingSchema]}
     >

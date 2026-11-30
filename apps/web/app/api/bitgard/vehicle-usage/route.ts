@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import {
   checkDistributedRateLimit,
+  consumeBitgardReplayNonce,
   getVigilTierVehiclePricing,
   prisma,
   verifyBitgardSyncSignature,
@@ -58,11 +59,12 @@ export async function POST(request: Request) {
       );
     }
 
+    const deliveryIdHeader = request.headers.get('x-bitgard-delivery-id');
     const rawBody = await request.text();
     const verification = verifyBitgardSyncSignature(
       rawBody,
       {
-        deliveryId: request.headers.get('x-bitgard-delivery-id'),
+        deliveryId: deliveryIdHeader,
         timestamp: request.headers.get('x-bitgard-timestamp'),
         signature: request.headers.get('x-bitgard-signature'),
       },
@@ -74,6 +76,16 @@ export async function POST(request: Request) {
         { success: false, error: verification.reason },
         { status: 401 }
       );
+    }
+
+    if (deliveryIdHeader) {
+      const fresh = await consumeBitgardReplayNonce(`vehicle-usage:${deliveryIdHeader}`);
+      if (!fresh) {
+        return NextResponse.json(
+          { success: false, error: 'Duplicate vehicle usage deliveryId rejected' },
+          { status: 409 }
+        );
+      }
     }
 
     let rawJson: unknown;

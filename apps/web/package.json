@@ -22,7 +22,7 @@
     "lucide-react": "^1.23.0",
     "mini-svg-data-uri": "^1.4.4",
     "motion": "^12.38.0",
-    "next": "14.2.0",
+    "next": "15.5.29",
     "ogl": "^1.0.11",
     "postprocessing": "^6.38.2",
     "react": "^18.2.0",
@@ -32,7 +32,7 @@
     "tailwind-merge": "^3.6.0",
     "tailwindcss-animate": "^1.0.7",
     "three": "^0.167.1",
-    "zod": "^3.22.0"
+    "zod": "^4.3.6"
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.0",
@@ -42,7 +42,7 @@
     "@types/three": "^0.162.0",
     "autoprefixer": "^10.4.0",
     "eslint": "^8.0.0",
-    "eslint-config-next": "14.2.0",
+    "eslint-config-next": "15.5.29",
     "postcss": "^8.4.0",
     "tailwindcss": "^3.4.0",
     "typescript": "^5.3.0"

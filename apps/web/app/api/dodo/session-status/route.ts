@@ -12,6 +12,7 @@ import {
   type VigilSubscriptionStatus,
   type VigilTier,
 } from '@bitgard/database';
+import { verifyCheckoutSessionCookieValue } from '@/lib/checkout-email-otp';
 
 export const dynamic = 'force-dynamic';
 
@@ -368,26 +369,48 @@ export async function GET(request: Request) {
       }
     }
 
+    const hasMatchingSessionCookie = verifyCheckoutSessionCookieValue(
+      request.headers.get('cookie'),
+      sessionId
+    );
+
     return NextResponse.json(
-      {
-        verified: true,
-        paymentStatus: 'succeeded',
-        email: subscription.email,
-        companyName: subscription.companyName,
-        contactName: subscription.contactName,
-        tier: subscription.tier,
-        billingCycle: subscription.billingCycle,
-        licenseKey: subscription.licenseKey,
-        currentPeriodEnd: subscription.currentPeriodEnd?.toISOString() ?? null,
-        passwordConfigured: Boolean(pendingPasswordHash) || !setupUrl,
-        setupUrl,
-        portalLoginUrl: `${vigilBaseUrl}/login`,
-        forgotPasswordUrl: `${vigilBaseUrl}/forgot-password`,
-        downloadUrls: {
-          windowsExe: windowsExeUrl,
-          windowsMsi: windowsMsiUrl,
-        },
-      },
+      hasMatchingSessionCookie
+        ? {
+            verified: true,
+            paymentStatus: 'succeeded',
+            email: subscription.email,
+            companyName: subscription.companyName,
+            contactName: subscription.contactName,
+            tier: subscription.tier,
+            billingCycle: subscription.billingCycle,
+            licenseKey: subscription.licenseKey,
+            currentPeriodEnd: subscription.currentPeriodEnd?.toISOString() ?? null,
+            passwordConfigured: Boolean(pendingPasswordHash) || !setupUrl,
+            setupUrl,
+            portalLoginUrl: `${vigilBaseUrl}/login`,
+            forgotPasswordUrl: `${vigilBaseUrl}/forgot-password`,
+            downloadUrls: {
+              windowsExe: windowsExeUrl,
+              windowsMsi: windowsMsiUrl,
+            },
+          }
+        : {
+            verified: true,
+            paymentStatus: 'succeeded',
+            detailsRestricted: true,
+            tier: subscription.tier,
+            billingCycle: subscription.billingCycle,
+            currentPeriodEnd: subscription.currentPeriodEnd?.toISOString() ?? null,
+            passwordConfigured: true,
+            setupUrl: null,
+            portalLoginUrl: `${vigilBaseUrl}/login`,
+            forgotPasswordUrl: `${vigilBaseUrl}/forgot-password`,
+            downloadUrls: {
+              windowsExe: windowsExeUrl,
+              windowsMsi: windowsMsiUrl,
+            },
+          },
       { headers: { 'Cache-Control': 'no-store' } }
     );
   } catch (error) {

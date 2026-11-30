@@ -15,6 +15,8 @@ import { Plus_Jakarta_Sans, Manrope } from "next/font/google";
 import { Toaster } from "react-hot-toast";
 import "./globals.css";
 
+export const dynamic = "force-dynamic";
+
 // -----------------------------------------------------------------------------
 // Font Configuration
 // -----------------------------------------------------------------------------

@@ -4,8 +4,8 @@ import React from "react";
 import Link from "next/link";
 import { ArrowLeft, Share2, Copy } from "lucide-react";
 
-export default function ArticlePage({ params }: { params: { slug: string } }) {
-  // In a real app, we would fetch the article data based on params.slug
+export default function ArticlePage() {
+  // In a real app, we would fetch the article data based on route slug
   const article = {
     title: "The Future of Retail: Cloud-Native POS Systems",
     author: "Elena Rodriguez",

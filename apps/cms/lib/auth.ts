@@ -16,7 +16,8 @@ export interface AuthenticatedCmsAdmin {
  * Wrapped in React `cache()` so multiple calls in one request execute at most 1 DB query.
  */
 export const getCmsSession = cache(async (): Promise<AuthenticatedCmsAdmin | null> => {
-  const token = cookies().get(CMS_SESSION_COOKIE)?.value;
+  const cookieStore = await cookies();
+  const token = cookieStore.get(CMS_SESSION_COOKIE)?.value;
   const parsed = await verifyCmsSessionToken(token);
   if (!parsed) return null;
 

@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+    poweredByHeader: false,
+
     // Transpile packages if needed
     transpilePackages: ["@bitgard/database"],
 
@@ -28,20 +30,6 @@ const nextConfig = {
                     { key: "X-DNS-Prefetch-Control", value: "off" },
                     { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
                     { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
-                    {
-                        key: "Content-Security-Policy",
-                        value: [
-                            "default-src 'self'",
-                            "script-src 'self' 'unsafe-inline' 'unsafe-eval' https:",
-                            "style-src 'self' 'unsafe-inline' https:",
-                            "img-src 'self' data: blob: https:",
-                            "font-src 'self' data: https:",
-                            "connect-src 'self' https:",
-                            "frame-ancestors 'self'",
-                            "base-uri 'self'",
-                            "form-action 'self' https:",
-                        ].join("; "),
-                    },
                 ],
             },
         ];

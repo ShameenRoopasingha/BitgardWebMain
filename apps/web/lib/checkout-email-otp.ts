@@ -58,20 +58,53 @@ const DOMAIN_TYPO_MAP: Record<string, string> = {
 const EMAIL_REGEX =
   /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
 
-export function hashOtpSecret(value: string): string {
+export const CHECKOUT_SESSION_COOKIE = 'bitgard_checkout_sid';
+
+function getOtpPepper(): string {
   const pepper =
     process.env.AUTH_SECRET?.trim() ||
     process.env.BITGARD_SYNC_SECRET?.trim() ||
     '';
-  const normalized = value.trim();
-  if (pepper) {
-    return crypto.createHmac('sha256', pepper).update(normalized, 'utf8').digest('hex');
+  if (!pepper && process.env.NODE_ENV === 'production') {
+    throw new Error('SECURITY ERROR: AUTH_SECRET or BITGARD_SYNC_SECRET must be set in production.');
   }
-  return crypto.createHash('sha256').update(normalized, 'utf8').digest('hex');
+  return pepper || 'dev-only-bitgard-otp-pepper';
+}
+
+export function hashOtpSecret(value: string): string {
+  const pepper = getOtpPepper();
+  const normalized = value.trim();
+  return crypto.createHmac('sha256', pepper).update(normalized, 'utf8').digest('hex');
 }
 
 export function verifyOtpHash(provided: string, expectedHash: string): boolean {
   return timingSafeEqualStrings(hashOtpSecret(provided), expectedHash);
+}
+
+export function signCheckoutSessionCookieValue(sessionId: string): string {
+  const cleanId = sessionId.trim();
+  return `${cleanId}.${hashOtpSecret(`checkout-sid:${cleanId}`)}`;
+}
+
+export function verifyCheckoutSessionCookieValue(
+  rawCookieHeader: string | null,
+  sessionId: string
+): boolean {
+  if (!rawCookieHeader || !sessionId) return false;
+  const cookiesList = rawCookieHeader.split(';');
+  let cookieVal = '';
+  for (const part of cookiesList) {
+    const idx = part.indexOf('=');
+    if (idx <= 0) continue;
+    const name = part.slice(0, idx).trim();
+    if (name === CHECKOUT_SESSION_COOKIE) {
+      cookieVal = decodeURIComponent(part.slice(idx + 1).trim());
+      break;
+    }
+  }
+  if (!cookieVal) return false;
+  const expected = signCheckoutSessionCookieValue(sessionId);
+  return timingSafeEqualStrings(cookieVal, expected);
 }
 
 async function hasDomainMxRecord(domain: string, timeoutMs = 3500): Promise<boolean> {
