@@ -449,7 +449,7 @@ export default function VigilProductPage() {
               </h2>
 
               <p className="text-neutral-400 text-lg mb-8 leading-relaxed max-w-xl">
-                The all-in-one software ecosystem for modern tour operators and vehicle rental companies. Plan day-by-day itineraries, track live fleet GPS on radar, dispatch mobile driver duties, manage preventive maintenance countdowns, and generate multi-currency (LKR/USD) invoices with zero revenue leakage.
+                The all-in-one software ecosystem for modern tour operators and vehicle rental companies. Plan day-by-day itineraries, track live fleet GPS on radar, dispatch mobile driver duties, manage preventive maintenance countdowns, and generate multi-currency (USD, EUR, GBP, AUD &amp; local) invoices with zero revenue leakage.
               </p>
 
               {/* Action Buttons */}
@@ -544,7 +544,7 @@ export default function VigilProductPage() {
                 <div>
                   <div className="text-neutral-400 text-[11px]">Precision Billing Engine</div>
                   <div className="text-white text-xs font-bold text-primary font-mono">
-                    LKR 185,400 <span className="text-[10px] text-neutral-400 font-normal">($618.00 USD)</span>
+                    $1,850.00 USD <span className="text-[10px] text-neutral-400 font-normal">(EUR 1,710 / GBP 1,460)</span>
                   </div>
                 </div>
               </motion.div>
@@ -613,7 +613,7 @@ export default function VigilProductPage() {
             {
               icon: DollarSign,
               title: "Zero Revenue Leakage",
-              desc: "Automatically calculate package distance, extra KM charges, excess hours, waiting fees, driver night out allowance, tolls, and gate passes with dual LKR/USD currency billing.",
+              desc: "Automatically calculate package distance, extra KM charges, excess hours, waiting fees, driver night out allowance, tolls, and gate passes with multi-currency (USD, EUR, GBP, AUD) billing.",
             },
             {
               icon: Navigation,
@@ -676,12 +676,12 @@ export default function VigilProductPage() {
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                    <span>Dual-currency billing (LKR and USD) with live exchange rate lock and one-click PDF invoices.</span>
+                    <span>Multi-currency billing (USD, EUR, GBP, AUD &amp; local) with live exchange rate lock and one-click PDF invoices.</span>
                   </li>
                 </ul>
               </div>
               <div className="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-[11px] text-primary font-semibold">
-                <span>Dual-Currency LKR / USD</span>
+                <span>Multi-Currency (USD / EUR / GBP)</span>
                 <span>Zero Revenue Leakage</span>
               </div>
             </div>
@@ -698,7 +698,7 @@ export default function VigilProductPage() {
                 <ul className="space-y-2.5 text-xs text-neutral-300">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                    <span>Multi-day tour planner with curated Sri Lankan landmarks (Sigiriya, Ella, Kandy, Yala) powered by typo-tolerant smart search autocomplete.</span>
+                    <span>Multi-day tour planner for global and regional routes (airport transfers, coastal loops, alpine &amp; safari circuits) powered by typo-tolerant smart search autocomplete.</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
@@ -788,18 +788,18 @@ export default function VigilProductPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-neutral-300">
                   <div className="p-3 rounded-xl bg-black/60 border border-white/10">
                     <div className="text-primary font-bold">Cars (CAR)</div>
-                    <div className="text-white font-medium mt-0.5">Toyota Prius, Axio, Premio, Alto</div>
-                    <div className="text-neutral-400 text-[11px]">Transfers &amp; city hires</div>
+                    <div className="text-white font-medium mt-0.5">Mercedes-Benz E-Class, Toyota Camry, Prius</div>
+                    <div className="text-neutral-400 text-[11px]">Airport transfers &amp; city hires</div>
                   </div>
                   <div className="p-3 rounded-xl bg-black/60 border border-white/10">
                     <div className="text-primary font-bold">Vans (VAN)</div>
-                    <div className="text-white font-medium mt-0.5">Toyota KDH 200 Super GL, Caravan</div>
+                    <div className="text-white font-medium mt-0.5">Mercedes-Benz Vito, Sprinter, Toyota HiAce</div>
                     <div className="text-neutral-400 text-[11px]">Family tours &amp; corporate travel</div>
                   </div>
                   <div className="p-3 rounded-xl bg-black/60 border border-white/10">
                     <div className="text-primary font-bold">SUVs (SUV)</div>
-                    <div className="text-white font-medium mt-0.5">BYD Sealion 6, Land Cruiser Prado</div>
-                    <div className="text-neutral-400 text-[11px]">Upcountry &amp; VIP luxury</div>
+                    <div className="text-white font-medium mt-0.5">Land Cruiser Prado, BYD Sealion 6, 4x4</div>
+                    <div className="text-neutral-400 text-[11px]">Safari, mountain &amp; VIP luxury</div>
                   </div>
                   <div className="p-3 rounded-xl bg-black/60 border border-white/10">
                     <div className="text-primary font-bold">Coaches (BUS)</div>
@@ -863,7 +863,7 @@ export default function VigilProductPage() {
                   {[
                     "Automated calculations for base packages, included kilometers, excess KM rates, and extra hours.",
                     "Granular charges: driver accommodation, meals, expressway tolls/gate passes, and advance deductions.",
-                    "Dual-currency billing (LKR and USD) with live exchange rate lock and one-click PDF invoices.",
+                    "Multi-currency billing (USD, EUR, GBP, AUD & local) with live exchange rate lock and one-click PDF invoices.",
                     "Granular extra kilometer and overtime hour rate cards configured per vehicle category.",
                     "Instant quotation builder convertible to finalized bills in a single click with zero revenue leakage.",
                   ].map((feat, fi) => (
@@ -878,7 +878,7 @@ export default function VigilProductPage() {
               </div>
             </div>
 
-            {/* BLOCK 2: Tour Itinerary & Sri Lanka Landmarks */}
+            {/* BLOCK 2: Tour Itinerary & Global Route Landmarks */}
             <div className="flex flex-col lg:flex-row-reverse items-center gap-16 relative">
               <div className="absolute -right-10 -top-20 text-[200px] font-heading font-bold text-primary/5 select-none pointer-events-none">
                 02
@@ -909,11 +909,11 @@ export default function VigilProductPage() {
                   Day-by-Day Tour Scheduling &amp; Landmark Engine
                 </h3>
                 <p className="text-neutral-400 text-base mb-6 leading-relaxed">
-                  Plan multi-day tour itineraries with automated routing. Pre-indexed with iconic Sri Lankan destinations and landmarks with typo-tolerant fuzzy autocomplete, so your dispatch team can craft accurate tour schedules effortlessly.
+                  Plan multi-day tour itineraries with automated routing across global corridors and regional destinations. Typo-tolerant fuzzy autocomplete lets your dispatch team build accurate multi-stop tour schedules in seconds.
                 </p>
                 <ul className="space-y-3.5">
                   {[
-                    "Multi-day tour planner with curated Sri Lankan landmarks (Sigiriya, Ella, Kandy, Yala) powered by typo-tolerant smart search autocomplete.",
+                    "Multi-day tour planner for global routes & landmarks (airport hubs, coastal drives, alpine passes, national parks) with typo-tolerant smart search.",
                     "OSRM road routing with automatic distance and driving duration estimation.",
                     "Permanent itinerary snapshots embedded with finalized invoices.",
                     "Day-by-day itinerary schedule linked directly to billing quotations and driver assignments.",
@@ -1061,17 +1061,17 @@ export default function VigilProductPage() {
                 </div>
                 <h3 className="text-xl font-bold text-white mb-2">Instant Smart Search Across Every Table</h3>
                 <p className="text-neutral-400 text-sm leading-relaxed mb-6">
-                  Typing &ldquo;sealon&rdquo; instantly surfaces &ldquo;BYD Sealion 6&rdquo;. Searching &ldquo;sigriya&rdquo; matches &ldquo;Sigiriya Lion Rock&rdquo;. Your team never loses time to exact-string queries or search failures.
+                  Typing &ldquo;sprintr&rdquo; instantly surfaces &ldquo;Mercedes-Benz Sprinter 16-Seater&rdquo;. Searching &ldquo;amalfi&rdquo; matches &ldquo;Amalfi Coast Scenic Drive&rdquo;. Your team never loses time to exact-string queries or search failures.
                 </p>
                 <div className="space-y-2 text-xs font-mono">
                   <div className="p-2.5 rounded-lg bg-black/60 border border-white/10 text-neutral-300">
-                    <span className="text-neutral-500">Query:</span> &ldquo;kdh&rdquo; &rarr; <span className="text-emerald-400 font-bold">Toyota KDH 200 Super GL</span>
+                    <span className="text-neutral-500">Query:</span> &ldquo;sprintr&rdquo; &rarr; <span className="text-emerald-400 font-bold">Mercedes-Benz Sprinter (16 Seats)</span>
                   </div>
                   <div className="p-2.5 rounded-lg bg-black/60 border border-white/10 text-neutral-300">
-                    <span className="text-neutral-500">Query:</span> &ldquo;ella bridge&rdquo; &rarr; <span className="text-emerald-400 font-bold">Nine Arches Bridge, Ella</span>
+                    <span className="text-neutral-500">Query:</span> &ldquo;amalfi&rdquo; &rarr; <span className="text-emerald-400 font-bold">Amalfi Coast Scenic Drive, Italy</span>
                   </div>
                   <div className="p-2.5 rounded-lg bg-black/60 border border-white/10 text-neutral-300">
-                    <span className="text-neutral-500">Query:</span> &ldquo;coaster&rdquo; &rarr; <span className="text-emerald-400 font-bold">Toyota Coaster Bus (29 Seats)</span>
+                    <span className="text-neutral-500">Query:</span> &ldquo;coaster&rdquo; &rarr; <span className="text-emerald-400 font-bold">Toyota Coaster Coach (29 Seats)</span>
                   </div>
                 </div>
               </div>
@@ -1128,20 +1128,20 @@ export default function VigilProductPage() {
             {
               icon: Car,
               label: "Cars (CAR)",
-              models: "Toyota Prius, Axio, Premio, Alto",
-              role: "Transfers & city hires",
+              models: "Mercedes-Benz E-Class, Toyota Camry, Prius",
+              role: "Airport transfers & city hires",
             },
             {
               icon: Bus,
               label: "Vans (VAN)",
-              models: "Toyota KDH 200 Super GL, Caravan",
+              models: "Mercedes-Benz Vito, Sprinter, Toyota HiAce",
               role: "Family tours & corporate travel",
             },
             {
               icon: Package,
               label: "SUVs (SUV)",
-              models: "BYD Sealion 6, Land Cruiser Prado",
-              role: "Upcountry & VIP luxury",
+              models: "Land Cruiser Prado, BYD Sealion 6, 4x4",
+              role: "Safari, mountain & VIP luxury",
             },
             {
               icon: Bus,
@@ -1397,7 +1397,7 @@ export default function VigilProductPage() {
                 Vigil Plan Comparison &amp; Operator Guide
               </h3>
               <p className="text-xs sm:text-sm text-neutral-400 mt-1">
-                Built for Sri Lanka &amp; global tour agencies: compare fleet limits, workstation seats, GPS radar, and multi-currency invoicing across tiers.
+                Built for global tour agencies &amp; DMCs: compare fleet limits, workstation seats, GPS radar, and multi-currency invoicing across tiers.
               </p>
             </div>
             <div className="overflow-x-auto">
@@ -1425,7 +1425,7 @@ export default function VigilProductPage() {
                   </tr>
                   <tr>
                     <td className="p-4 font-medium text-white">Tour Quotations &amp; Multi-Currency Billing</td>
-                    <td className="p-4">Included (LKR, USD, EUR, GBP)</td>
+                    <td className="p-4">Included (USD, EUR, GBP, AUD, LKR)</td>
                     <td className="p-4">Included + Route OSRM Sync</td>
                     <td className="p-4">Included + Audit Swap Logs</td>
                   </tr>
