@@ -187,35 +187,53 @@ export async function sendCheckoutOtpEmail(options: {
   otpCode: string;
   companyName?: string;
   contactName?: string;
+  purpose?: 'checkout' | 'downloads';
 }): Promise<
   | { success: true; devFallback?: boolean; devOtpCode?: string }
   | { success: false; error: string; isConfigError?: boolean }
 > {
   const resendKey = process.env.RESEND_API_KEY?.trim();
   const hasRealResendKey = Boolean(resendKey && resendKey !== 're_123456789');
+  const isDownloadPurpose = options.purpose === 'downloads';
 
   const recipientLabel = escapeHtml(options.contactName?.trim() || options.companyName?.trim() || 'Operator');
+  const badgeText = isDownloadPurpose
+    ? 'BITGARD &bull; VIGIL SUBSCRIBER PORTAL'
+    : 'BITGARD &bull; VIGIL LICENSE CHECKOUT';
+  const headingText = isDownloadPurpose
+    ? 'Unlock Vigil software downloads'
+    : 'Verify your email address';
+  const bodyLeadText = isDownloadPurpose
+    ? `Hello ${recipientLabel}, enter this 6-digit verification code on the Bitgard download portal to unlock your Vigil Admin Desktop (.exe / .msi) and Vigil Driver Mobile App (.apk) downloads:`
+    : `Hello ${recipientLabel}, enter this 6-digit verification code on the Bitgard checkout page to confirm your Vigil workspace email before payment:`;
+  const footerText = isDownloadPurpose
+    ? 'If you did not request subscriber installer access, you can safely ignore this email.'
+    : 'If you did not initiate this Vigil subscription checkout, you can safely ignore this email.';
+  const subjectText = isDownloadPurpose
+    ? `${options.otpCode} — Bitgard Vigil Subscriber Download Code`
+    : `${options.otpCode} — Bitgard Vigil Email Verification Code`;
+
   const html = `<!DOCTYPE html>
 <html lang="en">
 <body style="margin:0;padding:24px;background:#0a0a0a;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#e5e5e5;">
   <table width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;margin:0 auto;background:#111111;border:1px solid rgba(232,115,42,0.35);border-radius:16px;overflow:hidden;">
     <tr>
       <td style="padding:24px;background:linear-gradient(135deg,#18181b 0%,#09090b 100%);border-bottom:1px solid rgba(255,255,255,0.08);">
-        <div style="font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#e8732a;">BITGARD &bull; VIGIL LICENSE CHECKOUT</div>
-        <h1 style="margin:8px 0 0;font-size:20px;color:#ffffff;">Verify your email address</h1>
+        <div style="font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#e8732a;">${badgeText}</div>
+        <h1 style="margin:8px 0 0;font-size:20px;color:#ffffff;">${headingText}</h1>
       </td>
     </tr>
     <tr>
       <td style="padding:24px;">
         <p style="margin:0 0 16px;font-size:14px;line-height:1.6;color:#d4d4d8;">
-          Hello ${recipientLabel}, enter this 6-digit verification code on the Bitgard checkout page to confirm your Vigil workspace email before payment:
+          ${bodyLeadText}
         </p>
         <div style="margin:20px 0;padding:18px;text-align:center;background:#09090b;border:1px solid rgba(232,115,42,0.45);border-radius:12px;">
           <div style="font-size:32px;font-weight:800;letter-spacing:8px;color:#e8732a;font-family:monospace;">${escapeHtml(options.otpCode)}</div>
           <div style="margin-top:8px;font-size:12px;color:#a1a1aa;">Expires in 10 minutes</div>
         </div>
         <p style="margin:0;font-size:12px;line-height:1.5;color:#71717a;">
-          If you did not initiate this Vigil subscription checkout, you can safely ignore this email.
+          ${footerText}
         </p>
       </td>
     </tr>
@@ -236,7 +254,7 @@ export async function sendCheckoutOtpEmail(options: {
         body: JSON.stringify({
           from: fromEmail,
           to: [options.to],
-          subject: `${options.otpCode} — Bitgard Vigil Email Verification Code`,
+          subject: subjectText,
           html,
         }),
         signal: AbortSignal.timeout(10000),

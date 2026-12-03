@@ -32,14 +32,10 @@ import {
   Compass,
   ExternalLink,
   Loader2,
+  Lock,
+  Mail,
 } from "lucide-react";
 
-const VIGIL_EXE_URL =
-  process.env.NEXT_PUBLIC_VIGIL_WINDOWS_EXE_URL ||
-  "https://zrlsaiygvlgaizedpbdr.supabase.co/storage/v1/object/public/bitgard-releases/vigil/Vigil-Setup-v0.1.1-x64.exe";
-const VIGIL_MSI_URL =
-  process.env.NEXT_PUBLIC_VIGIL_WINDOWS_MSI_URL ||
-  "https://zrlsaiygvlgaizedpbdr.supabase.co/storage/v1/object/public/bitgard-releases/vigil/Vigil-Setup-v0.1.1-x64.msi";
 const VIGIL_PORTAL_BASE = "https://vigil.bitgard.tech";
 
 interface SessionVerifyState {
@@ -56,7 +52,31 @@ interface SessionVerifyState {
   portalLoginUrl?: string;
   windowsExeUrl?: string;
   windowsMsiUrl?: string;
+  driverApkUrl?: string;
+  desktopVersion?: string;
+  driverAppVersion?: string;
   error?: string;
+}
+
+interface UnlockedSubscriberState {
+  subscriber: {
+    email: string;
+    companyName: string;
+    tier: string;
+    billingCycle: string;
+    status: string;
+    licenseHint: string;
+  };
+  portalLoginUrl: string;
+  forgotPasswordUrl: string;
+  downloadUrls: {
+    windowsExe: string;
+    windowsMsi: string;
+    driverApk: string | null;
+    canDownloadDriverApp: boolean;
+    desktopVersion: string;
+    driverAppVersion: string;
+  };
 }
 
 function StatusNotification() {
@@ -99,8 +119,11 @@ function StatusNotification() {
           passwordConfigured: Boolean(data.passwordConfigured),
           setupUrl: data.setupUrl || null,
           portalLoginUrl: data.portalLoginUrl || `${VIGIL_PORTAL_BASE}/login`,
-          windowsExeUrl: data.downloadUrls?.windowsExe || VIGIL_EXE_URL,
-          windowsMsiUrl: data.downloadUrls?.windowsMsi || VIGIL_MSI_URL,
+          windowsExeUrl: data.downloadUrls?.windowsExe,
+          windowsMsiUrl: data.downloadUrls?.windowsMsi,
+          driverApkUrl: data.downloadUrls?.driverApk,
+          desktopVersion: data.downloadUrls?.desktopVersion || "0.1.2",
+          driverAppVersion: data.downloadUrls?.driverAppVersion || "1.0.6",
           error: data.error,
         });
       })
@@ -109,8 +132,6 @@ function StatusNotification() {
           setVerifyState({
             loading: false,
             portalLoginUrl: `${VIGIL_PORTAL_BASE}/login`,
-            windowsExeUrl: VIGIL_EXE_URL,
-            windowsMsiUrl: VIGIL_MSI_URL,
           });
         }
       });
@@ -123,8 +144,11 @@ function StatusNotification() {
   if (!status) return null;
 
   if (status === "success") {
-    const exeHref = verifyState.windowsExeUrl || VIGIL_EXE_URL;
-    const msiHref = verifyState.windowsMsiUrl || VIGIL_MSI_URL;
+    const exeHref = verifyState.windowsExeUrl;
+    const msiHref = verifyState.windowsMsiUrl;
+    const apkHref = verifyState.driverApkUrl;
+    const desktopVer = verifyState.desktopVersion || "0.1.2";
+    const driverVer = verifyState.driverAppVersion || "1.0.6";
     const loginHref = verifyState.portalLoginUrl || `${VIGIL_PORTAL_BASE}/login`;
 
     return (
@@ -191,14 +215,27 @@ function StatusNotification() {
                 </a>
               )}
 
-              <a
-                href={exeHref}
-                download="Vigil-Setup-v0.1.1-x64.exe"
-                className="bg-emerald-500 hover:bg-emerald-400 text-black font-bold px-5 py-3 rounded-xl transition-all shadow-[0_0_20px_rgba(16,185,129,0.4)] whitespace-nowrap flex items-center gap-2"
-              >
-                <Download className="w-4 h-4" />
-                Download Vigil (.exe)
-              </a>
+              {exeHref && (
+                <a
+                  href={exeHref}
+                  download={`Vigil-Setup-v${desktopVer}-x64.exe`}
+                  className="bg-emerald-500 hover:bg-emerald-400 text-black font-bold px-5 py-3 rounded-xl transition-all shadow-[0_0_20px_rgba(16,185,129,0.4)] whitespace-nowrap flex items-center gap-2"
+                >
+                  <Download className="w-4 h-4" />
+                  Download Admin (.exe)
+                </a>
+              )}
+
+              {apkHref && (
+                <a
+                  href={apkHref}
+                  download={`Vigil-Driver-App-v${driverVer}.apk`}
+                  className="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-5 py-3 rounded-xl transition-all whitespace-nowrap flex items-center gap-2"
+                >
+                  <Smartphone className="w-4 h-4 text-primary" />
+                  Driver APK (v{driverVer})
+                </a>
+              )}
             </div>
           </div>
 
@@ -214,14 +251,25 @@ function StatusNotification() {
               </div>
               <div className="rounded-xl bg-black/40 border border-white/10 p-3 flex items-center justify-between gap-2">
                 <div>
-                  <div className="text-neutral-400">Alternative Installer</div>
-                  <a
-                    href={msiHref}
-                    download="Vigil-Setup-v0.1.1-x64.msi"
-                    className="text-primary hover:underline font-semibold mt-0.5 inline-block"
-                  >
-                    Windows .MSI (2.8 MB) &rarr;
-                  </a>
+                  <div className="text-neutral-400">Alternative Installers</div>
+                  {msiHref && (
+                    <a
+                      href={msiHref}
+                      download={`Vigil-Setup-v${desktopVer}-x64.msi`}
+                      className="text-primary hover:underline font-semibold mt-0.5 inline-block mr-3"
+                    >
+                      Windows .MSI &rarr;
+                    </a>
+                  )}
+                  {apkHref && (
+                    <a
+                      href={apkHref}
+                      download={`Vigil-Driver-App-v${driverVer}.apk`}
+                      className="text-emerald-300 hover:underline font-semibold mt-0.5 inline-block"
+                    >
+                      Android .APK &rarr;
+                    </a>
+                  )}
                 </div>
                 <a
                   href={`${VIGIL_PORTAL_BASE}/forgot-password`}
@@ -392,15 +440,97 @@ const PRICING_TIERS: PricingTier[] = [
 export default function VigilProductPage() {
   const [activeTab, setActiveTab] = useState("overview");
   const [billingCycle, setBillingCycle] = useState<"monthly" | "annual">("annual");
+  const [verifyMode, setVerifyMode] = useState<"license" | "otp">("license");
   const [downloadEmail, setDownloadEmail] = useState("");
-  const [downloadMsg, setDownloadMsg] = useState<string | null>(null);
+  const [licenseKeyInput, setLicenseKeyInput] = useState("");
+  const [otpInput, setOtpInput] = useState("");
+  const [otpSent, setOtpSent] = useState(false);
+  const [verifyingAccess, setVerifyingAccess] = useState(false);
+  const [downloadError, setDownloadError] = useState<string | null>(null);
+  const [downloadNotice, setDownloadNotice] = useState<string | null>(null);
+  const [unlockedDownloads, setUnlockedDownloads] = useState<UnlockedSubscriberState | null>(null);
 
-  const handleDownloadVerification = (e: React.FormEvent) => {
+  const focusSubscriberVerifyForm = () => {
+    const el = document.getElementById("subscriber-verify-form");
+    el?.scrollIntoView({ behavior: "smooth", block: "center" });
+    const emailInput = document.getElementById("subscriber-verify-email") as HTMLInputElement | null;
+    emailInput?.focus();
+  };
+
+  const handleSendDownloadOtp = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!downloadEmail) return;
-    setDownloadMsg(
-      `Ready for ${downloadEmail}: Click "Download Vigil (.exe)" above, then sign in at ${VIGIL_PORTAL_BASE}/login (or set/reset your workspace password at ${VIGIL_PORTAL_BASE}/forgot-password).`
-    );
+    if (!downloadEmail.trim()) return;
+    setVerifyingAccess(true);
+    setDownloadError(null);
+    setDownloadNotice(null);
+    try {
+      const res = await fetch("/api/vigil/subscriber-downloads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "send_otp", email: downloadEmail.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        setDownloadError(data.error || "Unable to send verification code.");
+      } else {
+        setOtpSent(true);
+        setDownloadNotice(
+          data.devOtpCode
+            ? `${data.message} (Dev OTP: ${data.devOtpCode})`
+            : data.message
+        );
+      }
+    } catch {
+      setDownloadError("Network error while requesting verification code.");
+    } finally {
+      setVerifyingAccess(false);
+    }
+  };
+
+  const handleDownloadVerification = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!downloadEmail.trim()) return;
+    setVerifyingAccess(true);
+    setDownloadError(null);
+    setDownloadNotice(null);
+
+    try {
+      const payload =
+        verifyMode === "license"
+          ? {
+              action: "verify_license",
+              email: downloadEmail.trim(),
+              licenseKey: licenseKeyInput.trim(),
+            }
+          : {
+              action: "verify_otp",
+              email: downloadEmail.trim(),
+              otpCode: otpInput.trim(),
+            };
+
+      const res = await fetch("/api/vigil/subscriber-downloads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success || !data.downloadUrls) {
+        setDownloadError(data.error || "Verification failed. Please check your details.");
+        return;
+      }
+
+      setUnlockedDownloads({
+        subscriber: data.subscriber,
+        portalLoginUrl: data.portalLoginUrl,
+        forgotPasswordUrl: data.forgotPasswordUrl,
+        downloadUrls: data.downloadUrls,
+      });
+      setDownloadNotice("Active subscription verified. Vigil Admin & Driver App downloads are unlocked below.");
+    } catch {
+      setDownloadError("Network error while verifying subscription.");
+    } finally {
+      setVerifyingAccess(false);
+    }
   };
 
   const navTabs = [
@@ -1460,7 +1590,7 @@ export default function VigilProductPage() {
               Download Vigil Software Suite
             </h2>
             <p className="text-neutral-400 max-w-2xl mx-auto text-sm sm:text-base">
-              Deploy Vigil on your office workstations and dispatch mobile tools to your drivers. An active subscription is required to activate your master license key.
+              Starter subscribers receive the Vigil Admin Desktop Suite. Professional and Enterprise subscribers unlock both Vigil Admin Desktop and the Vigil Driver Mobile App (.apk).
             </p>
           </div>
 
@@ -1495,94 +1625,333 @@ export default function VigilProductPage() {
             </div>
           </div>
 
-          {/* Download Box */}
-          <div className="bg-gradient-to-b from-white/[0.04] to-black border border-primary/30 rounded-3xl p-8 sm:p-12 shadow-[0_20px_60px_rgba(232,115,42,0.15)] flex flex-col md:flex-row items-center justify-between gap-8">
-            <div className="flex items-start gap-6">
-              <div className="w-16 h-16 rounded-2xl bg-primary/20 border border-primary/40 flex items-center justify-center shrink-0">
-                <Laptop className="w-8 h-8 text-primary" />
-              </div>
+          {/* Subscriber Verification Status Banner */}
+          {unlockedDownloads && (
+            <div className="mb-8 bg-gradient-to-r from-emerald-950/70 via-emerald-900/40 to-black border border-emerald-500/40 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <div className="flex items-center gap-2 mb-1">
-                  <h3 className="text-2xl font-heading font-bold text-white">
-                    Vigil Desktop Suite
-                  </h3>
-                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-primary/20 text-primary font-semibold border border-primary/30">
-                    v0.1.0 LTS
+                <div className="flex flex-wrap items-center gap-2 mb-1">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+                  <span className="text-white font-bold">
+                    {unlockedDownloads.subscriber.companyName}
+                  </span>
+                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold">
+                    {unlockedDownloads.subscriber.tier} &bull; {unlockedDownloads.subscriber.status}
                   </span>
                 </div>
-                <p className="text-neutral-400 text-sm mb-3">
-                  Windows 10 / 11 / Windows Server (64-bit) &bull; Setup Size: 1.8 MB (.exe) / 2.8 MB (.msi)
+                <p className="text-xs text-emerald-200/80">
+                  Verified for {unlockedDownloads.subscriber.email} (License {unlockedDownloads.subscriber.licenseHint})
                 </p>
-                <div className="flex items-center gap-4 text-xs text-neutral-500">
-                  <span>Signed Desktop Launcher</span>
-                  <span>&bull;</span>
-                  <span>Cloud-Synced Workspace</span>
-                  <span>&bull;</span>
-                  <span>Windows Setup Wizard</span>
+              </div>
+              <a
+                href={unlockedDownloads.portalLoginUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold transition-all whitespace-nowrap"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                Open Admin Web Portal
+              </a>
+            </div>
+          )}
+
+          {/* Dual Download Boxes: Admin Desktop + Driver Mobile APK */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* 1. Vigil Admin Desktop Suite */}
+            <div className="bg-gradient-to-b from-white/[0.04] to-black border border-primary/30 rounded-3xl p-8 shadow-[0_20px_60px_rgba(232,115,42,0.12)] flex flex-col justify-between gap-8">
+              <div className="flex items-start gap-5">
+                <div className="w-14 h-14 rounded-2xl bg-primary/20 border border-primary/40 flex items-center justify-center shrink-0">
+                  <Laptop className="w-7 h-7 text-primary" />
                 </div>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                    <h3 className="text-xl font-heading font-bold text-white">
+                      Vigil Admin Desktop Suite
+                    </h3>
+                    <span className="text-xs px-2.5 py-0.5 rounded-full bg-primary/20 text-primary font-semibold border border-primary/30">
+                      v{unlockedDownloads?.downloadUrls.desktopVersion || "0.1.2"}
+                    </span>
+                  </div>
+                  <p className="text-neutral-400 text-sm mb-3">
+                    Windows 10 / 11 / Windows Server (64-bit) &bull; Tour Dispatch, Settlements &amp; Fleet Radar
+                  </p>
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-neutral-500">
+                    <span>.EXE &amp; .MSI Installers</span>
+                    <span>&bull;</span>
+                    <span>Live Cloud Sync</span>
+                    <span>&bull;</span>
+                    <span>Subscriber Access</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-3">
+                {unlockedDownloads ? (
+                  <>
+                    <a
+                      href={unlockedDownloads.downloadUrls.windowsExe}
+                      download={`Vigil-Setup-v${unlockedDownloads.downloadUrls.desktopVersion}-x64.exe`}
+                      className="bg-primary hover:bg-primary-600 text-white font-bold px-6 py-4 rounded-xl shadow-[0_0_20px_rgba(232,115,42,0.35)] transition-all flex items-center justify-center gap-2 text-center"
+                    >
+                      <Download className="w-5 h-5" />
+                      <span>Download Admin Installer (.exe)</span>
+                    </a>
+                    <div className="flex items-center justify-center gap-3 text-xs text-neutral-400 py-1">
+                      <a
+                        href={unlockedDownloads.downloadUrls.windowsMsi}
+                        download={`Vigil-Setup-v${unlockedDownloads.downloadUrls.desktopVersion}-x64.msi`}
+                        className="hover:text-white underline transition-colors"
+                      >
+                        Download .MSI Package
+                      </a>
+                      <span>&bull;</span>
+                      <a
+                        href={unlockedDownloads.portalLoginUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-white underline transition-colors"
+                      >
+                        Launch Web App &rarr;
+                      </a>
+                    </div>
+                  </>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={focusSubscriberVerifyForm}
+                    className="bg-white/10 hover:bg-primary hover:text-white border border-white/15 text-neutral-200 font-bold px-6 py-4 rounded-xl transition-all flex items-center justify-center gap-2"
+                  >
+                    <Lock className="w-4 h-4 text-primary" />
+                    <span>Verify Subscription to Download (.exe / .msi)</span>
+                  </button>
+                )}
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row md:flex-col gap-3 w-full md:w-auto shrink-0">
-              <a
-                href={VIGIL_EXE_URL}
-                download="Vigil-Setup-v0.1.1-x64.exe"
-                className="bg-primary hover:bg-primary-600 text-white font-bold px-8 py-4 rounded-xl shadow-[0_0_20px_rgba(232,115,42,0.4)] transition-all flex items-center justify-center gap-2 text-center"
-              >
-                <Download className="w-5 h-5" />
-                <span>Download Vigil (.exe)</span>
-              </a>
-              <div className="flex items-center justify-center gap-3 text-xs text-neutral-400 py-1">
-                <a
-                  href={VIGIL_MSI_URL}
-                  download="Vigil-Setup-v0.1.1-x64.msi"
-                  className="hover:text-white underline transition-colors"
-                >
-                  Download .MSI
-                </a>
-                <span>&bull;</span>
-                <a
-                  href={`${VIGIL_PORTAL_BASE}/login`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white underline transition-colors"
-                >
-                  Launch Web App &rarr;
-                </a>
+            {/* 2. Vigil Driver Mobile App APK (Professional & Enterprise Only) */}
+            <div className="bg-gradient-to-b from-white/[0.04] to-black border border-emerald-500/30 rounded-3xl p-8 shadow-[0_20px_60px_rgba(16,185,129,0.1)] flex flex-col justify-between gap-8">
+              <div className="flex items-start gap-5">
+                <div className="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center shrink-0">
+                  <Smartphone className="w-7 h-7 text-emerald-400" />
+                </div>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                    <h3 className="text-xl font-heading font-bold text-white">
+                      Vigil Driver Mobile App
+                    </h3>
+                    <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-semibold border border-emerald-500/30">
+                      v{unlockedDownloads?.downloadUrls.driverAppVersion || "1.0.6"} APK
+                    </span>
+                    <span className="text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-neutral-300 border border-white/15 font-medium">
+                      Pro &amp; Enterprise
+                    </span>
+                  </div>
+                  <p className="text-neutral-400 text-sm mb-3">
+                    Android 8.0+ &bull; Active Tour Dispatch, Live GPS Tracking, Expenses &amp; Push Alerts
+                  </p>
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-neutral-500">
+                    <span>Release Signed APK</span>
+                    <span>&bull;</span>
+                    <span>Background GPS</span>
+                    <span>&bull;</span>
+                    <span>Professional / Enterprise</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-3">
+                {unlockedDownloads ? (
+                  unlockedDownloads.downloadUrls.canDownloadDriverApp &&
+                  unlockedDownloads.downloadUrls.driverApk ? (
+                    <>
+                      <a
+                        href={unlockedDownloads.downloadUrls.driverApk}
+                        download={`Vigil-Driver-App-v${unlockedDownloads.downloadUrls.driverAppVersion}.apk`}
+                        className="bg-emerald-500 hover:bg-emerald-400 text-black font-bold px-6 py-4 rounded-xl shadow-[0_0_20px_rgba(16,185,129,0.35)] transition-all flex items-center justify-center gap-2 text-center"
+                      >
+                        <Download className="w-5 h-5" />
+                        <span>Download Driver App (.apk)</span>
+                      </a>
+                      <div className="flex items-center justify-center gap-3 text-xs text-neutral-400 py-1">
+                        <span>Enable &ldquo;Install unknown apps&rdquo; on driver Android device</span>
+                      </div>
+                    </>
+                  ) : (
+                    <div className="space-y-3">
+                      <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs leading-relaxed">
+                        Driver Mobile App is included exclusively with{" "}
+                        <span className="font-bold text-white">Professional</span> and{" "}
+                        <span className="font-bold text-white">Enterprise</span> plans (Your plan:{" "}
+                        <span className="font-semibold">{unlockedDownloads.subscriber.tier}</span>).
+                      </div>
+                      <Link
+                        href="/checkout/vigil?tier=professional"
+                        className="bg-white/10 hover:bg-primary hover:text-white border border-white/20 text-white font-bold px-6 py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 text-sm"
+                      >
+                        <ArrowRight className="w-4 h-4" />
+                        <span>Upgrade to Professional for Driver App</span>
+                      </Link>
+                    </div>
+                  )
+                ) : (
+                  <button
+                    type="button"
+                    onClick={focusSubscriberVerifyForm}
+                    className="bg-white/10 hover:bg-emerald-500 hover:text-black border border-white/15 text-neutral-200 font-bold px-6 py-4 rounded-xl transition-all flex items-center justify-center gap-2"
+                  >
+                    <Lock className="w-4 h-4 text-emerald-400" />
+                    <span>Verify Pro / Enterprise Subscription (.apk)</span>
+                  </button>
+                )}
               </div>
             </div>
           </div>
 
-          {/* Verification / License Recovery for Existing Subscribers */}
-          <div className="mt-12 bg-white/[0.02] border border-white/5 rounded-2xl p-6 sm:p-8">
-            <h4 className="text-white font-bold text-sm mb-2 flex items-center gap-2">
-              <Key className="w-4 h-4 text-primary" />
-              Existing Subscriber? Retrieve Your Installer &amp; License Credentials
-            </h4>
-            <p className="text-neutral-400 text-xs mb-6">
-              Enter your registered subscriber email below to receive your direct download URL and active license activation token:
-            </p>
+          {/* Subscriber Verification Form */}
+          <div
+            id="subscriber-verify-form"
+            className="mt-10 bg-white/[0.02] border border-white/10 rounded-2xl p-6 sm:p-8"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+              <div>
+                <h4 className="text-white font-bold text-base flex items-center gap-2">
+                  <ShieldCheck className="w-5 h-5 text-primary" />
+                  Subscriber Verification Portal (Admin &amp; Driver App Access)
+                </h4>
+                <p className="text-neutral-400 text-xs mt-1">
+                  Verify your active Vigil subscription using your registered company email and license key, or request a 6-digit email verification code.
+                </p>
+              </div>
+              <div className="inline-flex p-1 rounded-xl bg-black/60 border border-white/10 self-start">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setVerifyMode("license");
+                    setDownloadError(null);
+                  }}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                    verifyMode === "license"
+                      ? "bg-primary text-white"
+                      : "text-neutral-400 hover:text-white"
+                  }`}
+                >
+                  License Key
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setVerifyMode("otp");
+                    setDownloadError(null);
+                  }}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                    verifyMode === "otp"
+                      ? "bg-primary text-white"
+                      : "text-neutral-400 hover:text-white"
+                  }`}
+                >
+                  Email OTP Code
+                </button>
+              </div>
+            </div>
 
-            <form onSubmit={handleDownloadVerification} className="flex flex-col sm:flex-row gap-3">
-              <input
-                type="email"
-                required
-                value={downloadEmail}
-                onChange={(e) => setDownloadEmail(e.target.value)}
-                placeholder="your-company-email@domain.com"
-                className="flex-1 bg-black/60 border border-white/15 focus:border-primary rounded-xl px-4 py-3 text-white text-sm outline-none"
-              />
-              <button
-                type="submit"
-                className="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-6 py-3 rounded-xl text-sm transition-all whitespace-nowrap"
-              >
-                Retrieve Access
-              </button>
-            </form>
+            {verifyMode === "license" ? (
+              <form onSubmit={handleDownloadVerification} className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <input
+                  id="subscriber-verify-email"
+                  type="email"
+                  required
+                  value={downloadEmail}
+                  onChange={(e) => setDownloadEmail(e.target.value)}
+                  placeholder="Subscriber email (company@domain.com)"
+                  className="bg-black/60 border border-white/15 focus:border-primary rounded-xl px-4 py-3 text-white text-sm outline-none"
+                />
+                <input
+                  type="text"
+                  required
+                  value={licenseKeyInput}
+                  onChange={(e) => setLicenseKeyInput(e.target.value)}
+                  placeholder="Vigil License Key (e.g. VIGIL-XXXX-XXXX)"
+                  className="bg-black/60 border border-white/15 focus:border-primary rounded-xl px-4 py-3 text-white text-sm font-mono outline-none"
+                />
+                <button
+                  type="submit"
+                  disabled={verifyingAccess}
+                  className="bg-primary hover:bg-primary-600 disabled:opacity-60 text-white font-semibold px-6 py-3 rounded-xl text-sm transition-all flex items-center justify-center gap-2 whitespace-nowrap"
+                >
+                  {verifyingAccess ? (
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                  ) : (
+                    <Key className="w-4 h-4" />
+                  )}
+                  <span>Unlock Downloads</span>
+                </button>
+              </form>
+            ) : (
+              <div className="space-y-3">
+                <form onSubmit={handleSendDownloadOtp} className="flex flex-col sm:flex-row gap-3">
+                  <input
+                    id="subscriber-verify-email"
+                    type="email"
+                    required
+                    value={downloadEmail}
+                    onChange={(e) => setDownloadEmail(e.target.value)}
+                    placeholder="Registered subscriber email (company@domain.com)"
+                    className="flex-1 bg-black/60 border border-white/15 focus:border-primary rounded-xl px-4 py-3 text-white text-sm outline-none"
+                  />
+                  <button
+                    type="submit"
+                    disabled={verifyingAccess}
+                    className="bg-white/10 hover:bg-white/20 disabled:opacity-60 border border-white/20 text-white font-semibold px-6 py-3 rounded-xl text-sm transition-all flex items-center justify-center gap-2 whitespace-nowrap"
+                  >
+                    {verifyingAccess ? (
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                    ) : (
+                      <Mail className="w-4 h-4" />
+                    )}
+                    <span>{otpSent ? "Resend 6-Digit Code" : "Send 6-Digit Code"}</span>
+                  </button>
+                </form>
 
-            {downloadMsg && (
-              <div className="mt-4 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs">
-                {downloadMsg}
+                {otpSent && (
+                  <form onSubmit={handleDownloadVerification} className="flex flex-col sm:flex-row gap-3">
+                    <input
+                      type="text"
+                      inputMode="numeric"
+                      pattern="\d{6}"
+                      maxLength={6}
+                      required
+                      value={otpInput}
+                      onChange={(e) => setOtpInput(e.target.value.replace(/\D/g, ""))}
+                      placeholder="Enter 6-digit code from email"
+                      className="flex-1 bg-black/60 border border-primary/40 focus:border-primary rounded-xl px-4 py-3 text-white text-sm font-mono tracking-widest outline-none"
+                    />
+                    <button
+                      type="submit"
+                      disabled={verifyingAccess || otpInput.length !== 6}
+                      className="bg-primary hover:bg-primary-600 disabled:opacity-60 text-white font-semibold px-6 py-3 rounded-xl text-sm transition-all flex items-center justify-center gap-2 whitespace-nowrap"
+                    >
+                      {verifyingAccess ? (
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                      ) : (
+                        <CheckCircle2 className="w-4 h-4" />
+                      )}
+                      <span>Verify &amp; Unlock</span>
+                    </button>
+                  </form>
+                )}
+              </div>
+            )}
+
+            {downloadError && (
+              <div className="mt-4 p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 shrink-0" />
+                <span>{downloadError}</span>
+              </div>
+            )}
+
+            {downloadNotice && (
+              <div className="mt-4 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
+                <span>{downloadNotice}</span>
               </div>
             )}
           </div>

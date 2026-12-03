@@ -151,11 +151,11 @@ export function createVigilSoftwareSchema() {
     name: "Vigil Tour Management & Fleet OS",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Windows 10, Windows 11, macOS, Linux, Web",
-    softwareVersion: "0.1.1",
+    softwareVersion: "0.1.2",
     url: `${siteUrl}/products/vigil`,
     downloadUrl:
       process.env.NEXT_PUBLIC_VIGIL_WINDOWS_EXE_URL ||
-      "https://zrlsaiygvlgaizedpbdr.supabase.co/storage/v1/object/public/bitgard-releases/vigil/Vigil-Setup-v0.1.1-x64.exe",
+      "https://zrlsaiygvlgaizedpbdr.supabase.co/storage/v1/object/public/bitgard-releases/vigil/Vigil-Setup-v0.1.2-x64.exe",
     image: `${siteUrl}/opengraph-image`,
     screenshot: `${siteUrl}/opengraph-image`,
     description:

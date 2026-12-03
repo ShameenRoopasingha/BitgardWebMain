@@ -1,17 +1,13 @@
 import { NextResponse } from "next/server";
 import { getSiteUrl } from "@/lib/seo";
 import { VIGIL_FAQS, HOMEPAGE_FAQS, PRICING_FAQS } from "@/lib/faq-data";
+import { getConfiguredVigilUrls, VIGIL_DESKTOP_VERSION } from "@/lib/vigil-releases";
 
 export const dynamic = "force-dynamic";
 
 export function GET() {
   const siteUrl = getSiteUrl();
-  const exeUrl =
-    process.env.NEXT_PUBLIC_VIGIL_WINDOWS_EXE_URL ||
-    "https://zrlsaiygvlgaizedpbdr.supabase.co/storage/v1/object/public/bitgard-releases/vigil/Vigil-Setup-v0.1.1-x64.exe";
-  const msiUrl =
-    process.env.NEXT_PUBLIC_VIGIL_WINDOWS_MSI_URL ||
-    "https://zrlsaiygvlgaizedpbdr.supabase.co/storage/v1/object/public/bitgard-releases/vigil/Vigil-Setup-v0.1.1-x64.msi";
+  const { windowsExe: exeUrl, windowsMsi: msiUrl } = getConfiguredVigilUrls();
 
   const faqMarkdown = [...VIGIL_FAQS, ...HOMEPAGE_FAQS, ...PRICING_FAQS]
     .map((item) => `### ${item.q}\n\n${item.a}`)
@@ -28,7 +24,7 @@ export function GET() {
 
 ---
 
-## 1. Vigil Tour Management & Fleet OS (v0.1.1)
+## 1. Vigil Tour Management & Fleet OS (v${VIGIL_DESKTOP_VERSION})
 
 Product URL: ${siteUrl}/products/vigil
 Checkout URL: ${siteUrl}/checkout/vigil

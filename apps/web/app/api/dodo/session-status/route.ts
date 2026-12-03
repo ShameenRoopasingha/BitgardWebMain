@@ -13,13 +13,9 @@ import {
   type VigilTier,
 } from '@bitgard/database';
 import { verifyCheckoutSessionCookieValue } from '@/lib/checkout-email-otp';
+import { getSubscriberVigilDownloadUrls } from '@/lib/vigil-releases';
 
 export const dynamic = 'force-dynamic';
-
-const DEFAULT_EXE_URL =
-  'https://zrlsaiygvlgaizedpbdr.supabase.co/storage/v1/object/public/bitgard-releases/vigil/Vigil-Setup-v0.1.1-x64.exe';
-const DEFAULT_MSI_URL =
-  'https://zrlsaiygvlgaizedpbdr.supabase.co/storage/v1/object/public/bitgard-releases/vigil/Vigil-Setup-v0.1.1-x64.msi';
 
 function resolveVigilBaseUrl(): string {
   const syncUrl =
@@ -91,8 +87,6 @@ export async function GET(request: Request) {
     const planParam = searchParams.get('plan')?.trim() || '';
     const billingParam = searchParams.get('billing')?.trim() || '';
 
-    const windowsExeUrl = process.env.NEXT_PUBLIC_VIGIL_WINDOWS_EXE_URL?.trim() || DEFAULT_EXE_URL;
-    const windowsMsiUrl = process.env.NEXT_PUBLIC_VIGIL_WINDOWS_MSI_URL?.trim() || DEFAULT_MSI_URL;
     const vigilBaseUrl = resolveVigilBaseUrl();
 
     if (!sessionId || sessionId === '{CHECKOUT_SESSION_ID}' || sessionId.length < 6) {
@@ -158,7 +152,7 @@ export async function GET(request: Request) {
         pending: true,
         paymentStatus: sessionData.payment_status || 'processing',
         portalLoginUrl: `${vigilBaseUrl}/login`,
-        downloadUrls: { windowsExe: windowsExeUrl, windowsMsi: windowsMsiUrl },
+        downloadUrls: null,
       });
     }
 
@@ -369,6 +363,8 @@ export async function GET(request: Request) {
       }
     }
 
+    const downloadUrls = await getSubscriberVigilDownloadUrls(subscription.tier);
+
     const hasMatchingSessionCookie = verifyCheckoutSessionCookieValue(
       request.headers.get('cookie'),
       sessionId
@@ -391,8 +387,11 @@ export async function GET(request: Request) {
             portalLoginUrl: `${vigilBaseUrl}/login`,
             forgotPasswordUrl: `${vigilBaseUrl}/forgot-password`,
             downloadUrls: {
-              windowsExe: windowsExeUrl,
-              windowsMsi: windowsMsiUrl,
+              windowsExe: downloadUrls.windowsExe,
+              windowsMsi: downloadUrls.windowsMsi,
+              driverApk: downloadUrls.driverApk,
+              desktopVersion: downloadUrls.desktopVersion,
+              driverAppVersion: downloadUrls.driverAppVersion,
             },
           }
         : {
@@ -407,8 +406,11 @@ export async function GET(request: Request) {
             portalLoginUrl: `${vigilBaseUrl}/login`,
             forgotPasswordUrl: `${vigilBaseUrl}/forgot-password`,
             downloadUrls: {
-              windowsExe: windowsExeUrl,
-              windowsMsi: windowsMsiUrl,
+              windowsExe: downloadUrls.windowsExe,
+              windowsMsi: downloadUrls.windowsMsi,
+              driverApk: downloadUrls.driverApk,
+              desktopVersion: downloadUrls.desktopVersion,
+              driverAppVersion: downloadUrls.driverAppVersion,
             },
           },
       { headers: { 'Cache-Control': 'no-store' } }
