@@ -7,10 +7,10 @@ import Link from "next/link";
 
 export default function AboutPage() {
   const timeline = [
-    { year: "2018", title: "The Foundation", desc: "Bitgard was founded with a mission to simplify complex business operations through elegant software." },
-    { year: "2020", title: "Launch of POS v1", desc: "Our flagship Point of Sale system launched, quickly becoming the backbone for hundreds of retail stores." },
-    { year: "2023", title: "Ecosystem Expansion", desc: "Introduced Vigil (Tour & Fleet Operations) and HRM Systems, completing our unified business suite." },
-    { year: "Today", title: "Global Scale", desc: "Powering over 5,000 businesses worldwide with our secure, scalable infrastructure." }
+    { year: "2018", title: "The Foundation", desc: "Bitgard Technologies was founded with a mission to simplify complex business operations through offline-resilient software." },
+    { year: "2020", title: "Launch of POS v1", desc: "Bitgard POS + Inventory launched, quickly becoming the retail and hospitality backbone for hundreds of stores." },
+    { year: "2023", title: "Ecosystem Expansion", desc: "Introduced Vigil Tour Management & Fleet OS for travel and rental fleets alongside our standalone Bitgard HRM platform." },
+    { year: "Today", title: "Enterprise-Grade Ecosystem", desc: "Delivering secure, high-availability desktop, cloud, and mobile software built to OWASP security standards for growing teams worldwide." }
   ];
 
   return (
