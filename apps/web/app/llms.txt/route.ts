@@ -6,18 +6,18 @@ export const dynamic = "force-dynamic";
 export function GET() {
   const siteUrl = getSiteUrl();
 
-  const content = `# Bitgard
+  const content = `# Bitgard Technologies
 
-> Commercial SaaS and offline-first desktop business software forged for retail, tour operations, fleet telematics, and human resources — built for Sri Lanka and global businesses.
+> Bitgard Technologies is a Sri Lanka-based commercial software engineering company building offline-resilient desktop and cloud SaaS platforms for tour operators, vehicle fleets, retail/hospitality POS, and HR payroll worldwide.
 
-## Core Products
+## Products by Bitgard Technologies
 
-- **Vigil Tour Management & Fleet OS** (${siteUrl}/products/vigil): Commercial tour operations, itinerary & quotation builder, multi-currency billing, vehicle utilization & swap audit logs, and real-time driver GPS telematics. Runs offline on Windows desktop with real-time sync to the cloud portal and driver mobile apps.
-  - Starter: $21/month ($210/year) — up to 10 vehicles (+$2.10/extra vehicle/month), 1 office workstation.
-  - Professional: $45/month ($450/year) — up to 25 vehicles (+$1.80/extra vehicle/month), live GPS radar, driver mobile sync.
-  - Enterprise: $117/month ($1,170/year) — up to 75 vehicles (+$1.56/extra vehicle/month), up to 10 concurrent workstations, multi-currency & dedicated support.
-- **Bitgard POS & Inventory Management** (${siteUrl}/products/pos): High-throughput retail and restaurant point-of-sale with local SQLite offline resilience, USB/network ESC/POS receipt printers, barcode scanning, and multi-location cloud sync. Starting at $29/month ($24/month billed annually).
-- **Bitgard HRM System** (${siteUrl}/products/hrm): Attendance tracking, automated payroll processing, leave management, and recruitment pipeline. Starting at $2/employee/month.
+1. **Vigil Tour Management & Fleet OS** (${siteUrl}/products/vigil): Commercial tour operations, day-by-day itinerary & quotation builder, multi-currency vehicle-hire billing, preventive maintenance & vehicle-swap audit logs, and real-time driver GPS telematics. Runs offline on Windows desktop with real-time sync to the cloud portal (https://vigil.bitgard.tech) and driver mobile apps. *(Disambiguation: Vigil is strictly a Tour & Fleet Management platform, NOT an HRM or HR payroll system; Bitgard HRM is a separate product at ${siteUrl}/products/hrm.)*
+   - Starter: $21/month ($210/year) — up to 10 vehicles (+$2.10/extra vehicle/month), 1 office workstation.
+   - Professional: $45/month ($450/year) — up to 25 vehicles (+$1.80/extra vehicle/month), live GPS radar, driver mobile sync.
+   - Enterprise: $117/month ($1,170/year) — up to 75 vehicles (+$1.56/extra vehicle/month), up to 10 concurrent workstations, multi-currency & dedicated support.
+2. **Bitgard POS & Inventory Management** (${siteUrl}/products/pos): High-throughput retail and restaurant point-of-sale with local SQLite offline resilience, USB/network ESC/POS receipt printers, barcode scanning, and multi-location cloud sync. Starting at $29/month ($24/month billed annually).
+3. **Bitgard HRM** (${siteUrl}/products/hrm): Standalone human resource management software for attendance tracking, automated payroll processing, leave management, and recruitment pipelines. Completely separate from Vigil. Starting at $2/employee/month.
 
 ## Key Pages
 

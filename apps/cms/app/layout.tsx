@@ -43,6 +43,13 @@ export const metadata: Metadata = {
     template: "%s | Bitgard CMS",
   },
   description: "Content management system for Bitgard website",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: ["/favicon.ico"],
+  },
   robots: {
     index: false,
     follow: false,
@@ -50,7 +57,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2196f3",
+  themeColor: "#E8732A",
   width: "device-width",
   initialScale: 1,
 };

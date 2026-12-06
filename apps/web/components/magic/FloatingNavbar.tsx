@@ -8,6 +8,7 @@ import {
 } from "framer-motion";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
+import Image from "next/image";
 import { Home, Info, Phone, MonitorSmartphone, Menu, X, ChevronDown, Package, FileText, Briefcase, HelpCircle } from "lucide-react";
 
 export const FloatingNavbar = ({ className }: { className?: string }) => {
@@ -17,9 +18,9 @@ export const FloatingNavbar = ({ className }: { className?: string }) => {
       name: "Products", 
       link: "/products",
       dropdown: [
+        { name: "Vigil Tour & Fleet OS", link: "/products/vigil", desc: "Tour itineraries, vehicle billing & live GPS.", icon: <Package className="w-5 h-5 text-primary" /> },
         { name: "POS + Inventory", link: "/products/pos", desc: "Sell smarter. Stock effortlessly.", icon: <MonitorSmartphone className="w-5 h-5 text-primary" /> },
-        { name: "Vigil", link: "/products/vigil", desc: "Tour & fleet management software.", icon: <Package className="w-5 h-5 text-primary" /> },
-        { name: "HRM System", link: "/products/hrm", desc: "Your people, perfectly managed.", icon: <Briefcase className="w-5 h-5 text-primary" /> }
+        { name: "Bitgard HRM", link: "/products/hrm", desc: "Your people, perfectly managed.", icon: <Briefcase className="w-5 h-5 text-primary" /> }
       ]
     },
     { name: "Solutions", link: "/solutions" },
@@ -65,9 +66,17 @@ export const FloatingNavbar = ({ className }: { className?: string }) => {
           className
         )}
       >
-        <div className="flex items-center gap-2 mr-4">
-            <span className="font-heading font-bold text-xl tracking-wider text-white">BITGARD</span>
-        </div>
+        <Link href="/" className="flex items-center gap-2.5 mr-4 group">
+            <Image
+              src="/logo-mark.png"
+              alt="Bitgard Logo"
+              width={28}
+              height={28}
+              className="object-contain transition-transform duration-200 group-hover:scale-105"
+              priority
+            />
+            <span className="font-heading font-bold text-xl tracking-wider text-white group-hover:text-primary transition-colors">BITGARD</span>
+        </Link>
         {navItems.map((navItem: any, idx: number) => (
           <div 
             key={`link=${idx}`} 

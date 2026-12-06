@@ -6,7 +6,7 @@ import { CheckCircle2, X, HelpCircle, ChevronDown } from "lucide-react";
 
 export default function PricingPage() {
   const [billingCycle, setBillingCycle] = useState<"monthly" | "annual">("annual");
-  const [activeProduct, setActiveProduct] = useState<"pos" | "vehicle" | "hrm">("pos");
+  const [activeProduct, setActiveProduct] = useState<"pos" | "vehicle" | "hrm">("vehicle");
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
 
   const pricingData = {
@@ -75,9 +75,9 @@ export default function PricingPage() {
           {/* Product Selector Tabs */}
           <div className="inline-flex bg-white/5 border border-white/10 rounded-2xl p-1.5 mb-8 max-w-full overflow-x-auto scrollbar-hide">
             {[
+              { id: "vehicle", label: "Vigil Tour & Fleet OS" },
               { id: "pos", label: "POS + Inventory" },
-              { id: "vehicle", label: "Vigil" },
-              { id: "hrm", label: "HRM System" }
+              { id: "hrm", label: "Bitgard HRM" }
             ].map(prod => (
               <button
                 key={prod.id}

@@ -3,9 +3,9 @@ import { RouteSchemaShell } from "@/components/seo/RouteSchemaShell";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "About Bitgard — Our Story, Mission & Engineering Vision",
+  title: "About Bitgard Technologies — Our Story, Mission & Vision",
   description:
-    "Learn how Bitgard builds offline-resilient, zero-trust business operating systems powering tour fleets, retail POS networks, and teams globally.",
+    "Bitgard Technologies is a Sri Lanka-based software company building offline-resilient desktop and cloud SaaS platforms—Vigil Tour & Fleet OS, Bitgard POS + Inventory, and Bitgard HRM—for global businesses.",
   path: "/about",
 });
 

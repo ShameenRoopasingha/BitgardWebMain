@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { BITGARD_LOGO_MARK_DATA_URI } from "./logo-mark-data";
 
 export function renderSocialCardImage() {
   return new ImageResponse(
@@ -33,22 +34,18 @@ export function renderSocialCardImage() {
               gap: "14px",
             }}
           >
-            <div
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={BITGARD_LOGO_MARK_DATA_URI}
+              alt="Bitgard Logo"
+              width={52}
+              height={52}
               style={{
-                width: "44px",
-                height: "44px",
-                borderRadius: "10px",
-                backgroundColor: "#E8732A",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: "24px",
-                fontWeight: 800,
-                color: "#000000",
+                width: "52px",
+                height: "52px",
+                objectFit: "contain",
               }}
-            >
-              B
-            </div>
+            />
             <span
               style={{
                 fontSize: "30px",
@@ -111,9 +108,9 @@ export function renderSocialCardImage() {
             color: "#D4D4D4",
           }}
         >
-          <span>Vigil Fleet OS &bull; Bitgard POS &bull; HRM Suite</span>
+          <span>Vigil Fleet OS &bull; Bitgard POS &bull; Bitgard HRM</span>
           <span style={{ color: "#E8732A", fontWeight: 700 }}>
-            Sri Lanka &amp; Global
+            Bitgard Technologies &bull; Sri Lanka &amp; Global
           </span>
         </div>
       </div>

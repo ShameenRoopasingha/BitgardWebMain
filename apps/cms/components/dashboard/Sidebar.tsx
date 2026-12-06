@@ -87,7 +87,7 @@ export function Sidebar({
         <Link href="/dashboard" className="flex items-center gap-3">
           <div className="relative w-10 h-10 flex-shrink-0">
             <Image
-              src="/logo.png"
+              src="/logo-mark.png"
               alt="Bitgard Logo"
               fill
               className="object-contain"

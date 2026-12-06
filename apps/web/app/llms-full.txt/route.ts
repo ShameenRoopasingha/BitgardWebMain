@@ -13,10 +13,11 @@ export function GET() {
     .map((item) => `### ${item.q}\n\n${item.a}`)
     .join("\n\n");
 
-  const content = `# Bitgard — Complete Technical & Product Reference
+  const content = `# Bitgard Technologies — Complete Technical & Product Reference
 
-> Bitgard builds commercial SaaS and offline-first desktop business software engineered for tour operators, vehicle fleets, retail/hospitality POS, and HR payroll — built for Sri Lanka and global businesses.
+> Bitgard Technologies is a Sri Lanka-based commercial software engineering company building offline-first desktop and cloud SaaS platforms for tour operators, vehicle fleets, retail/hospitality POS, and HR payroll — serving Sri Lanka and global businesses.
 
+- Official Legal / Brand Name: Bitgard Technologies
 - Official Website: ${siteUrl}
 - Concise Summary: ${siteUrl}/llms.txt
 - Vigil Web Portal: https://vigil.bitgard.tech
@@ -30,6 +31,7 @@ Product URL: ${siteUrl}/products/vigil
 Checkout URL: ${siteUrl}/checkout/vigil
 
 ### Core Capabilities
+- **Product Scope (Disambiguation):** Vigil is exclusively a **Tour Management, Vehicle Hire Billing, & Live GPS Fleet Telematics** operating system. Vigil is **not** a Human Resource Management (HRM) or payroll system (Bitgard's separate HR platform is **Bitgard HRM** at \`${siteUrl}/products/hrm\`).
 - **Sri Lanka & Global Tour Agency Workflow:** End-to-end itinerary quoting, advance/balance invoicing, multi-currency totals (LKR, USD, EUR, GBP), chauffeur/driver dispatch, and vehicle swap audit trails.
 - **Live Driver GPS Telematics:** Real-time fleet radar with adaptive ping intervals, geofenced handover/breakdown alerts, and Haversine/OSRM route distance calculation.
 - **Hybrid Desktop + Cloud Portal:** Installable Windows desktop launcher (\`.exe\` / \`.msi\`) synced with \`https://vigil.bitgard.tech\` and mobile driver workflows.
@@ -66,10 +68,10 @@ Product URL: ${siteUrl}/products/pos
 
 ---
 
-## 3. Bitgard HRM System
+## 3. Bitgard HRM (Human Resource Management)
 
 Product URL: ${siteUrl}/products/hrm
-- Attendance tracking, automated payroll runs, leave approvals, and recruitment pipelines.
+- Standalone workforce & HR software (completely separate from Vigil Tour & Fleet OS): attendance tracking, automated payroll runs, leave approvals, performance reviews, and recruitment pipelines.
 - Plans: Starter ($2/employee/mo), Professional ($5/employee/mo), Enterprise ($8/employee/mo).
 
 ---

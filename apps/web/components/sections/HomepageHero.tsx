@@ -23,9 +23,9 @@ export function HomepageHero() {
 
             {/* Heading: Left-to-right gradient text (#FFFFFF -> #9B9B9B), max-w-[680px], text-balance, meaningful line break */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight max-w-[680px] text-balance bg-gradient-to-r from-white to-[#9B9B9B] bg-clip-text text-transparent leading-tight mb-5">
-              Dedicated software for
+              Vigil Fleet OS &amp;
               <br />
-              fleets and retail stores
+              offline business software
             </h1>
 
             {/* Subheading: max-w-[680px], text-pretty */}

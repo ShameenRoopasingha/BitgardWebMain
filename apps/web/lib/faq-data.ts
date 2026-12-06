@@ -5,6 +5,10 @@ export interface FaqItem {
 
 export const HOMEPAGE_FAQS: FaqItem[] = [
   {
+    q: "What is Bitgard Technologies and what software does it build?",
+    a: "Bitgard Technologies is a commercial software engineering company based in Sri Lanka building offline-resilient desktop and cloud SaaS platforms for global businesses: Vigil Tour Management & Fleet OS (for tour operators, vehicle hire billing, and live GPS telematics), Bitgard POS + Inventory (for retail and restaurants), and Bitgard HRM (a separate payroll and attendance platform).",
+  },
+  {
     q: "Do you offer a free trial or demo version?",
     a: "No. Bitgard provides commercial, enterprise grade software with dedicated local infrastructure, instant cryptographic license provisioning, and guaranteed uptime. You can subscribe month to month with no long term lock in and cancel at any time.",
   },
@@ -61,6 +65,10 @@ export const VIGIL_FAQS: FaqItem[] = [
   {
     q: "What is Vigil Tour Management & Fleet OS?",
     a: "Vigil by Bitgard is a commercial tour operations, rental fleet billing, itinerary management, and live GPS telematics suite designed for travel agencies, chauffeur fleets, and multi-branch vehicle rental operators in Sri Lanka and worldwide.",
+  },
+  {
+    q: "Is Vigil an HRM or HR payroll system?",
+    a: "No. Vigil is strictly a Tour Management, Vehicle Hire Billing, Day-by-Day Itinerary, and Live GPS Fleet Telematics platform—not a Human Resource Management (HRM) or employee payroll system. Bitgard's separate human-resource software is Bitgard HRM.",
   },
   {
     q: "How does Vigil vehicle pricing and extra-vehicle billing work?",

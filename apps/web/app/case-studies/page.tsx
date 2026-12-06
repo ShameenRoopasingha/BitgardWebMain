@@ -8,36 +8,36 @@ import Link from "next/link";
 export default function CaseStudiesPage() {
   const caseStudies = [
     {
-      id: "global-mart",
-      company: "GlobalMart Supermarkets",
-      industry: "Retail POS",
-      title: "Scaling to 10,000 Locations with Zero Downtime",
-      desc: "How a national supermarket chain migrated their legacy on-premise infrastructure to Bitgard's cloud-native POS, resulting in unparalleled uptime during peak holiday seasons.",
-      metrics: [
-        { label: "Uptime", value: "99.999%", icon: Clock },
-        { label: "IT Costs", value: "-40%", icon: TrendingUp }
-      ],
-      img: "https://images.unsplash.com/photo-1534723452862-4c874018d66d?auto=format&fit=crop&q=80&w=1200"
-    },
-    {
       id: "apex-rentals",
       company: "Apex Fleet Rentals",
-      industry: "Fleet Management",
+      industry: "Vigil Tour & Fleet OS",
       title: "Increasing Fleet Utilization by 35%",
-      desc: "Apex struggled with fragmented booking systems and lost inventory. By deploying our integrated Vigil fleet system, they achieved total visibility and automated their maintenance schedules.",
+      desc: "Apex struggled with fragmented booking systems and lost mileage fees. By deploying Vigil Tour Management & Fleet OS by Bitgard Technologies, they achieved total visibility, live GPS dispatch, and automated maintenance schedules.",
       metrics: [
         { label: "Utilization", value: "+35%", icon: TrendingUp },
         { label: "Loss Prevention", value: "100%", icon: Shield }
       ],
       img: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&q=80&w=1200",
+    },
+    {
+      id: "global-mart",
+      company: "GlobalMart Supermarkets",
+      industry: "Bitgard POS",
+      title: "Scaling to 10,000 Locations with Zero Downtime",
+      desc: "How a national supermarket chain migrated their legacy on-premise infrastructure to Bitgard Technologies' offline-resilient POS, resulting in unparalleled uptime during peak holiday seasons.",
+      metrics: [
+        { label: "Uptime", value: "99.999%", icon: Clock },
+        { label: "IT Costs", value: "-40%", icon: TrendingUp }
+      ],
+      img: "https://images.unsplash.com/photo-1534723452862-4c874018d66d?auto=format&fit=crop&q=80&w=1200",
       reverse: true
     },
     {
       id: "tech-corp",
       company: "TechCorp Industries",
-      industry: "HRM System",
+      industry: "Bitgard HRM",
       title: "Streamlining Payroll for 5,000+ Employees across 12 Countries",
-      desc: "Managing international payroll and compliance was a nightmare for TechCorp. Bitgard's HRM system automated their entire pipeline, ensuring 100% tax compliance globally.",
+      desc: "Managing international payroll and compliance was a nightmare for TechCorp. Bitgard HRM automated their entire pipeline, ensuring 100% tax compliance globally.",
       metrics: [
         { label: "Processing Time", value: "-80%", icon: Clock },
         { label: "Compliance", value: "100%", icon: Shield }

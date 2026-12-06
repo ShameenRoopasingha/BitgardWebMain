@@ -38,7 +38,7 @@ export default function HRMProductPage() {
               </div>
               
               <h1 className="text-5xl md:text-7xl font-heading font-bold text-white mb-6 leading-tight drop-shadow-[0_0_15px_rgba(232,115,42,0.3)]">
-                HRM System
+                Bitgard HRM
               </h1>
               
               <h2 className="text-2xl font-subheading text-primary mb-6">Your people, perfectly managed.</h2>

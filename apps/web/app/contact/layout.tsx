@@ -3,9 +3,9 @@ import { RouteSchemaShell } from "@/components/seo/RouteSchemaShell";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Contact Bitgard Sales & Technical Support",
+  title: "Contact Bitgard Technologies — Sales & Technical Support",
   description:
-    "Connect with Bitgard engineering and licensing specialists for enterprise Vigil deployments, custom integrations, or commercial support.",
+    "Connect with Bitgard Technologies engineering and licensing specialists for Vigil Tour & Fleet OS, Bitgard POS + Inventory, Bitgard HRM, or enterprise deployments.",
   path: "/contact",
 });
 

@@ -4,7 +4,7 @@
  * =============================================================================
  * 
  * Left-aligned hero with TextType typing animation showcasing
- * what Bitgard Pvt Ltd does.
+ * what Bitgard Technologies does.
  * 
  * @author Bitgard Development Team
  * @version 2.0.0
@@ -131,7 +131,7 @@ export function HeroClient({ content }: { content: any }) {
                         }
                     }}
                 >
-                    Bitgard (Pvt) Ltd — Software Company
+                    Bitgard Technologies — Software Company
                 </div>
 
                 {/* Main Headline - Left aligned, golden ratio typography (φ = 1.618) */}

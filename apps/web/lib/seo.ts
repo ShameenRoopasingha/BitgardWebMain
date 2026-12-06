@@ -45,21 +45,21 @@ export function buildPageMetadata({
       type,
       locale: "en_US",
       url: canonicalUrl,
-      siteName: "Bitgard",
-      title: `${title} | Bitgard`,
+      siteName: "Bitgard Technologies",
+      title: `${title} | Bitgard Technologies`,
       description,
       images: [
         {
           url: "/opengraph-image",
           width: 1200,
           height: 630,
-          alt: `${title} — Bitgard`,
+          alt: `${title} — Bitgard Technologies`,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} | Bitgard`,
+      title: `${title} | Bitgard Technologies`,
       description,
       images: ["/twitter-image"],
     },
@@ -72,24 +72,31 @@ export function createOrganizationSchema() {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": `${siteUrl}/#organization`,
-    name: "Bitgard",
+    name: "Bitgard Technologies",
+    legalName: "Bitgard Technologies",
+    alternateName: ["Bitgard"],
     url: siteUrl,
     logo: `${siteUrl}/logo.png`,
     email: "support@bitgard.com",
     sameAs: ["https://vigil.bitgard.tech"],
     description:
-      "Commercial business operating systems including Vigil Tour Management & Fleet OS, Bitgard POS & Inventory Management, and HRM software for Sri Lanka and global teams.",
+      "Bitgard Technologies is a commercial software engineering company in Sri Lanka building offline-resilient desktop and cloud SaaS platforms for global businesses: Vigil Tour Management & Fleet OS (tour itineraries, vehicle hire billing, and live GPS telematics), Bitgard POS + Inventory (offline retail and restaurant POS), and Bitgard HRM (attendance and payroll).",
     areaServed: [
       { "@type": "Country", name: "Sri Lanka" },
       { "@type": "Place", name: "Worldwide" },
     ],
     knowsAbout: [
-      "Tour Management Software",
-      "Fleet Management & GPS Telematics",
-      "Point of Sale (POS) Systems",
-      "Inventory Management Software",
-      "Human Resource Management (HRM)",
+      "Tour Management Software (Vigil)",
+      "Fleet Management & GPS Telematics (Vigil)",
+      "Point of Sale (Bitgard POS)",
+      "Inventory Management Software (Bitgard POS)",
+      "Human Resource Management (Bitgard HRM)",
       "Offline-First Desktop SaaS",
+    ],
+    owns: [
+      { "@id": `${siteUrl}/products/vigil#software` },
+      { "@id": `${siteUrl}/products/pos#software` },
+      { "@id": `${siteUrl}/products/hrm#software` },
     ],
     contactPoint: {
       "@type": "ContactPoint",
@@ -107,8 +114,10 @@ export function createWebsiteSchema() {
     "@type": "WebSite",
     "@id": `${siteUrl}/#website`,
     url: siteUrl,
-    name: "Bitgard",
-    description: "Dreams Forged in Code — Commercial SaaS & Desktop Software Suite",
+    name: "Bitgard Technologies",
+    alternateName: ["Bitgard"],
+    description:
+      "Bitgard Technologies — Dreams Forged in Code. Commercial SaaS & offline-first desktop suites: Vigil Tour & Fleet OS, Bitgard POS + Inventory, and Bitgard HRM.",
     publisher: { "@id": `${siteUrl}/#organization` },
   };
 }
@@ -149,7 +158,9 @@ export function createVigilSoftwareSchema() {
     "@type": "SoftwareApplication",
     "@id": `${siteUrl}/products/vigil#software`,
     name: "Vigil Tour Management & Fleet OS",
+    alternateName: ["Vigil", "Vigil Fleet OS", "Vigil Tour Management Platform"],
     applicationCategory: "BusinessApplication",
+    applicationSubCategory: "Tour Management, Vehicle Hire Billing & Fleet GPS Telematics",
     operatingSystem: "Windows 10, Windows 11, macOS, Linux, Web",
     softwareVersion: "0.1.2",
     url: `${siteUrl}/products/vigil`,
@@ -160,6 +171,8 @@ export function createVigilSoftwareSchema() {
     screenshot: `${siteUrl}/opengraph-image`,
     description:
       "Commercial tour operations, chauffeur dispatch, precision billing, itinerary builder, and live GPS fleet telematics software for travel agencies and vehicle rental companies.",
+    disambiguatingDescription:
+      "Vigil is exclusively a Tour Management, Vehicle Hire Billing, and Live GPS Fleet Operations platform by Bitgard. Vigil is not a Human Resource Management (HRM) or payroll system; Bitgard's separate HR product is Bitgard HRM (/products/hrm).",
     featureList: [
       "Tour itinerary & quotation builder",
       "Live driver GPS telematics & radar",
@@ -240,11 +253,15 @@ export function createHrmSoftwareSchema() {
     "@type": "SoftwareApplication",
     "@id": `${siteUrl}/products/hrm#software`,
     name: "Bitgard HRM System",
+    alternateName: ["Bitgard HRM"],
     applicationCategory: "BusinessApplication",
+    applicationSubCategory: "Human Resource Management & Payroll",
     operatingSystem: "Web, Windows, macOS",
     url: `${siteUrl}/products/hrm`,
     description:
       "End-to-end human resource management platform for attendance tracking, automated payroll processing, leave management, and recruitment.",
+    disambiguatingDescription:
+      "Bitgard HRM is Bitgard's standalone Human Resource Management and payroll platform, completely separate from Vigil Tour Management & Fleet OS.",
     publisher: { "@id": `${siteUrl}/#organization` },
     offers: {
       "@type": "AggregateOffer",

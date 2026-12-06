@@ -4,6 +4,7 @@ import React, { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
+import { VIGIL_FAQS } from "@/lib/faq-data";
 import {
   CheckCircle2,
   Play,
@@ -1954,6 +1955,35 @@ export default function VigilProductPage() {
                 <span>{downloadNotice}</span>
               </div>
             )}
+          </div>
+        </div>
+      </section>
+
+      {/* VISIBLE FAQ SECTION (ALIGNED WITH FAQPAGE JSON-LD) */}
+      <section className="py-20 border-t border-white/10 bg-[#050507]">
+        <div className="container mx-auto px-6 max-w-4xl">
+          <div className="text-center mb-12">
+            <h2 className="text-2xl md:text-4xl font-heading font-bold text-white mb-3">
+              Frequently Asked Questions About Vigil
+            </h2>
+            <p className="text-sm text-neutral-400">
+              Vigil is Bitgard&apos;s dedicated Tour Management, Vehicle Hire Billing, &amp; Live GPS Fleet OS.
+            </p>
+          </div>
+          <div className="space-y-4">
+            {VIGIL_FAQS.map((item, idx) => (
+              <div
+                key={idx}
+                className="rounded-2xl bg-white/[0.02] border border-white/10 p-6"
+              >
+                <h3 className="text-base font-heading font-semibold text-white mb-2">
+                  {item.q}
+                </h3>
+                <p className="text-sm text-neutral-300 leading-relaxed">
+                  {item.a}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

@@ -8,12 +8,13 @@ import {
 } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Commercial Business Software Products",
+  title: "Commercial Software Products by Bitgard Technologies",
   description:
-    "Explore Bitgard commercial desktop and cloud software suites: Vigil Tour Management & Fleet OS, Bitgard POS + Inventory, and Bitgard HRM.",
+    "Explore commercial desktop and cloud software suites from Bitgard Technologies: Vigil Tour Management & Fleet OS, Bitgard POS + Inventory, and Bitgard HRM.",
   path: "/products",
   keywords: [
-    "Bitgard products",
+    "Bitgard Technologies products",
+    "Vigil tour management software",
     "Vigil fleet management",
     "Bitgard POS inventory",
     "Bitgard HRM",

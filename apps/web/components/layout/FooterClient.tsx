@@ -37,9 +37,9 @@ import {
 // -----------------------------------------------------------------------------
 
 const PRODUCT_LINKS = [
-    { label: "POS + Inventory", href: "/products/pos" },
-    { label: "Vigil", href: "/products/vigil" },
-    { label: "HRM System", href: "/products/hrm" },
+    { label: "Vigil Tour & Fleet OS", href: "/products/vigil" },
+    { label: "Bitgard POS + Inventory", href: "/products/pos" },
+    { label: "Bitgard HRM", href: "/products/hrm" },
     { label: "Pricing", href: "/pricing" },
     { label: "Integrations", href: "/integrations" },
 ];
@@ -94,7 +94,7 @@ export function FooterClient({ settings }: { settings: any }) {
                         <Link href="/" className="inline-flex items-center gap-3 mb-6">
                             <div className="relative w-10 h-10">
                                 <Image
-                                    src="/logo.png"
+                                    src="/logo-mark.png"
                                     alt="Bitgard Logo"
                                     fill
                                     className="object-contain"
@@ -210,7 +210,10 @@ export function FooterClient({ settings }: { settings: any }) {
                             <li className="flex items-start gap-3">
                                 <FiMapPin className="w-5 h-5 text-primary-400 mt-0.5 flex-shrink-0" />
                                 <span className="text-muted-foreground whitespace-pre-line">
-                                    {settings?.address || "123 Tech Street\\nInnovation City, TC 12345"}
+                                    {(settings?.address || "Bitgard Technologies\\nSri Lanka").replace(
+                                        /Bitgard\s*\(?Pvt\.?\)?\s*Ltd\.?/gi,
+                                        "Bitgard Technologies"
+                                    )}
                                 </span>
                             </li>
                         </ul>
@@ -242,7 +245,7 @@ export function FooterClient({ settings }: { settings: any }) {
             <div className="border-t border-border">
                 <div className="container mx-auto px-6 py-6">
                     <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
-                        <p>© {currentYear} Bitgard. All rights reserved.</p>
+                        <p>© {currentYear} Bitgard Technologies. All rights reserved.</p>
                         <div className="flex gap-6">
                             <Link href="/privacy" className="hover:text-foreground transition-colors">
                                 Privacy Policy

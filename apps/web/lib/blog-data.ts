@@ -11,24 +11,24 @@ export interface StaticBlogPost {
 
 export const STATIC_BLOG_POSTS: StaticBlogPost[] = [
   {
+    slug: "vigil-telematics",
+    title: "Vigil Tour & Fleet OS: Integrating Live GPS Telematics into Rental Fleets",
+    category: "Product Update",
+    date: "Oct 28, 2026",
+    publishedIso: "2026-10-28T00:00:00.000Z",
+    author: "Bitgard Technologies Engineering",
+    desc: "How Vigil by Bitgard Technologies unifies live 20s driver GPS radar, OSRM tour itineraries, and automated multi-currency billing with zero revenue leakage.",
+    img: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&q=80&w=1200",
+  },
+  {
     slug: "future-of-retail-pos",
-    title: "The Future of Retail: Cloud-Native POS Systems",
+    title: "The Future of Retail: Offline-Resilient POS Systems",
     category: "Engineering",
     date: "Oct 12, 2026",
     publishedIso: "2026-10-12T00:00:00.000Z",
     author: "Elena Rodriguez",
-    desc: "How moving away from on-premise servers is saving retailers millions in IT costs and preventing downtime during peak hours.",
+    desc: "How moving away from fragile cloud-only cashiers is saving retailers millions in IT costs and preventing downtime during peak hours.",
     img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&q=80&w=1200",
-  },
-  {
-    slug: "vigil-telematics",
-    title: "Integrating Telematics into Your Rental Fleet",
-    category: "Product Update",
-    date: "Sep 28, 2026",
-    publishedIso: "2026-09-28T00:00:00.000Z",
-    author: "Bitgard Engineering",
-    desc: "Our latest release allows seamless integration with GPS trackers to monitor fleet health and utilization in real-time.",
-    img: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&q=80&w=1200",
   },
   {
     slug: "hrm-payroll-automation",

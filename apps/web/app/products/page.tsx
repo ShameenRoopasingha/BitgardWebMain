@@ -63,58 +63,7 @@ export default function ProductsOverviewPage() {
       <section className="container mx-auto px-6 py-20">
         <div className="space-y-32">
           
-          {/* CARD 1 — POS + INVENTORY */}
-          <motion.div 
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            className="flex flex-col lg:flex-row gap-12 items-center bg-white/[0.02] border border-primary/20 rounded-3xl p-8 lg:p-12 backdrop-blur-xl relative group hover:border-primary/50 transition-all duration-500 hover:shadow-[0_20px_60px_-15px_rgba(232,115,42,0.15)]"
-          >
-            {/* Prismatic Top Edge */}
-            <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-primary to-transparent opacity-50 group-hover:opacity-100 transition-opacity" />
-
-            {/* Left: Mockup Placeholder */}
-            <div className="w-full lg:w-[55%] aspect-video bg-black/50 border border-white/10 rounded-2xl relative overflow-hidden flex items-center justify-center shadow-[0_0_30px_rgba(232,115,42,0.1)]">
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent" />
-                <div className="text-neutral-500 font-subheading flex flex-col items-center gap-4">
-                  <MonitorSmartphone className="w-16 h-16 text-primary/40" />
-                  <span>POS Dashboard UI Mockup</span>
-                </div>
-            </div>
-
-            {/* Right: Content */}
-            <div className="w-full lg:w-[45%] flex flex-col justify-center">
-              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/30 mb-6">
-                <MonitorSmartphone className="w-6 h-6 text-primary" />
-              </div>
-              <h2 className="text-3xl lg:text-4xl font-heading font-bold text-white mb-3">POS + Inventory</h2>
-              <h3 className="text-xl text-primary font-subheading mb-4">Sell smarter. Stock effortlessly.</h3>
-              <p className="text-neutral-400 mb-8 leading-relaxed">
-                Complete point-of-sale solution with real-time inventory tracking, multi-location stock sync, supplier management, and powerful sales analytics.
-              </p>
-              
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
-                {["Fast Checkout & Billing", "Real-time Stock Tracking", "Multi-location Sync", "Barcode Management", "Purchase Orders", "Sales Analytics"].map((feat, i) => (
-                  <div key={i} className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-primary" />
-                    <span className="text-sm text-neutral-300 font-medium">{feat}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="flex flex-wrap gap-4">
-                <Link href="/products/pos" className="bg-primary hover:bg-primary-600 text-white font-semibold px-6 py-3 rounded-xl transition-colors text-sm">
-                  View Product
-                </Link>
-                <button className="bg-transparent border border-white/20 hover:border-white/50 text-white font-semibold px-6 py-3 rounded-xl transition-colors text-sm">
-                  Try Free
-                </button>
-              </div>
-            </div>
-          </motion.div>
-
-
-          {/* CARD 2 — VIGIL (VEHICLE HIRE) */}
+          {/* CARD 1 — VIGIL (FLAGSHIP TOUR & FLEET OS) */}
           <motion.div 
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -129,9 +78,9 @@ export default function ProductsOverviewPage() {
                 <Package className="w-6 h-6 text-primary" />
               </div>
               <h2 className="text-3xl lg:text-4xl font-heading font-bold text-white mb-3">Vigil</h2>
-              <h3 className="text-xl text-primary font-subheading mb-4">Tour & Fleet Management System</h3>
+              <h3 className="text-xl text-primary font-subheading mb-4">Tour &amp; Fleet Management System</h3>
               <p className="text-neutral-400 mb-8 leading-relaxed">
-                Commercial fleet and tour operating software. Manage reservations, live dispatch, GPS telematics, driver rosters, and invoices from a unified desktop platform.
+                Commercial fleet and tour operating software by Bitgard Technologies. Manage reservations, live dispatch, GPS telematics, driver rosters, and invoices from a unified desktop platform.
               </p>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
@@ -172,6 +121,57 @@ export default function ProductsOverviewPage() {
           </motion.div>
 
 
+          {/* CARD 2 — POS + INVENTORY */}
+          <motion.div 
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            className="flex flex-col lg:flex-row gap-12 items-center bg-white/[0.02] border border-primary/20 rounded-3xl p-8 lg:p-12 backdrop-blur-xl relative group hover:border-primary/50 transition-all duration-500 hover:shadow-[0_20px_60px_-15px_rgba(232,115,42,0.15)]"
+          >
+            {/* Prismatic Top Edge */}
+            <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-primary to-transparent opacity-50 group-hover:opacity-100 transition-opacity" />
+
+            {/* Left: Mockup Placeholder */}
+            <div className="w-full lg:w-[55%] aspect-video bg-black/50 border border-white/10 rounded-2xl relative overflow-hidden flex items-center justify-center shadow-[0_0_30px_rgba(232,115,42,0.1)]">
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent" />
+                <div className="text-neutral-500 font-subheading flex flex-col items-center gap-4">
+                  <MonitorSmartphone className="w-16 h-16 text-primary/40" />
+                  <span>POS Dashboard UI Mockup</span>
+                </div>
+            </div>
+
+            {/* Right: Content */}
+            <div className="w-full lg:w-[45%] flex flex-col justify-center">
+              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/30 mb-6">
+                <MonitorSmartphone className="w-6 h-6 text-primary" />
+              </div>
+              <h2 className="text-3xl lg:text-4xl font-heading font-bold text-white mb-3">Bitgard POS + Inventory</h2>
+              <h3 className="text-xl text-primary font-subheading mb-4">Sell smarter. Stock effortlessly.</h3>
+              <p className="text-neutral-400 mb-8 leading-relaxed">
+                Complete point-of-sale solution with real-time inventory tracking, multi-location stock sync, supplier management, and powerful sales analytics.
+              </p>
+              
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+                {["Fast Checkout & Billing", "Real-time Stock Tracking", "Multi-location Sync", "Barcode Management", "Purchase Orders", "Sales Analytics"].map((feat, i) => (
+                  <div key={i} className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-primary" />
+                    <span className="text-sm text-neutral-300 font-medium">{feat}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap gap-4">
+                <Link href="/products/pos" className="bg-primary hover:bg-primary-600 text-white font-semibold px-6 py-3 rounded-xl transition-colors text-sm">
+                  View Product
+                </Link>
+                <button className="bg-transparent border border-white/20 hover:border-white/50 text-white font-semibold px-6 py-3 rounded-xl transition-colors text-sm">
+                  Try Free
+                </button>
+              </div>
+            </div>
+          </motion.div>
+
+
           {/* CARD 3 — HRM SYSTEM */}
           <motion.div 
             initial={{ opacity: 0, y: 40 }}
@@ -195,7 +195,7 @@ export default function ProductsOverviewPage() {
               <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/30 mb-6">
                 <Briefcase className="w-6 h-6 text-primary" />
               </div>
-              <h2 className="text-3xl lg:text-4xl font-heading font-bold text-white mb-3">HRM System</h2>
+              <h2 className="text-3xl lg:text-4xl font-heading font-bold text-white mb-3">Bitgard HRM</h2>
               <h3 className="text-xl text-primary font-subheading mb-4">Your people, perfectly managed.</h3>
               <p className="text-neutral-400 mb-8 leading-relaxed">
                 Comprehensive human resource management from recruitment to retirement. Handle payroll, attendance, leave, performance reviews, and engagement.
@@ -245,7 +245,7 @@ export default function ProductsOverviewPage() {
                 </div>
                 <div className="flex flex-col items-center gap-4 relative z-10 bg-[#0A0A0A] p-4 rounded-xl border border-primary/30">
                   <Briefcase className="w-10 h-10 text-primary" />
-                  <span className="text-white font-bold font-heading">HRM</span>
+                  <span className="text-white font-bold font-heading">Bitgard HRM</span>
                 </div>
             </div>
             

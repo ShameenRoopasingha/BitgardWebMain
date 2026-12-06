@@ -57,24 +57,34 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Bitgard | Dreams Forged in Code",
-    template: "%s | Bitgard",
+    default: "Bitgard Technologies | Dreams Forged in Code",
+    template: "%s | Bitgard Technologies",
   },
   description:
-    "Bitgard builds commercial desktop and cloud SaaS software including Vigil Tour Management & Fleet OS, Bitgard POS & Inventory Management, and HRM systems for Sri Lanka and global businesses.",
+    "Bitgard Technologies is a Sri Lanka-based commercial software company building offline-first desktop and cloud SaaS platforms for global businesses: Vigil Tour Management & Fleet OS, Bitgard POS + Inventory, and Bitgard HRM.",
   keywords: [
+    "Bitgard Technologies",
     "Bitgard",
     "Vigil tour management software",
     "fleet management software Sri Lanka",
     "tour operator software",
-    "POS software Sri Lanka",
+    "Bitgard POS software Sri Lanka",
     "inventory management software",
     "offline-first desktop SaaS",
-    "HRM payroll software",
+    "Bitgard HRM payroll software",
   ],
-  authors: [{ name: "Bitgard", url: siteUrl }],
-  creator: "Bitgard",
-  publisher: "Bitgard",
+  authors: [{ name: "Bitgard Technologies", url: siteUrl }],
+  creator: "Bitgard Technologies",
+  publisher: "Bitgard Technologies",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+    ],
+    shortcut: ["/favicon.ico"],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   alternates: {
     canonical: "/",
   },
@@ -92,24 +102,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    siteName: "Bitgard",
-    title: "Bitgard | Dreams Forged in Code",
+    siteName: "Bitgard Technologies",
+    title: "Bitgard Technologies | Dreams Forged in Code",
     description:
-      "Commercial SaaS and offline-first desktop suites: Vigil Tour & Fleet OS, Bitgard POS + Inventory, and Enterprise HRM.",
+      "Bitgard Technologies builds commercial SaaS and offline-first desktop suites: Vigil Tour & Fleet OS, Bitgard POS + Inventory, and Bitgard HRM.",
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Bitgard - Dreams Forged in Code",
+        alt: "Bitgard Technologies — Dreams Forged in Code",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bitgard | Dreams Forged in Code",
+    title: "Bitgard Technologies | Dreams Forged in Code",
     description:
-      "Commercial SaaS and offline-first desktop suites: Vigil Tour & Fleet OS, Bitgard POS + Inventory, and Enterprise HRM.",
+      "Bitgard Technologies builds commercial SaaS and offline-first desktop suites: Vigil Tour & Fleet OS, Bitgard POS + Inventory, and Bitgard HRM.",
     images: ["/twitter-image"],
   },
 };
