@@ -123,7 +123,7 @@ function StatusNotification() {
           windowsMsiUrl: data.downloadUrls?.windowsMsi,
           driverApkUrl: data.downloadUrls?.driverApk,
           desktopVersion: data.downloadUrls?.desktopVersion || "0.1.2",
-          driverAppVersion: data.downloadUrls?.driverAppVersion || "1.0.6",
+          driverAppVersion: data.downloadUrls?.driverAppVersion || "1.0.7",
           error: data.error,
         });
       })
@@ -148,7 +148,7 @@ function StatusNotification() {
     const msiHref = verifyState.windowsMsiUrl;
     const apkHref = verifyState.driverApkUrl;
     const desktopVer = verifyState.desktopVersion || "0.1.2";
-    const driverVer = verifyState.driverAppVersion || "1.0.6";
+    const driverVer = verifyState.driverAppVersion || "1.0.7";
     const loginHref = verifyState.portalLoginUrl || `${VIGIL_PORTAL_BASE}/login`;
 
     return (
@@ -1739,7 +1739,7 @@ export default function VigilProductPage() {
                       Vigil Driver Mobile App
                     </h3>
                     <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-semibold border border-emerald-500/30">
-                      v{unlockedDownloads?.downloadUrls.driverAppVersion || "1.0.6"} APK
+                      v{unlockedDownloads?.downloadUrls.driverAppVersion || "1.0.7"} APK
                     </span>
                     <span className="text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-neutral-300 border border-white/15 font-medium">
                       Pro &amp; Enterprise

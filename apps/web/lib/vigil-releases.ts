@@ -1,7 +1,7 @@
 import { timingSafeEqualStrings } from '@bitgard/database';
 
 export const VIGIL_DESKTOP_VERSION = '0.1.2';
-export const VIGIL_DRIVER_APP_VERSION = '1.0.6';
+export const VIGIL_DRIVER_APP_VERSION = '1.0.7';
 
 export const VIGIL_EXE_OBJECT_PATH = `vigil/Vigil-Setup-v${VIGIL_DESKTOP_VERSION}-x64.exe`;
 export const VIGIL_MSI_OBJECT_PATH = `vigil/Vigil-Setup-v${VIGIL_DESKTOP_VERSION}-x64.msi`;
