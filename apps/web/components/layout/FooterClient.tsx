@@ -91,16 +91,20 @@ export function FooterClient({ settings }: { settings: any }) {
                     {/* ------------------------------------------------------------- */}
                     <div className="lg:col-span-1">
                         {/* Logo */}
-                        <Link href="/" className="inline-flex items-center gap-3 mb-6">
-                            <div className="relative w-10 h-10">
+                        <Link href="/" className="inline-flex items-center gap-4 mb-6 group">
+                            <div className="relative w-16 h-24 md:w-20 md:h-[118px] flex-shrink-0">
                                 <Image
-                                    src="/logo-mark.png"
+                                    src="/logo.png"
                                     alt="Bitgard Logo"
                                     fill
-                                    className="object-contain"
+                                    sizes="(max-width: 768px) 64px, 80px"
+                                    className="object-contain drop-shadow-[0_0_18px_rgba(232,115,42,0.35)] transition-transform duration-300 group-hover:scale-105"
                                 />
                             </div>
-                            <span className="text-xl font-bold text-white">Bitgard</span>
+                            <div className="flex flex-col">
+                                <span className="text-2xl md:text-3xl font-bold tracking-tight text-white">Bitgard</span>
+                                <span className="text-xs font-medium uppercase tracking-widest text-primary-400">Technologies</span>
+                            </div>
                         </Link>
 
                         {/* Tagline */}
