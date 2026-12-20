@@ -3,174 +3,369 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { ArrowRight, CheckCircle2, Monitor, Car, Shield, Activity } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  Car,
+  ShoppingCart,
+  Sparkles,
+  Check,
+  Lock,
+} from "lucide-react";
+
+type SolutionId = "fleet" | "retail";
+
+interface SolutionItem {
+  id: SolutionId;
+  tabLabel: string;
+  icon: React.ComponentType<{ className?: string }>;
+  productName: string;
+  architectureTag: string;
+  windowUrl: string;
+  deliverables: [string, string, string];
+  image: string;
+  imageAlt: string;
+  summaryTitle: string;
+  summaryDesc: string;
+  metric: string;
+  ctaLabel: string;
+  ctaHref: string;
+}
+
+const SOLUTIONS: SolutionItem[] = [
+  {
+    id: "fleet",
+    tabLabel: "Tour & Fleet Ops",
+    icon: Car,
+    productName: "Vigil Fleet OS",
+    architectureTag: "Desktop + Cloud + Driver App",
+    windowUrl: "vigil.bitgard.tech/operations",
+    deliverables: [
+      "Day-by-day itineraries & quotes",
+      "Live GPS radar & driver dispatch",
+      "Auto excess-km & multi-currency billing",
+    ],
+    image: "/vigil-dashboard.png",
+    imageAlt: "Vigil Tour Operating System and Live Telematics Fleet Dashboard",
+    summaryTitle: "End-to-End Tour & Fleet Control",
+    summaryDesc:
+      "Plan multi-day itineraries, monitor every vehicle live on GPS radar, and automate trip invoicing in one platform.",
+    metric: "100% billable trip capture",
+    ctaLabel: "Explore Vigil Fleet OS",
+    ctaHref: "/products/vigil",
+  },
+  {
+    id: "retail",
+    tabLabel: "Offline Retail POS",
+    icon: ShoppingCart,
+    productName: "Bitgard POS",
+    architectureTag: "Local SQLite + Auto Cloud Sync",
+    windowUrl: "bitgard-pos.desktop/checkout",
+    deliverables: [
+      "0.4s offline barcode checkout",
+      "Split cash/card & ESC/POS receipts",
+      "Uninterrupted billing without Wi-Fi",
+    ],
+    image: "/pos-checkout.png",
+    imageAlt: "Bitgard Point of Sale Offline Cashier and Barcode Checkout Screen",
+    summaryTitle: "High-Speed Offline Retail Billing",
+    summaryDesc:
+      "Native desktop POS engineered for rapid barcode scanning, split tender payments, and instant receipt printing.",
+    metric: "0.4s barcode scan latency",
+    ctaLabel: "Explore Bitgard POS",
+    ctaHref: "/products/pos",
+  },
+];
 
 export function HomepageHero() {
-  const [activeTab, setActiveTab] = useState<"vigil" | "pos">("vigil");
+  const [activeId, setActiveId] = useState<SolutionId>("fleet");
   const prefersReducedMotion = useReducedMotion();
 
+  const activeSolution =
+    SOLUTIONS.find((item) => item.id === activeId) ?? SOLUTIONS[0];
+  const ActiveIcon = activeSolution.icon;
+
   return (
-    <section className="relative pt-24 pb-16 lg:pt-28 lg:pb-20 bg-[#000000] border-b border-white/10 overflow-hidden">
-      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column: Offer, Copy, Primary CTA, Trust Proof */}
-          <div className="lg:col-span-5 text-center lg:text-left flex flex-col items-center lg:items-start">
-            {/* Eyebrow badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#181818] border border-white/10 text-neutral-200 text-xs font-medium uppercase tracking-wider mb-5">
-              <Shield className="w-3.5 h-3.5 text-primary shrink-0" />
-              <span>Independent desktop and cloud software</span>
-            </div>
+    <section className="relative pt-36 pb-20 sm:pt-40 lg:pt-44 lg:pb-28 bg-[#000000] border-b border-white/10 overflow-hidden">
+      {/* Architectural micro-grid with radial vignette fade */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.045]"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)",
+          backgroundSize: "56px 56px",
+          maskImage:
+            "radial-gradient(ellipse 75% 55% at 50% 26%, black 15%, transparent 75%)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse 75% 55% at 50% 26%, black 15%, transparent 75%)",
+        }}
+      />
 
-            {/* Heading: Left-to-right gradient text (#FFFFFF -> #9B9B9B), max-w-[680px], text-balance, meaningful line break */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight max-w-[680px] text-balance bg-gradient-to-r from-white to-[#9B9B9B] bg-clip-text text-transparent leading-tight mb-5">
-              Vigil Fleet OS &amp;
-              <br />
-              offline business software
-            </h1>
+      {/* Atmospheric top-center warm spotlight behind headline */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 w-[780px] max-w-[95vw] h-[360px] rounded-full bg-primary/[0.11] blur-[140px]"
+      />
 
-            {/* Subheading: max-w-[680px], text-pretty */}
-            <p className="text-base sm:text-lg text-neutral-300 max-w-[680px] text-pretty leading-relaxed mb-7">
-              Standalone products engineered for each industry. Choose Vigil for tour operations and live GPS fleet tracking, or Bitgard POS for offline retail billing and inventory control.
-            </p>
+      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+        {/* Centered Focal Headline Block */}
+        <div className="max-w-4xl mx-auto text-center flex flex-col items-center">
+          {/* Refined glass eyebrow badge */}
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] text-neutral-200 text-[11px] sm:text-xs font-medium uppercase tracking-[0.14em] mb-7">
+            <span className="w-2 h-2 rounded-full bg-primary shadow-[0_0_10px_rgba(232,115,42,0.9)]" />
+            <span>Offline-First Business Solutions</span>
+          </div>
 
-            {/* Primary CTA + Non-competing secondary link */}
-            <div className="flex flex-col sm:flex-row items-center gap-4 mb-7 w-full sm:w-auto">
-              <a
-                href="#products"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-600 active:scale-[0.98] text-white font-semibold text-base px-5 py-3 rounded-xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-[0_0_25px_rgba(232,115,42,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-              >
-                <span>Explore products and pricing</span>
-                <ArrowRight className="w-4 h-4 shrink-0" />
-              </a>
-              <Link
-                href="/products/vigil#download"
-                className="inline-flex items-center justify-center text-sm font-medium text-neutral-300 hover:text-white underline underline-offset-4 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 rounded-md px-2 py-1"
-              >
-                Download Vigil (.exe)
-              </Link>
-            </div>
+          {/* Balanced 2-line Problem-to-Solution Headline */}
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-semibold tracking-[-0.035em] leading-[1.08] mb-6">
+            <span className="block bg-gradient-to-b from-white via-white to-neutral-300 bg-clip-text text-transparent">
+              Eliminate downtime &amp; revenue loss
+            </span>
+            <span className="block mt-1.5 bg-gradient-to-r from-white via-[#FFD9BD] to-primary bg-clip-text text-transparent">
+              in your fleet &amp; retail operations
+            </span>
+          </h1>
 
-            {/* Commercial Terms / Proof Signal */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 text-xs text-neutral-200">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#181818] border border-white/10">
-                <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0" />
-                <span>Commercial licensing</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#181818] border border-white/10">
-                <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0" />
-                <span>Instant key activation</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#181818] border border-white/10">
-                <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0" />
-                <span>Offline desktop ready</span>
-              </span>
+          {/* Concise problem-to-solution subheading */}
+          <p className="text-base sm:text-lg text-neutral-400 max-w-2xl text-pretty leading-relaxed mb-9">
+            Replace paper logs, unbilled kilometers, and internet-dependent cashiers with offline-first desktop and cloud software that automates tour billing, live GPS dispatch, and sub-second POS checkout.
+          </p>
+
+          {/* Paired Action Buttons */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-9 w-full sm:w-auto">
+            <a
+              href="#products"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-primary hover:bg-[#d6641f] active:scale-[0.98] text-white font-semibold text-sm sm:text-base px-6 py-3.5 rounded-xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_0_32px_-4px_rgba(232,115,42,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+            >
+              <span>Explore our solutions</span>
+              <ArrowRight className="w-4 h-4 shrink-0" />
+            </a>
+            <Link
+              href="/solutions"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/[0.04] hover:bg-white/[0.08] active:scale-[0.98] border border-white/10 hover:border-white/20 text-neutral-200 hover:text-white font-medium text-sm sm:text-base px-6 py-3.5 rounded-xl transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20"
+            >
+              <span>All industry solutions</span>
+              <ArrowUpRight className="w-4 h-4 text-neutral-400 shrink-0" />
+            </Link>
+          </div>
+
+          {/* Minimal Inline Trust Strip */}
+          <div className="flex flex-wrap items-center justify-center gap-y-2 text-xs text-neutral-400 sm:divide-x sm:divide-white/10">
+            <span className="inline-flex items-center gap-1.5 px-3.5">
+              <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0" />
+              <span>Native desktop + cloud sync</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3.5">
+              <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0" />
+              <span>Local SQLite offline engine</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3.5">
+              <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0" />
+              <span>Instant license activation</span>
+            </span>
+          </div>
+        </div>
+
+        {/* Centered Interactive Solution Stage */}
+        <div className="relative max-w-5xl mx-auto mt-14 lg:mt-16">
+          {/* Warm horizon rim-glow behind the showcase window */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 w-3/4 h-28 rounded-full bg-primary/[0.14] blur-[70px]"
+          />
+
+          {/* Centered Segmented Solution Switcher */}
+          <div className="flex justify-center mb-5 relative z-10">
+            <div
+              role="tablist"
+              aria-label="Explore Bitgard solutions"
+              className="inline-flex flex-wrap items-center justify-center p-1.5 bg-[#111111]/90 backdrop-blur-md border border-white/10 rounded-2xl gap-1 shadow-[0_10px_30px_rgba(0,0,0,0.6)]"
+            >
+              {SOLUTIONS.map((item) => {
+                const Icon = item.icon;
+                const isActive = item.id === activeSolution.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveId(item.id)}
+                    className={`relative flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                      isActive
+                        ? "text-white"
+                        : "text-neutral-400 hover:text-neutral-200"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="heroSolutionActivePill"
+                        transition={{
+                          type: "spring",
+                          stiffness: 380,
+                          damping: 32,
+                        }}
+                        className="absolute inset-0 rounded-xl bg-gradient-to-b from-[#262626] to-[#1a1a1a] border border-primary/35 shadow-[0_0_20px_rgba(232,115,42,0.18)]"
+                      />
+                    )}
+                    <Icon
+                      className={`relative z-10 w-4 h-4 shrink-0 transition-colors ${
+                        isActive ? "text-primary" : "text-neutral-500"
+                      }`}
+                    />
+                    <span className="relative z-10">{item.tabLabel}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* Right Column: Interactive Product Showcase Mockup */}
-          <div className="lg:col-span-7 w-full">
-            <div className="flex items-center justify-center lg:justify-between flex-wrap gap-3 mb-3">
-              {/* Tab selector */}
-              <div className="inline-flex items-center p-1 bg-[#181818] border border-white/10 rounded-xl">
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("vigil")}
-                  className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    activeTab === "vigil"
-                      ? "bg-[#272727] text-white border border-white/10"
-                      : "text-neutral-400 hover:text-white"
-                  }`}
-                >
-                  <Car className="w-4 h-4 text-primary shrink-0" />
-                  <span>Vigil Fleet OS</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("pos")}
-                  className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    activeTab === "pos"
-                      ? "bg-[#272727] text-white border border-white/10"
-                      : "text-neutral-400 hover:text-white"
-                  }`}
-                >
-                  <Monitor className="w-4 h-4 text-primary shrink-0" />
-                  <span>Bitgard POS</span>
-                </button>
-              </div>
+          {/* Outer Double-Bezel Stage Frame */}
+          <div className="relative rounded-[22px] p-2 sm:p-2.5 bg-gradient-to-b from-white/[0.08] via-white/[0.03] to-white/[0.01] border border-white/10 shadow-[0_35px_100px_-20px_rgba(0,0,0,0.95)]">
+            {/* Top specular orange hairline */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-px left-1/2 -translate-x-1/2 w-1/2 h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent"
+            />
 
-              <div className="hidden sm:flex items-center gap-2 text-xs text-neutral-400 font-mono">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span>Live Cloud + Offline Sync</span>
-              </div>
-            </div>
+            {/* Inner Application Window */}
+            <div className="relative rounded-2xl bg-[#0b0b0b] border border-white/10 overflow-hidden">
+              {/* Window Chrome Header */}
+              <div className="h-11 bg-[#141414] border-b border-white/10 flex items-center justify-between px-4 gap-3">
+                {/* Window controls */}
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <div className="w-2.5 h-2.5 rounded-full bg-white/15 border border-white/10" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-white/15 border border-white/10" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-white/15 border border-white/10" />
+                </div>
 
-            {/* Window Mockup Frame */}
-            <div className="relative rounded-2xl bg-[#181818] border border-white/10 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.9)] overflow-hidden">
-              {/* Window header */}
-              <div className="h-9 bg-[#181818] border-b border-white/10 flex items-center justify-between px-4">
-                <div className="flex items-center gap-2">
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#313131] border border-white/10" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#313131] border border-white/10" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#313131] border border-white/10" />
-                  <span className="text-xs text-neutral-400 font-mono ml-2">
-                    {activeTab === "vigil" ? "vigil.bitgard.tech" : "bitgard-pos.desktop"}
+                {/* Centered address & architecture pill */}
+                <div className="hidden sm:flex items-center gap-2.5 px-3 py-1 rounded-lg bg-black/50 border border-white/[0.07] text-xs text-neutral-400 font-mono min-w-0">
+                  <Lock className="w-3 h-3 text-neutral-500 shrink-0" />
+                  <span className="truncate text-neutral-300">
+                    {activeSolution.windowUrl}
+                  </span>
+                  <span className="text-white/15">|</span>
+                  <span className="inline-flex items-center gap-1.5 text-[11px] text-neutral-400">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <span>{activeSolution.architectureTag}</span>
                   </span>
                 </div>
-                <span className="text-[11px] text-neutral-400 font-mono">v0.1.1</span>
+
+                {/* Product Suite Badge */}
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-primary bg-primary/10 border border-primary/25 px-2.5 py-1 rounded-lg shrink-0">
+                  <Sparkles className="w-3 h-3 shrink-0" />
+                  <span>{activeSolution.productName}</span>
+                </span>
               </div>
 
-              {/* Mockup screen with smooth transition */}
+              {/* 3-Column Solution Deliverables Bar */}
+              <div className="bg-[#0f0f0f] border-b border-white/10 px-4 py-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-0 sm:divide-x sm:divide-white/[0.08]">
+                  {activeSolution.deliverables.map((capability, index) => (
+                    <div
+                      key={capability}
+                      className={`flex items-center justify-start sm:justify-center gap-2 text-xs text-neutral-200 min-w-0 ${
+                        index > 0 ? "sm:pl-3" : ""
+                      } ${index < 2 ? "sm:pr-3" : ""}`}
+                    >
+                      <span className="w-4 h-4 rounded-full bg-primary/15 border border-primary/35 flex items-center justify-center shrink-0">
+                        <Check className="w-2.5 h-2.5 text-primary" />
+                      </span>
+                      <span className="truncate font-medium">{capability}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Live Software Preview */}
               <div className="relative aspect-[16/10] bg-[#000000] overflow-hidden">
                 <AnimatePresence mode="wait">
-                  {activeTab === "vigil" ? (
-                    <motion.div
-                      key="vigil"
-                      initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
-                      animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
-                      exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
-                      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                      className="relative w-full h-full"
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src="/vigil-dashboard.png"
-                        alt="Vigil Tour Operating System and Live Telematics Fleet Dashboard"
-                        className="w-full h-full object-cover object-top block"
-                      />
-                    </motion.div>
-                  ) : (
-                    <motion.div
-                      key="pos"
-                      initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
-                      animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
-                      exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
-                      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                      className="relative w-full h-full"
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src="/pos-dashboard.png"
-                        alt="Bitgard Point of Sale and Inventory Management Dashboard"
-                        className="w-full h-full object-cover object-top block"
-                      />
-                    </motion.div>
-                  )}
+                  <motion.div
+                    key={activeSolution.id}
+                    initial={
+                      prefersReducedMotion
+                        ? { opacity: 0 }
+                        : { opacity: 0, scale: 0.992 }
+                    }
+                    animate={
+                      prefersReducedMotion
+                        ? { opacity: 1 }
+                        : { opacity: 1, scale: 1 }
+                    }
+                    exit={
+                      prefersReducedMotion
+                        ? { opacity: 0 }
+                        : { opacity: 0, scale: 0.992 }
+                    }
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    className="relative w-full h-full"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={activeSolution.image}
+                      alt={activeSolution.imageAlt}
+                      className="w-full h-full object-cover object-top block"
+                    />
+                  </motion.div>
                 </AnimatePresence>
 
-                {/* Floating Stat Overlay */}
-                <div className="hidden sm:block absolute left-4 bottom-4 z-20 bg-[#181818]/95 backdrop-blur-md border border-white/10 rounded-xl p-3 text-left shadow-lg max-w-[260px]">
-                  <div className="flex items-center gap-2 mb-1">
-                    <Activity className="w-4 h-4 text-primary shrink-0" />
-                    <span className="text-xs font-semibold text-white">
-                      {activeTab === "vigil" ? "Live Telematics Stream" : "Fast Offline Checkout"}
-                    </span>
+                {/* Bottom vignette for floating HUD legibility on desktop */}
+                <div className="hidden md:block pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/90 via-black/45 to-transparent z-10" />
+
+                {/* Desktop Unified Floating Glass Solution HUD */}
+                <div className="hidden md:flex items-center justify-between gap-4 absolute inset-x-4 bottom-4 z-20 bg-[#121212]/90 backdrop-blur-xl border border-white/10 rounded-xl px-4 py-3.5 shadow-[0_15px_40px_rgba(0,0,0,0.8)]">
+                  <div className="flex items-center gap-3.5 min-w-0 text-left">
+                    <div className="w-10 h-10 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center shrink-0">
+                      <ActiveIcon className="w-5 h-5 text-primary" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2.5 mb-0.5">
+                        <span className="text-sm font-semibold text-white truncate">
+                          {activeSolution.summaryTitle}
+                        </span>
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-primary/10 border border-primary/20 text-[11px] font-mono font-medium text-primary shrink-0">
+                          {activeSolution.metric}
+                        </span>
+                      </div>
+                      <p className="text-xs text-neutral-300 truncate">
+                        {activeSolution.summaryDesc}
+                      </p>
+                    </div>
                   </div>
-                  <p className="text-xs text-neutral-300">
-                    {activeTab === "vigil"
-                      ? "Continuous GPS radar and automated excess mileage billing."
-                      : "Local SQLite billing synchronized automatically when online."}
-                  </p>
+
+                  <Link
+                    href={activeSolution.ctaHref}
+                    className="inline-flex items-center gap-2 bg-white/[0.07] hover:bg-primary border border-white/15 hover:border-primary text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition-all duration-300 shrink-0"
+                  >
+                    <span>{activeSolution.ctaLabel}</span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                  </Link>
                 </div>
+              </div>
+
+              {/* Mobile / Small-Tablet Docked Solution Footer */}
+              <div className="md:hidden bg-[#121212] border-t border-white/10 p-4 flex flex-col gap-3 text-left">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold text-white">
+                    {activeSolution.summaryTitle}
+                  </span>
+                  <span className="px-2 py-0.5 rounded-md bg-primary/10 border border-primary/20 text-[10px] font-mono font-medium text-primary shrink-0">
+                    {activeSolution.metric}
+                  </span>
+                </div>
+                <p className="text-xs text-neutral-400 leading-relaxed">
+                  {activeSolution.summaryDesc}
+                </p>
+                <Link
+                  href={activeSolution.ctaHref}
+                  className="inline-flex items-center justify-center gap-1.5 bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors"
+                >
+                  <span>{activeSolution.ctaLabel}</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-primary shrink-0" />
+                </Link>
               </div>
             </div>
           </div>

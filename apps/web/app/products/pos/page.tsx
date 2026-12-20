@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { CheckCircle2, Play, Clock, TrendingUp, Store, MonitorSmartphone, Printer, CreditCard, Laptop, FileText, BarChart3, Package, Settings, Users, ArrowRight, ShieldCheck } from "lucide-react";
+import { CheckCircle2, Play, Clock, TrendingUp, Store, MonitorSmartphone, Printer, CreditCard, Laptop, FileText, BarChart3, Package, Settings, Users, ArrowRight, ShieldCheck, Sparkles, Check, Lock, ShoppingCart } from "lucide-react";
 import { GlareCard } from "@/components/magic/GlareCard";
 
 export default function POSProductPage() {
@@ -16,105 +16,209 @@ export default function POSProductPage() {
       <div className="absolute top-[10%] right-[10%] w-[50vw] h-[50vw] bg-primary/10 rounded-full blur-[150px] pointer-events-none" />
 
       {/* HERO SECTION */}
-      <section className="relative pt-32 pb-20 min-h-[60vh] flex items-center border-b border-primary/10">
-        {/* Holographic noise texture */}
-        <div className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none mix-blend-overlay bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
-        
-        <div className="container relative z-10 mx-auto px-6">
-          <div className="flex flex-col lg:flex-row items-center gap-16">
-            
-            {/* Left: Text */}
-            <div className="w-full lg:w-1/2 flex flex-col items-start text-left">
-              <div className="inline-block py-1.5 px-4 rounded-full bg-primary/10 border border-primary/20 backdrop-blur-md mb-6">
-                <span className="text-xs font-semibold tracking-wider text-primary uppercase">Point of Sale</span>
-              </div>
-              
-              <h1 className="text-5xl md:text-7xl font-heading font-bold text-white mb-6 leading-tight drop-shadow-[0_0_15px_rgba(232,115,42,0.3)]">
-                POS + Inventory Management
-              </h1>
-              
-              <h2 className="text-2xl font-subheading text-primary mb-6">Sell smarter. Stock effortlessly.</h2>
-              
-              <p className="text-neutral-400 text-lg mb-10 leading-relaxed max-w-xl">
-                The complete point-of-sale and inventory platform built for retail stores, restaurants, and multi-location businesses. Lightning-fast checkout, real-time stock tracking, and analytics that drive decisions.
-              </p>
-              
-              <div className="flex flex-wrap items-center gap-4 mb-8">
-                <a
-                  href="#pricing"
-                  className="bg-primary hover:bg-primary-600 text-white font-semibold px-8 py-4 rounded-xl shadow-[0_0_20px_rgba(232,115,42,0.4)] transition-all transform hover:-translate-y-1 inline-flex items-center gap-2.5"
-                >
-                  <span>Subscribe to Bitgard POS</span>
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-                <a
-                  href="#features"
-                  className="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-8 py-4 rounded-xl transition-all inline-flex items-center gap-2.5 backdrop-blur-md"
-                >
-                  <span>Explore Features</span>
-                </a>
-              </div>
+      <section className="relative pt-36 pb-20 sm:pt-40 lg:pt-44 lg:pb-24 bg-[#000000] border-b border-white/10 overflow-hidden">
+        {/* Architectural micro-grid with radial vignette fade */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.045]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)",
+            backgroundSize: "56px 56px",
+            maskImage:
+              "radial-gradient(ellipse 75% 55% at 50% 26%, black 15%, transparent 75%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 75% 55% at 50% 26%, black 15%, transparent 75%)",
+          }}
+        />
 
-              {/* Commercial Terms Badges */}
-              <div className="flex flex-wrap items-center gap-6 text-sm text-neutral-400">
-                <span className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-primary" />
-                  Subscription-based licensing
-                </span>
-                <span className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-primary" />
-                  Instant license activation
-                </span>
-                <span className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-primary" />
-                  Offline-ready desktop &amp; web suite
-                </span>
-              </div>
+        {/* Atmospheric top-center warm spotlight behind headline */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 w-[780px] max-w-[95vw] h-[360px] rounded-full bg-primary/[0.11] blur-[140px]"
+        />
+
+        <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+          {/* Centered Focal Headline Block */}
+          <div className="max-w-4xl mx-auto text-center flex flex-col items-center">
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] text-neutral-200 text-[11px] sm:text-xs font-medium uppercase tracking-[0.14em] mb-7">
+              <span className="w-2 h-2 rounded-full bg-primary shadow-[0_0_10px_rgba(232,115,42,0.9)]" />
+              <span>Bitgard POS &bull; Retail &amp; Inventory Suite</span>
             </div>
 
-            {/* Right: Mockup */}
-            <div className="w-full lg:w-1/2 relative perspective-1000">
-              <motion.div 
-                initial={{ rotateY: -20, rotateX: 10, opacity: 0, x: 50 }}
-                animate={{ rotateY: -15, rotateX: 5, opacity: 1, x: 0 }}
-                transition={{ duration: 1, type: "spring" }}
-                className="relative z-10 bg-[#0a0a0a] border border-primary/30 rounded-2xl shadow-[0_30px_100px_-20px_rgba(232,115,42,0.3)] aspect-[4/3] overflow-hidden"
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-semibold tracking-[-0.035em] leading-[1.08] mb-6">
+              <span className="block bg-gradient-to-b from-white via-white to-neutral-300 bg-clip-text text-transparent">
+                End checkout freezes &amp; stockouts
+              </span>
+              <span className="block mt-1.5 bg-gradient-to-r from-white via-[#FFD9BD] to-primary bg-clip-text text-transparent">
+                across every retail counter
+              </span>
+            </h1>
+
+            <p className="text-base sm:text-lg text-neutral-400 max-w-2xl text-pretty leading-relaxed mb-9">
+              Replace internet-dependent cashiers and manual stock counts with Bitgard POS—an offline-first desktop and cloud platform built for sub-second barcode checkout, instant receipts, and real-time multi-store inventory sync.
+            </p>
+
+            {/* Paired Action Buttons */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-9 w-full sm:w-auto">
+              <a
+                href="#pricing"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-primary hover:bg-[#d6641f] active:scale-[0.98] text-white font-semibold text-sm sm:text-base px-6 py-3.5 rounded-xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_0_32px_-4px_rgba(232,115,42,0.5)]"
               >
-                {/* Dashboard Image */}
-                <div className="absolute top-0 inset-x-0 h-10 bg-black/50 backdrop-blur-md border-b border-white/10 flex items-center px-4 gap-2 z-20">
-                  <div className="w-3 h-3 rounded-full bg-red-500/50" />
-                  <div className="w-3 h-3 rounded-full bg-yellow-500/50" />
-                  <div className="w-3 h-3 rounded-full bg-green-500/50" />
+                <span>Subscribe to Bitgard POS</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
+              </a>
+              <a
+                href="#features"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/[0.04] hover:bg-white/[0.08] active:scale-[0.98] border border-white/10 hover:border-white/20 text-neutral-200 hover:text-white font-medium text-sm sm:text-base px-6 py-3.5 rounded-xl transition-all duration-300"
+              >
+                <span>Explore Features</span>
+              </a>
+            </div>
+
+            {/* Minimal Inline Trust Strip */}
+            <div className="flex flex-wrap items-center justify-center gap-y-2 text-xs text-neutral-400 sm:divide-x sm:divide-white/10">
+              <span className="inline-flex items-center gap-1.5 px-3.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0" />
+                <span>Local SQLite offline engine</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0" />
+                <span>ESC/POS thermal printer ready</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0" />
+                <span>Instant license activation</span>
+              </span>
+            </div>
+          </div>
+
+          {/* Centered Double-Bezel App Stage */}
+          <div className="relative max-w-5xl mx-auto mt-14 lg:mt-16">
+            {/* Warm horizon rim-glow behind the showcase window */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 w-3/4 h-28 rounded-full bg-primary/[0.14] blur-[70px]"
+            />
+
+            <div className="relative rounded-[22px] p-2 sm:p-2.5 bg-gradient-to-b from-white/[0.08] via-white/[0.03] to-white/[0.01] border border-white/10 shadow-[0_35px_100px_-20px_rgba(0,0,0,0.95)]">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-px left-1/2 -translate-x-1/2 w-1/2 h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent"
+              />
+
+              <div className="relative rounded-2xl bg-[#0b0b0b] border border-white/10 overflow-hidden">
+                {/* Window Chrome Header */}
+                <div className="h-11 bg-[#141414] border-b border-white/10 flex items-center justify-between px-4 gap-3">
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <div className="w-2.5 h-2.5 rounded-full bg-white/15 border border-white/10" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-white/15 border border-white/10" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-white/15 border border-white/10" />
+                  </div>
+
+                  <div className="hidden sm:flex items-center gap-2.5 px-3 py-1 rounded-lg bg-black/50 border border-white/[0.07] text-xs text-neutral-400 font-mono min-w-0">
+                    <Lock className="w-3 h-3 text-neutral-500 shrink-0" />
+                    <span className="truncate text-neutral-300">bitgard-pos.desktop/checkout</span>
+                    <span className="text-white/15">|</span>
+                    <span className="inline-flex items-center gap-1.5 text-[11px] text-neutral-400">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      <span>Local SQLite + Auto Cloud Sync</span>
+                    </span>
+                  </div>
+
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-primary bg-primary/10 border border-primary/25 px-2.5 py-1 rounded-lg shrink-0">
+                    <Sparkles className="w-3 h-3 shrink-0" />
+                    <span>Bitgard POS</span>
+                  </span>
                 </div>
-                <div className="absolute inset-0 mt-10">
+
+                {/* 3-Column Solution Deliverables Bar */}
+                <div className="bg-[#0f0f0f] border-b border-white/10 px-4 py-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-0 sm:divide-x sm:divide-white/[0.08]">
+                    {[
+                      "0.4s offline barcode checkout",
+                      "Split cash/card & ESC/POS receipts",
+                      "Real-time stock & expiry alerts",
+                    ].map((capability, index) => (
+                      <div
+                        key={capability}
+                        className={`flex items-center justify-start sm:justify-center gap-2 text-xs text-neutral-200 min-w-0 ${
+                          index > 0 ? "sm:pl-3" : ""
+                        } ${index < 2 ? "sm:pr-3" : ""}`}
+                      >
+                        <span className="w-4 h-4 rounded-full bg-primary/15 border border-primary/35 flex items-center justify-center shrink-0">
+                          <Check className="w-2.5 h-2.5 text-primary" />
+                        </span>
+                        <span className="truncate font-medium">{capability}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Live Software Preview */}
+                <div className="relative aspect-[16/10] bg-[#000000] overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/pos-dashboard.png" alt="POS System Dashboard" className="w-full h-full object-cover border-t border-white/5" />
-                </div>
-              </motion.div>
+                  <img
+                    src="/pos-dashboard.png"
+                    alt="Bitgard POS & Inventory Management Dashboard"
+                    className="w-full h-full object-cover object-top block"
+                  />
 
-              {/* Floating Cards */}
-              <motion.div 
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -left-10 top-20 z-20 bg-black/80 backdrop-blur-xl border border-red-500/50 p-4 rounded-xl shadow-[0_10px_30px_rgba(239,68,68,0.2)] flex items-center gap-4"
-              >
-                <div className="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center">
-                  <span className="text-red-500 font-bold">!</span>
-                </div>
-                <div>
-                  <div className="text-white text-sm font-bold">Low Stock Alert</div>
-                  <div className="text-neutral-400 text-xs">Coffee Beans (2 bags left)</div>
-                </div>
-              </motion.div>
+                  <div className="hidden md:block pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/90 via-black/45 to-transparent z-10" />
 
-              <motion.div 
-                animate={{ y: [0, 10, 0] }}
-                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                className="absolute -right-5 bottom-10 z-20 bg-black/80 backdrop-blur-xl border border-primary/50 p-4 rounded-xl shadow-[0_10px_30px_rgba(232,115,42,0.2)]"
-              >
-                <div className="text-neutral-400 text-xs mb-1">Today&apos;s Sales</div>
-                <div className="text-white text-2xl font-bold font-heading text-primary">$12,450.00</div>
-              </motion.div>
+                  {/* Desktop Unified Floating Glass HUD */}
+                  <div className="hidden md:flex items-center justify-between gap-4 absolute inset-x-4 bottom-4 z-20 bg-[#121212]/90 backdrop-blur-xl border border-white/10 rounded-xl px-4 py-3.5 shadow-[0_15px_40px_rgba(0,0,0,0.8)]">
+                    <div className="flex items-center gap-3.5 min-w-0 text-left">
+                      <div className="w-10 h-10 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center shrink-0">
+                        <ShoppingCart className="w-5 h-5 text-primary" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2.5 mb-0.5">
+                          <span className="text-sm font-semibold text-white truncate">
+                            Uninterrupted Checkout &amp; Live Stock
+                          </span>
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-primary/10 border border-primary/20 text-[11px] font-mono font-medium text-primary shrink-0">
+                            0.4s barcode latency
+                          </span>
+                        </div>
+                        <p className="text-xs text-neutral-300 truncate">
+                          Keep billing at full speed when Wi-Fi drops, with automatic stock deductions and low-stock alerts.
+                        </p>
+                      </div>
+                    </div>
+
+                    <a
+                      href="#pricing"
+                      className="inline-flex items-center gap-2 bg-white/[0.07] hover:bg-primary border border-white/15 hover:border-primary text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition-all duration-300 shrink-0"
+                    >
+                      <span>View Plans</span>
+                      <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                    </a>
+                  </div>
+                </div>
+
+                {/* Mobile Docked Solution Footer */}
+                <div className="md:hidden bg-[#121212] border-t border-white/10 p-4 flex flex-col gap-3 text-left">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-white">
+                      Uninterrupted Checkout &amp; Live Stock
+                    </span>
+                    <span className="px-2 py-0.5 rounded-md bg-primary/10 border border-primary/20 text-[10px] font-mono font-medium text-primary shrink-0">
+                      0.4s barcode latency
+                    </span>
+                  </div>
+                  <p className="text-xs text-neutral-400 leading-relaxed">
+                    Keep billing at full speed when Wi-Fi drops, with automatic stock deductions and low-stock alerts.
+                  </p>
+                  <a
+                    href="#pricing"
+                    className="inline-flex items-center justify-center gap-1.5 bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors"
+                  >
+                    <span>View Plans</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-primary shrink-0" />
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
