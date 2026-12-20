@@ -85,20 +85,20 @@ export function FooterClient({ settings }: { settings: any }) {
           {/* Brand & Contact Column (4 cols) */}
           <div className="lg:col-span-4 space-y-6">
             <Link href="/" className="inline-flex items-center gap-3 group">
-              <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center p-1.5 group-hover:border-primary/40 transition-colors">
+              <div className="relative w-8 h-12 shrink-0">
                 <Image
-                  src="/logo-mark.png"
+                  src="/logo-transparent.png"
                   alt="Bitgard Logo"
-                  width={28}
-                  height={28}
+                  fill
+                  sizes="32px"
                   className="object-contain transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
               <div className="flex flex-col">
-                <span className="text-lg font-semibold tracking-[0.08em] text-white uppercase">
+                <span className="text-xl font-semibold tracking-[0.08em] text-white uppercase leading-none">
                   Bitgard
                 </span>
-                <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-primary">
+                <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-primary mt-1">
                   Technologies
                 </span>
               </div>
