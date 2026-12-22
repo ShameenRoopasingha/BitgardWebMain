@@ -121,15 +121,19 @@ export async function POST(request: Request) {
       tokenVersion: admin.tokenVersion ?? 0,
     });
 
-    const response = NextResponse.json({
-      success: true,
-      admin: {
-        id: admin.id,
-        email: admin.email,
-        name: admin.name,
-        role: admin.role,
+    const response = NextResponse.json(
+      {
+        success: true,
+        admin: {
+          id: admin.id,
+          email: admin.email,
+          name: admin.name,
+          role: admin.role,
+        },
+        token,
       },
-    });
+      { headers: { "Cache-Control": "no-store" } }
+    );
 
     response.cookies.set(CMS_SESSION_COOKIE, token, {
       httpOnly: true,

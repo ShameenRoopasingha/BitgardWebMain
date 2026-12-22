@@ -137,10 +137,13 @@ export async function PUT(request: Request) {
     tokenVersion: updated.tokenVersion,
   });
 
+  const isMobileClient = request.headers.get("x-cms-client")?.trim().toLowerCase() === "mobile";
+
   const response = NextResponse.json(
     {
       success: true,
       message: "Password updated and previous sessions revoked.",
+      ...(isMobileClient ? { token: freshToken } : {}),
     },
     { headers: { "Cache-Control": "no-store" } }
   );

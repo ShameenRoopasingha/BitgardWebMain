@@ -31,6 +31,7 @@ import { LenisProvider } from "@/lib/lenis-provider";
 // Layout Components
 import { FloatingNavbar } from "@/components/magic/FloatingNavbar";
 import { Footer } from "@/components/layout/Footer";
+import { VisitorTracker } from "@/components/analytics/VisitorTracker";
 
 // -----------------------------------------------------------------------------
 // Font Configuration (Geist & Geist Mono per Landing Page Design System)
@@ -158,6 +159,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
     >
       <body>
         <JsonLd data={[createOrganizationSchema(), createWebsiteSchema()]} />
+        <VisitorTracker />
         <ReduxProvider>
           <LenisProvider>
             {/* Skip to main content link for accessibility */}

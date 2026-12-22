@@ -69,7 +69,7 @@ export async function POST(request: Request) {
     const formData = await request.formData().catch(() => null);
     const file = formData?.get("file");
 
-    if (!(file instanceof File) || file.size === 0) {
+    if (!(file instanceof Blob) || file.size === 0) {
         return NextResponse.json({ error: "A valid image file is required" }, { status: 400 });
     }
 

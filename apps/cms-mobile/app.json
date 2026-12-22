@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "Bitgard CMS",
+    "slug": "bitgard-cms",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "bitgard-cms",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "backgroundColor": "#090d16",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#090d16"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "tech.bitgard.cms"
+    },
+    "android": {
+      "package": "tech.bitgard.cms",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#090d16"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Bitgard CMS to access your photos to upload product, blog, and team images."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

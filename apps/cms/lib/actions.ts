@@ -402,6 +402,29 @@ export async function markContactAsRead(id: string) {
     return submission;
 }
 
+export async function toggleContactServiceTaken(id: string, serviceName?: string) {
+    await requireCmsAdmin();
+    const existing = await prisma.contactSubmission.findUnique({
+        where: { id },
+        select: { serviceTaken: true, serviceName: true, subject: true },
+    });
+    if (!existing) throw new Error("Contact submission not found");
+
+    const nextTaken = !existing.serviceTaken;
+    const submission = await prisma.contactSubmission.update({
+        where: { id },
+        data: {
+            serviceTaken: nextTaken,
+            serviceName: nextTaken ? (serviceName?.trim() || existing.serviceName || existing.subject) : existing.serviceName,
+        },
+    });
+    revalidateTag("cms-contacts");
+    revalidateTag("cms-dashboard");
+    revalidatePath("/dashboard/contacts");
+    revalidatePath("/dashboard/analytics");
+    return submission;
+}
+
 export async function deleteContactSubmission(id: string) {
     await requireCmsAdmin();
     await prisma.contactSubmission.delete({
@@ -523,6 +546,9 @@ interface DashboardStatsRow {
     unreadContactCount: number;
     blogPostCount: number;
     publishedBlogCount: number;
+    uniqueVisitorCount: number;
+    pageViewCount: number;
+    servicesTakenCount: number;
 }
 
 const getCachedDashboardStats = unstable_cache(
@@ -536,7 +562,13 @@ const getCachedDashboardStats = unstable_cache(
                 (SELECT COUNT(*)::int FROM "ContactSubmission") AS "contactCount",
                 (SELECT COUNT(*)::int FROM "ContactSubmission" WHERE "isRead" = false) AS "unreadContactCount",
                 (SELECT COUNT(*)::int FROM "BlogPost") AS "blogPostCount",
-                (SELECT COUNT(*)::int FROM "BlogPost" WHERE "isPublished" = true) AS "publishedBlogCount"
+                (SELECT COUNT(*)::int FROM "BlogPost" WHERE "isPublished" = true) AS "publishedBlogCount",
+                (SELECT COUNT(DISTINCT "visitorId")::int FROM "PageView") AS "uniqueVisitorCount",
+                (SELECT COUNT(*)::int FROM "PageView") AS "pageViewCount",
+                (
+                    (SELECT COUNT(*)::int FROM "VigilSubscription" WHERE "status" IN ('TRIALING', 'ACTIVE', 'LIFETIME')) +
+                    (SELECT COUNT(*)::int FROM "ContactSubmission" WHERE "serviceTaken" = true)
+                )::int AS "servicesTakenCount"
         `;
         return (
             rows[0] ?? {
@@ -548,6 +580,9 @@ const getCachedDashboardStats = unstable_cache(
                 unreadContactCount: 0,
                 blogPostCount: 0,
                 publishedBlogCount: 0,
+                uniqueVisitorCount: 0,
+                pageViewCount: 0,
+                servicesTakenCount: 0,
             }
         );
     },

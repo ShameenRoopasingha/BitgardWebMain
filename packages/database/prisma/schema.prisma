@@ -255,18 +255,53 @@ model BlogPost {
 
 // ==================== CONTACT SUBMISSIONS ====================
 model ContactSubmission {
-  id        String   @id @default(cuid())
-  name      String
-  email     String
-  phone     String?
-  company   String?
-  subject   String
-  message   String   @db.Text
-  isRead    Boolean  @default(false)
-  createdAt DateTime @default(now())
+  id           String   @id @default(cuid())
+  name         String
+  email        String
+  phone        String?
+  company      String?
+  subject      String
+  message      String   @db.Text
+  isRead       Boolean  @default(false)
+  serviceTaken Boolean  @default(false)
+  serviceName  String?
+  createdAt    DateTime @default(now())
 
   @@index([isRead, createdAt])
+  @@index([serviceTaken, createdAt])
   @@index([createdAt])
+}
+
+// ==================== WEBSITE ANALYTICS ====================
+model PageView {
+  id         String   @id @default(cuid())
+  visitorId  String
+  sessionId  String
+  path       String
+  referrer   String?
+  userAgent  String?
+  deviceType String   @default("desktop") // desktop | mobile | tablet
+  country    String?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([visitorId, createdAt])
+  @@index([path, createdAt])
+}
+
+model AnalyticsEvent {
+  id         String   @id @default(cuid())
+  visitorId  String
+  sessionId  String
+  eventType  String   // SERVICE_CLICK | SERVICE_INQUIRY | CHECKOUT_STARTED | PRODUCT_CTA
+  targetName String?
+  path       String   @default("/")
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  @@index([eventType, createdAt])
+  @@index([createdAt])
+  @@index([targetName])
 }
 
 // ==================== SITE SETTINGS ====================

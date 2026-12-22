@@ -26,6 +26,7 @@ import {
 } from "react-icons/fi";
 import type { IconType } from "react-icons";
 import BorderGlow from "@/components/BorderGlow";
+import { trackAnalyticsEvent } from "@/lib/analytics";
 
 // Register GSAP plugins
 if (typeof window !== "undefined") {
@@ -106,6 +107,7 @@ function ServiceCard({ service }: ServiceCardProps) {
                 {/* CTA Link */}
                 <a
                     href="#contact"
+                    onClick={() => trackAnalyticsEvent("SERVICE_CLICK", service.name, { serviceId: service.id })}
                     className="inline-flex items-center gap-2 text-primary-400 font-medium group/link hover:text-primary-300 transition-colors mt-auto"
                 >
                     Get Started

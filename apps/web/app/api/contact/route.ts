@@ -40,6 +40,22 @@ export async function POST(request: NextRequest) {
             },
         });
 
+        await prisma.analyticsEvent
+            .create({
+                data: {
+                    visitorId: `contact_${ip}`,
+                    sessionId: `contact_${submission.id}`,
+                    eventType: "SERVICE_INQUIRY",
+                    targetName: validatedData.subject.slice(0, 120),
+                    path: "/contact",
+                    metadata: {
+                        submissionId: submission.id,
+                        company: validatedData.company || null,
+                    },
+                },
+            })
+            .catch(() => {});
+
         return NextResponse.json(
             { success: true, id: submission.id },
             { status: 201 }

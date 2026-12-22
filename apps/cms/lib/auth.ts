@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { prisma } from "./db";
 import { CMS_SESSION_COOKIE, verifyCmsSessionToken, type CmsAdminRole } from "./session";
 
@@ -10,14 +10,23 @@ export interface AuthenticatedCmsAdmin {
   role: CmsAdminRole;
 }
 
+function extractBearerToken(authorizationHeader: string | null): string | null {
+  if (!authorizationHeader) return null;
+  const match = authorizationHeader.match(/^Bearer\s+(.+)$/i);
+  return match?.[1]?.trim() || null;
+}
+
 /**
- * Resolves the currently authenticated CMS Admin from the signed HttpOnly cookie
- * and verifies that the account still exists in PostgreSQL.
+ * Resolves the currently authenticated CMS Admin from either an
+ * `Authorization: Bearer <token>` header (used by the mobile app) or the
+ * signed HttpOnly cookie (used by the web CMS), and verifies the account in PostgreSQL.
  * Wrapped in React `cache()` so multiple calls in one request execute at most 1 DB query.
  */
 export const getCmsSession = cache(async (): Promise<AuthenticatedCmsAdmin | null> => {
+  const headerStore = await headers();
+  const bearerToken = extractBearerToken(headerStore.get("authorization"));
   const cookieStore = await cookies();
-  const token = cookieStore.get(CMS_SESSION_COOKIE)?.value;
+  const token = bearerToken || cookieStore.get(CMS_SESSION_COOKIE)?.value;
   const parsed = await verifyCmsSessionToken(token);
   if (!parsed) return null;
 

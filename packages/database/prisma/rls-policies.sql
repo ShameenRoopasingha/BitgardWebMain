@@ -17,3 +17,5 @@ ALTER TABLE public."VigilSubscriptionEvent" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public."PendingCheckoutSetup" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public."CheckoutEmailVerification" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public."rate_limit_buckets" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public."PageView" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public."AnalyticsEvent" ENABLE ROW LEVEL SECURITY;

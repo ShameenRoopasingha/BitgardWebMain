@@ -199,6 +199,19 @@ export async function POST(request: Request) {
       // Single-use proof consumption once checkout session is issued
       await prisma.checkoutEmailVerification.deleteMany({ where: { email } }).catch(() => {});
 
+      await prisma.analyticsEvent
+        .create({
+          data: {
+            visitorId: `checkout_${clientIp}`,
+            sessionId: dodoSessionId || `checkout_${Date.now()}`,
+            eventType: 'CHECKOUT_STARTED',
+            targetName: `Vigil ${tier} (${billingCycle})`,
+            path: '/products/vigil',
+            metadata: { tier, billingCycle, companyName, country },
+          },
+        })
+        .catch(() => {});
+
       const response = NextResponse.json(
         {
           checkoutUrl: dodoData.checkout_url,
