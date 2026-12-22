@@ -99,95 +99,93 @@ export async function getWebsiteAnalytics(range: AnalyticsRange = "30d"): Promis
 
   const dateFilter = rangeStart ? { gte: rangeStart } : undefined;
 
-  const [
-    pageViews,
-    analyticsEvents,
-    liveVisitorRows,
-    todayPageViews,
-    todayVisitorRows,
-    inquiriesInRange,
-    convertedInquiriesInRange,
-    activeSubscriptionsInRange,
-    recentInquiries,
-    recentSubscriptions,
-  ] = await Promise.all([
-    prisma.pageView.findMany({
-      where: dateFilter ? { createdAt: dateFilter } : undefined,
-      select: {
-        id: true,
-        visitorId: true,
-        path: true,
-        referrer: true,
-        deviceType: true,
-        country: true,
-        createdAt: true,
-      },
-      orderBy: { createdAt: "desc" },
-    }),
-    prisma.analyticsEvent.findMany({
-      where: dateFilter ? { createdAt: dateFilter } : undefined,
-      select: {
-        id: true,
-        visitorId: true,
-        eventType: true,
-        targetName: true,
-        path: true,
-        createdAt: true,
-      },
-      orderBy: { createdAt: "desc" },
-    }),
-    prisma.pageView.findMany({
-      where: { createdAt: { gte: fiveMinutesAgo } },
-      distinct: ["visitorId"],
-      select: { visitorId: true },
-    }),
-    prisma.pageView.count({
-      where: { createdAt: { gte: startOfToday } },
-    }),
-    prisma.pageView.findMany({
-      where: { createdAt: { gte: startOfToday } },
-      distinct: ["visitorId"],
-      select: { visitorId: true },
-    }),
-    prisma.contactSubmission.count({
-      where: dateFilter ? { createdAt: dateFilter } : undefined,
-    }),
-    prisma.contactSubmission.count({
-      where: {
-        serviceTaken: true,
-        ...(dateFilter ? { createdAt: dateFilter } : {}),
-      },
-    }),
-    prisma.vigilSubscription.count({
-      where: {
-        status: { in: ["TRIALING", "ACTIVE", "LIFETIME"] },
-        ...(dateFilter ? { createdAt: dateFilter } : {}),
-      },
-    }),
-    prisma.contactSubmission.findMany({
-      take: 6,
-      orderBy: { createdAt: "desc" },
-      select: {
-        id: true,
-        name: true,
-        subject: true,
-        serviceTaken: true,
-        serviceName: true,
-        createdAt: true,
-      },
-    }),
-    prisma.vigilSubscription.findMany({
-      take: 6,
-      orderBy: { createdAt: "desc" },
-      select: {
-        id: true,
-        companyName: true,
-        tier: true,
-        status: true,
-        createdAt: true,
-      },
-    }),
-  ]);
+  // Run sequentially to stay well within Supabase session pooler limits (1 connection)
+  const pageViews = await prisma.pageView.findMany({
+    where: dateFilter ? { createdAt: dateFilter } : undefined,
+    select: {
+      id: true,
+      visitorId: true,
+      path: true,
+      referrer: true,
+      deviceType: true,
+      country: true,
+      createdAt: true,
+    },
+    orderBy: { createdAt: "desc" },
+  });
+
+  const analyticsEvents = await prisma.analyticsEvent.findMany({
+    where: dateFilter ? { createdAt: dateFilter } : undefined,
+    select: {
+      id: true,
+      visitorId: true,
+      eventType: true,
+      targetName: true,
+      path: true,
+      createdAt: true,
+    },
+    orderBy: { createdAt: "desc" },
+  });
+
+  const countRows = await prisma.$queryRaw<
+    Array<{
+      liveVisitors: number;
+      todayPageViews: number;
+      todayVisitors: number;
+      inquiriesInRange: number;
+      convertedInquiriesInRange: number;
+      activeSubscriptionsInRange: number;
+    }>
+  >`
+    SELECT
+      (SELECT COUNT(DISTINCT "visitorId")::int FROM "PageView" WHERE "createdAt" >= ${fiveMinutesAgo}) AS "liveVisitors",
+      (SELECT COUNT(*)::int FROM "PageView" WHERE "createdAt" >= ${startOfToday}) AS "todayPageViews",
+      (SELECT COUNT(DISTINCT "visitorId")::int FROM "PageView" WHERE "createdAt" >= ${startOfToday}) AS "todayVisitors",
+      (SELECT COUNT(*)::int FROM "ContactSubmission" WHERE (${rangeStart}::timestamptz IS NULL OR "createdAt" >= ${rangeStart})) AS "inquiriesInRange",
+      (SELECT COUNT(*)::int FROM "ContactSubmission" WHERE "serviceTaken" = true AND (${rangeStart}::timestamptz IS NULL OR "createdAt" >= ${rangeStart})) AS "convertedInquiriesInRange",
+      (SELECT COUNT(*)::int FROM "VigilSubscription" WHERE "status" IN ('TRIALING', 'ACTIVE', 'LIFETIME') AND (${rangeStart}::timestamptz IS NULL OR "createdAt" >= ${rangeStart})) AS "activeSubscriptionsInRange"
+  `;
+
+  const counts = countRows[0] ?? {
+    liveVisitors: 0,
+    todayPageViews: 0,
+    todayVisitors: 0,
+    inquiriesInRange: 0,
+    convertedInquiriesInRange: 0,
+    activeSubscriptionsInRange: 0,
+  };
+
+  const recentInquiries = await prisma.contactSubmission.findMany({
+    take: 6,
+    orderBy: { createdAt: "desc" },
+    select: {
+      id: true,
+      name: true,
+      subject: true,
+      serviceTaken: true,
+      serviceName: true,
+      createdAt: true,
+    },
+  });
+
+  const recentSubscriptions = await prisma.vigilSubscription.findMany({
+    take: 6,
+    orderBy: { createdAt: "desc" },
+    select: {
+      id: true,
+      companyName: true,
+      tier: true,
+      status: true,
+      createdAt: true,
+    },
+  });
+
+  const liveVisitorsCount = counts.liveVisitors;
+  const todayPageViews = counts.todayPageViews;
+  const todayVisitorsCount = counts.todayVisitors;
+  const inquiriesInRange = counts.inquiriesInRange;
+  const convertedInquiriesInRange = counts.convertedInquiriesInRange;
+  const activeSubscriptionsInRange = counts.activeSubscriptionsInRange;
 
   // Unique visitors & summary counters
   const uniqueVisitorSet = new Set<string>();
@@ -360,8 +358,8 @@ export async function getWebsiteAnalytics(range: AnalyticsRange = "30d"): Promis
     summary: {
       uniqueVisitors,
       totalPageViews,
-      liveVisitors: liveVisitorRows.length,
-      todayVisitors: todayVisitorRows.length,
+      liveVisitors: liveVisitorsCount,
+      todayVisitors: todayVisitorsCount,
       todayPageViews,
       serviceCtaClicks,
       serviceInquiries: inquiriesInRange,

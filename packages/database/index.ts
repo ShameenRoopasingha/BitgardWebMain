@@ -6,7 +6,7 @@ function buildPooledDatasourceUrl(): string | undefined {
   try {
     const url = new URL(raw);
     if (!url.searchParams.has("connection_limit")) {
-      url.searchParams.set("connection_limit", process.env.DB_CONNECTION_LIMIT || "15");
+      url.searchParams.set("connection_limit", process.env.DB_CONNECTION_LIMIT || "2");
     }
     if (!url.searchParams.has("pool_timeout")) {
       url.searchParams.set("pool_timeout", "20");
@@ -17,7 +17,7 @@ function buildPooledDatasourceUrl(): string | undefined {
     return url.toString();
   } catch {
     const sep = raw.includes("?") ? "&" : "?";
-    return `${raw}${sep}connection_limit=15&pool_timeout=20&connect_timeout=15`;
+    return `${raw}${sep}connection_limit=2&pool_timeout=20&connect_timeout=15`;
   }
 }
 
@@ -37,7 +37,7 @@ export const prisma =
         : ["error"],
   });
 
-if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
+globalForPrisma.prisma = prisma;
 
 export * from "@prisma/client";
 export * from "./vigil-sync";
