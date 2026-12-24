@@ -27,6 +27,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/about", changeFrequency: "monthly", priority: 0.7 },
     { path: "/contact", changeFrequency: "monthly", priority: 0.7 },
     { path: "/careers", changeFrequency: "monthly", priority: 0.5 },
+    { path: "/terms", changeFrequency: "monthly", priority: 0.5 },
+    { path: "/pricing-policy", changeFrequency: "monthly", priority: 0.6 },
   ];
 
   const entries: MetadataRoute.Sitemap = coreRoutes.map((route) => ({

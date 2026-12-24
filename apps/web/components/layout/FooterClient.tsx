@@ -37,6 +37,8 @@ const RESOURCE_LINKS = [
   { label: "Contact Sales", href: "/contact" },
   { label: "FAQ", href: "/#faq" },
   { label: "Vigil Portal", href: "https://vigil.bitgard.tech", external: true },
+  { label: "Terms of Service", href: "/terms" },
+  { label: "Pricing Policy", href: "/pricing-policy" },
 ];
 
 export function FooterClient({ settings }: { settings: any }) {
@@ -272,11 +274,17 @@ export function FooterClient({ settings }: { settings: any }) {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl py-6">
           <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-neutral-500">
             <p>&copy; {currentYear} Bitgard Technologies. All rights reserved.</p>
-            <div className="flex items-center gap-5">
+            <div className="flex flex-wrap items-center justify-center gap-5">
               <span className="inline-flex items-center gap-2 text-neutral-400">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                 <span>All cloud sync services operational</span>
               </span>
+              <Link href="/terms" className="hover:text-neutral-200 transition-colors">
+                Terms of Service
+              </Link>
+              <Link href="/pricing-policy" className="hover:text-neutral-200 transition-colors">
+                Pricing Policy
+              </Link>
               <Link href="/docs" className="hover:text-neutral-200 transition-colors">
                 Docs
               </Link>

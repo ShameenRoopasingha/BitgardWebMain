@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
 import {
   ShieldCheck,
   Lock,
@@ -488,6 +489,18 @@ export function DodoCheckout({
             </span>
           </div>
         </div>
+
+        <p className="text-[11px] text-neutral-400 text-center">
+          By proceeding to checkout, you agree to our{' '}
+          <Link href="/terms" className="text-primary hover:underline">
+            Terms of Service
+          </Link>{' '}
+          and{' '}
+          <Link href="/pricing-policy" className="text-primary hover:underline">
+            Pricing Policy
+          </Link>
+          .
+        </p>
 
         <button
           type="submit"

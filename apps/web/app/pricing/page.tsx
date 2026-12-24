@@ -496,7 +496,15 @@ export default function PricingPage() {
             Licensing FAQ
           </h2>
           <p className="text-neutral-400 text-sm sm:text-base">
-            Common questions about billing, upgrades, and offline licensing.
+            Common questions about billing, upgrades, and offline licensing. View our full{" "}
+            <Link href="/pricing-policy" className="text-primary hover:underline">
+              Pricing Policy
+            </Link>{" "}
+            and{" "}
+            <Link href="/terms" className="text-primary hover:underline">
+              Terms of Service
+            </Link>
+            .
           </p>
         </div>
 
