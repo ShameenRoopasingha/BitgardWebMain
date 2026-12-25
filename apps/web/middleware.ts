@@ -1,11 +1,14 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse } from "next/server";
 
-function buildWebCsp(nonce: string, isProd: boolean = process.env.NODE_ENV === "production"): string {
+function buildWebCsp(isProd: boolean = process.env.NODE_ENV === "production"): string {
+  // Static/prerendered & edge-cached pages cannot receive per-request nonces in HTML.
+  // Using 'self' 'unsafe-inline' https: allows Next.js hydration chunks and JSON-LD/inline
+  // bootstrap scripts to execute while keeping object-src, frame-ancestors, and base-uri locked down.
   return [
     "default-src 'self'",
     isProd
-      ? `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https:`
-      : `script-src 'self' 'nonce-${nonce}' 'unsafe-inline' 'unsafe-eval' https:`,
+      ? "script-src 'self' 'unsafe-inline' https:"
+      : "script-src 'self' 'unsafe-inline' 'unsafe-eval' https:",
     "style-src 'self' 'unsafe-inline' https:",
     "img-src 'self' data: blob: https:",
     "font-src 'self' data: https:",
@@ -18,16 +21,9 @@ function buildWebCsp(nonce: string, isProd: boolean = process.env.NODE_ENV === "
   ].join("; ");
 }
 
-export function middleware(request: NextRequest) {
-  const nonce = btoa(crypto.randomUUID());
-  const cspHeader = buildWebCsp(nonce);
-  const requestHeaders = new Headers(request.headers);
-  requestHeaders.set("x-nonce", nonce);
-  requestHeaders.set("Content-Security-Policy", cspHeader);
-
-  const response = NextResponse.next({
-    request: { headers: requestHeaders },
-  });
+export function middleware() {
+  const cspHeader = buildWebCsp();
+  const response = NextResponse.next();
   response.headers.set("Content-Security-Policy", cspHeader);
   return response;
 }
