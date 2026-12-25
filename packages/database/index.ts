@@ -42,5 +42,6 @@ globalForPrisma.prisma = prisma;
 export * from "@prisma/client";
 export * from "./vigil-sync";
 export * from "./rate-limit";
+export * from "./cache";
 export * from "./mfa";
 export default prisma;

@@ -6,7 +6,7 @@ import { z } from "zod";
 const BOT_USER_AGENT_REGEX =
   /bot|crawler|spider|slurp|bingpreview|facebookexternalhit|whatsapp|telegrambot|discordbot|headlesschrome|lighthouse|pagespeed|gtmetrix|pingdom|uptimerobot|curl|wget|python-requests/i;
 
-const trackSchema = z.discriminatedUnion("type", [
+const trackItemSchema = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("pageview"),
     visitorId: z.string().trim().min(6).max(80),
@@ -27,6 +27,13 @@ const trackSchema = z.discriminatedUnion("type", [
     targetName: z.string().trim().max(160).optional().nullable(),
     path: z.string().trim().min(1).max(500).optional().default("/"),
     metadata: z.record(z.string(), z.unknown()).optional().nullable(),
+  }),
+]);
+
+const trackPayloadSchema = z.union([
+  trackItemSchema,
+  z.object({
+    events: z.array(trackItemSchema).min(1).max(25),
   }),
 ]);
 
@@ -72,53 +79,66 @@ export async function POST(request: NextRequest) {
       request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
       "unknown";
 
-    const { limited } = await checkDistributedRateLimit(`analytics:${ip}`, 120, 60 * 1000);
+    // Never fall back to Postgres rate_limit_buckets for high-volume public analytics
+    const { limited } = await checkDistributedRateLimit(`analytics:${ip}`, 120, 60 * 1000, {
+      allowDbFallback: false,
+    });
     if (limited) {
       return NextResponse.json({ success: false, error: "Rate limited" }, { status: 429 });
     }
 
     const rawBody = await request.json().catch(() => null);
-    const parsed = trackSchema.safeParse(rawBody);
+    const parsed = trackPayloadSchema.safeParse(rawBody);
     if (!parsed.success) {
       return NextResponse.json({ success: false, error: "Invalid payload" }, { status: 400 });
     }
 
-    const data = parsed.data;
-    const country =
+    const items = "events" in parsed.data ? parsed.data.events : [parsed.data];
+    const countryRaw =
       request.headers.get("x-vercel-ip-country")?.trim() ||
       request.headers.get("cf-ipcountry")?.trim() ||
       null;
+    const country = countryRaw && countryRaw !== "XX" ? countryRaw.slice(0, 8) : null;
+    const host = request.headers.get("host");
+    const deviceType = detectDeviceType(userAgent);
+    const trimmedUa = userAgent.slice(0, 300);
 
-    if (data.type === "pageview") {
-      const path = normalizePath(data.path);
-      const referrer = normalizeReferrer(data.referrer, request.headers.get("host"));
-      const deviceType = detectDeviceType(userAgent);
+    const pageViews: Prisma.PageViewCreateManyInput[] = [];
+    const analyticsEvents: Prisma.AnalyticsEventCreateManyInput[] = [];
 
-      await prisma.pageView.create({
-        data: {
-          visitorId: data.visitorId,
-          sessionId: data.sessionId,
-          path,
-          referrer,
-          userAgent: userAgent.slice(0, 300),
+    for (const item of items) {
+      if (item.type === "pageview") {
+        pageViews.push({
+          visitorId: item.visitorId,
+          sessionId: item.sessionId,
+          path: normalizePath(item.path),
+          referrer: normalizeReferrer(item.referrer, host),
+          userAgent: trimmedUa,
           deviceType,
-          country: country && country !== "XX" ? country.slice(0, 8) : null,
-        },
-      });
-    } else {
-      await prisma.analyticsEvent.create({
-        data: {
-          visitorId: data.visitorId,
-          sessionId: data.sessionId,
-          eventType: data.eventType,
-          targetName: data.targetName?.trim() || null,
-          path: normalizePath(data.path),
-          metadata: data.metadata ? (data.metadata as Prisma.InputJsonValue) : Prisma.JsonNull,
-        },
-      });
+          country,
+        });
+      } else {
+        analyticsEvents.push({
+          visitorId: item.visitorId,
+          sessionId: item.sessionId,
+          eventType: item.eventType,
+          targetName: item.targetName?.trim() || null,
+          path: normalizePath(item.path),
+          metadata: item.metadata ? (item.metadata as Prisma.InputJsonValue) : Prisma.JsonNull,
+        });
+      }
     }
 
-    return NextResponse.json({ success: true }, { status: 201 });
+    const writes: Promise<unknown>[] = [];
+    if (pageViews.length > 0) {
+      writes.push(prisma.pageView.createMany({ data: pageViews }));
+    }
+    if (analyticsEvents.length > 0) {
+      writes.push(prisma.analyticsEvent.createMany({ data: analyticsEvents }));
+    }
+    await Promise.all(writes);
+
+    return NextResponse.json({ success: true, ingested: items.length }, { status: 201 });
   } catch (error) {
     console.error("Analytics track error:", error);
     return NextResponse.json({ success: false }, { status: 500 });

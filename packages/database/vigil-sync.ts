@@ -338,50 +338,60 @@ export async function pushSubscriptionSyncToVigil(
     : `${rawSyncUrl.replace(/\/+$/, "")}/api/bitgard/subscription-sync`;
 
   const rawBody = JSON.stringify(payload);
-  const headers = signBitgardSyncPayload(rawBody, syncSecret, payload.deliveryId);
+  const maxAttempts = 2;
+  let lastError = "Network error during Vigil sync";
 
-  try {
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        ...headers,
-      },
-      body: rawBody,
-      signal: AbortSignal.timeout(10000),
-    });
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    const headers = signBitgardSyncPayload(rawBody, syncSecret, payload.deliveryId);
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...headers,
+        },
+        body: rawBody,
+        signal: AbortSignal.timeout(8000),
+      });
 
-    if (!response.ok) {
+      if (response.ok) {
+        const data = (await response.json().catch(() => ({}))) as {
+          companyId?: string;
+          createdTenant?: boolean;
+          setupUrl?: string | null;
+        };
+
+        return {
+          synced: true,
+          status: "SYNCED",
+          deliveryId: payload.deliveryId,
+          companyId: data.companyId,
+          createdTenant: data.createdTenant,
+          setupUrl: data.setupUrl ?? null,
+        };
+      }
+
       const text = await response.text().catch(() => response.statusText);
-      return {
-        synced: false,
-        status: "FAILED",
-        deliveryId: payload.deliveryId,
-        error: `Vigil sync returned HTTP ${response.status}: ${text.slice(0, 200)}`,
-      };
+      lastError = `Vigil sync returned HTTP ${response.status}: ${text.slice(0, 200)}`;
+      // Retry only on transient server/rate-limit errors (5xx or 429)
+      if (attempt < maxAttempts && (response.status >= 500 || response.status === 429)) {
+        await new Promise((resolve) => setTimeout(resolve, 400 * attempt));
+        continue;
+      }
+      break;
+    } catch (error) {
+      lastError = error instanceof Error ? error.message : "Network error during Vigil sync";
+      if (attempt < maxAttempts) {
+        await new Promise((resolve) => setTimeout(resolve, 400 * attempt));
+        continue;
+      }
     }
-
-    const data = (await response.json().catch(() => ({}))) as {
-      companyId?: string;
-      createdTenant?: boolean;
-      setupUrl?: string | null;
-    };
-
-    return {
-      synced: true,
-      status: "SYNCED",
-      deliveryId: payload.deliveryId,
-      companyId: data.companyId,
-      createdTenant: data.createdTenant,
-      setupUrl: data.setupUrl ?? null,
-    };
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "Network error during Vigil sync";
-    return {
-      synced: false,
-      status: "FAILED",
-      deliveryId: payload.deliveryId,
-      error: message,
-    };
   }
+
+  return {
+    synced: false,
+    status: "FAILED",
+    deliveryId: payload.deliveryId,
+    error: lastError,
+  };
 }

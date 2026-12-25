@@ -43,14 +43,18 @@ function checkMemoryRateLimit(
 export async function checkDistributedRateLimit(
   key: string,
   maxAttempts: number,
-  windowMs: number = 15 * 60 * 1000
+  windowMs: number = 15 * 60 * 1000,
+  options?: { allowDbFallback?: boolean }
 ): Promise<{ limited: boolean; remaining: number; retryAfterMs: number }> {
-  const restUrl = process.env.UPSTASH_REDIS_REST_URL?.trim().replace(/\/+$/, "");
-  const restToken = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
+  const restUrl = (process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL)
+    ?.trim()
+    .replace(/\/+$/, "");
+  const restToken = (process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN)?.trim();
+  const allowDbFallback = options?.allowDbFallback !== false;
 
   if (!restUrl || !restToken) {
     // Distributed PostgreSQL atomic rate-limit fallback for serverless instances without Redis
-    if (process.env.DATABASE_URL && process.env.NODE_ENV !== "test") {
+    if (allowDbFallback && process.env.DATABASE_URL && process.env.NODE_ENV !== "test") {
       try {
         const { prisma } = await import("./index");
         const nowMs = Date.now();

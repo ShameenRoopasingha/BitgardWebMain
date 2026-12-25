@@ -21,8 +21,8 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { createOrganizationSchema, createWebsiteSchema, getSiteUrl } from "@/lib/seo";
 import "./globals.css";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+// Allow static generation & Vercel Edge CDN caching for public marketing pages.
+// Dynamic routes/API handlers opt into dynamic rendering individually.
 
 // Providers
 import { ReduxProvider } from "@/lib/redux-provider";
