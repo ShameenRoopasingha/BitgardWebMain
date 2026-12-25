@@ -14,7 +14,11 @@ import { Ionicons } from "@expo/vector-icons";
 import { cmsApi } from "../../src/lib/api";
 import { useAuth } from "../../src/lib/auth-context";
 import { colors, radius, spacing } from "../../src/lib/theme";
-import type { DashboardStats, RecentActivityItem } from "../../src/lib/types";
+import type {
+  CmsHealthPayload,
+  DashboardStats,
+  RecentActivityItem,
+} from "../../src/lib/types";
 import { Badge, Card, ScreenHeader, StatCard } from "../../src/components/UI";
 
 function timeAgo(iso: string): string {
@@ -39,6 +43,8 @@ export default function OverviewScreen() {
   const router = useRouter();
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [activity, setActivity] = useState<RecentActivityItem[]>([]);
+  const [health, setHealth] = useState<CmsHealthPayload | null>(null);
+  const [healthError, setHealthError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -47,10 +53,30 @@ export default function OverviewScreen() {
     if (isRefresh) setRefreshing(true);
     else setLoading(true);
     setError(null);
+    setHealthError(null);
     try {
-      const res = await cmsApi.getDashboard();
-      setStats(res.data.stats);
-      setActivity(res.data.recentActivity);
+      const [dashResult, healthResult] = await Promise.allSettled([
+        cmsApi.getDashboard(),
+        cmsApi.getHealth(),
+      ]);
+
+      if (dashResult.status === "fulfilled") {
+        setStats(dashResult.value.data.stats);
+        setActivity(dashResult.value.data.recentActivity);
+      } else {
+        throw dashResult.reason;
+      }
+
+      if (healthResult.status === "fulfilled") {
+        setHealth(healthResult.value);
+      } else {
+        setHealth(null);
+        setHealthError(
+          healthResult.reason instanceof Error
+            ? healthResult.reason.message
+            : "Health check unavailable"
+        );
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load dashboard");
     } finally {
@@ -160,6 +186,72 @@ export default function OverviewScreen() {
                 onPress={() => router.push("/manage/testimonials")}
               />
             </View>
+
+            {/* System Health Card (/api/health) */}
+            <Card style={{ marginTop: spacing.lg }}>
+              <View style={styles.rowBetween}>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.sectionTitle}>System Health</Text>
+                  <Text style={styles.sectionSub}>
+                    {health?.latencyMs !== undefined
+                      ? `CMS API responded in ${health.latencyMs}ms`
+                      : healthError || "Checking CMS API, Postgres, and Redis"}
+                  </Text>
+                </View>
+                <Badge
+                  label={
+                    health?.status === "healthy"
+                      ? "Healthy"
+                      : health?.status === "degraded"
+                      ? "Degraded"
+                      : healthError
+                      ? "Offline"
+                      : "Checking"
+                  }
+                  tone={
+                    health?.status === "healthy"
+                      ? "success"
+                      : health?.status === "degraded" || healthError
+                      ? "danger"
+                      : "warning"
+                  }
+                />
+              </View>
+              {health?.checks ? (
+                <View style={styles.healthChecksRow}>
+                  <View style={styles.healthCheckPill}>
+                    <Ionicons
+                      name="server-outline"
+                      size={14}
+                      color={
+                        health.checks.database === "healthy"
+                          ? colors.success
+                          : colors.danger
+                      }
+                    />
+                    <Text style={styles.healthCheckText}>
+                      DB: {health.checks.database}
+                    </Text>
+                  </View>
+                  <View style={styles.healthCheckPill}>
+                    <Ionicons
+                      name="flash-outline"
+                      size={14}
+                      color={
+                        health.checks.cache === "healthy"
+                          ? colors.success
+                          : health.checks.cache === "unconfigured"
+                          ? colors.warning
+                          : colors.danger
+                      }
+                    />
+                    <Text style={styles.healthCheckText}>
+                      Redis: {health.checks.cache}
+                    </Text>
+                  </View>
+                </View>
+              ) : null}
+            </Card>
 
             {admin?.role === "SUPER_ADMIN" && (
               <Card style={{ marginTop: spacing.lg }}>
@@ -274,6 +366,30 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   quickBtnText: { color: colors.text, fontSize: 13, fontWeight: "600" },
+  healthChecksRow: {
+    flexDirection: "row",
+    gap: spacing.sm,
+    marginTop: spacing.md,
+  },
+  healthCheckPill: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 6,
+    backgroundColor: colors.surfaceElevated,
+    borderWidth: 1,
+    borderColor: colors.borderLight,
+    borderRadius: radius.sm,
+    paddingVertical: 8,
+    paddingHorizontal: 10,
+  },
+  healthCheckText: {
+    color: colors.text,
+    fontSize: 12,
+    fontWeight: "600",
+    textTransform: "capitalize",
+  },
   sectionHeader: {
     fontSize: 16,
     fontWeight: "700",

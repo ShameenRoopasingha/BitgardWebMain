@@ -23,6 +23,19 @@ export interface DashboardStats {
   servicesTakenCount?: number;
 }
 
+export type HealthCheckStatus = "healthy" | "degraded" | "unconfigured";
+
+export interface CmsHealthPayload {
+  service: string;
+  status: "healthy" | "degraded" | "rate_limited";
+  timestamp: string;
+  checks?: {
+    database: "healthy" | "degraded";
+    cache: HealthCheckStatus;
+  };
+  latencyMs?: number;
+}
+
 export interface RecentActivityItem {
   id: string;
   action: string;

@@ -7,6 +7,7 @@ import type {
   AdminUser,
   AnalyticsRange,
   BlogPostItem,
+  CmsHealthPayload,
   ContactItem,
   DashboardStats,
   LiveUsersPayload,
@@ -105,6 +106,20 @@ export interface MfaSetupBeginResponse {
 }
 
 export const cmsApi = {
+  // System Health
+  async getHealth(serverUrlOverride?: string): Promise<CmsHealthPayload> {
+    const startedAt = Date.now();
+    const res = await requestJson<CmsHealthPayload>("/api/health", {
+      method: "GET",
+      skipAuth: true,
+      serverUrlOverride,
+    });
+    return {
+      ...res,
+      latencyMs: Date.now() - startedAt,
+    };
+  },
+
   // Auth
   login(email: string, password: string, serverUrlOverride?: string) {
     return requestJson<LoginResponse>("/api/auth/login", {

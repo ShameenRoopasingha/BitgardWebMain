@@ -16,7 +16,7 @@ import { cmsApi } from "../../src/lib/api";
 import { useAuth } from "../../src/lib/auth-context";
 import { setStoredToken } from "../../src/lib/storage";
 import { colors, radius, spacing } from "../../src/lib/theme";
-import type { SiteSettingsItem } from "../../src/lib/types";
+import type { CmsHealthPayload, SiteSettingsItem } from "../../src/lib/types";
 import {
   Badge,
   Card,
@@ -68,8 +68,11 @@ export default function SettingsScreen() {
   const [pwdMfaCode, setPwdMfaCode] = useState("");
   const [pwdBusy, setPwdBusy] = useState(false);
 
-  // Server URL
+  // Server URL & Health
   const [serverInput, setServerInput] = useState(serverUrl);
+  const [checkingHealth, setCheckingHealth] = useState(false);
+  const [healthResult, setHealthResult] = useState<CmsHealthPayload | null>(null);
+  const [healthError, setHealthError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -220,6 +223,22 @@ export default function SettingsScreen() {
     const saved = await updateServerUrl(serverInput);
     setServerInput(saved);
     Alert.alert("Updated", `CMS Server URL set to ${saved}`);
+  };
+
+  const handleTestServerHealth = async () => {
+    setCheckingHealth(true);
+    setHealthError(null);
+    try {
+      const res = await cmsApi.getHealth(serverInput);
+      setHealthResult(res);
+    } catch (err) {
+      setHealthResult(null);
+      setHealthError(
+        err instanceof Error ? err.message : "Unable to reach /api/health"
+      );
+    } finally {
+      setCheckingHealth(false);
+    }
   };
 
   if (loading) {
@@ -475,6 +494,33 @@ export default function SettingsScreen() {
             autoCorrect={false}
           />
           <PrimaryButton
+            title="Test Server Health (/api/health)"
+            variant="secondary"
+            onPress={handleTestServerHealth}
+            loading={checkingHealth}
+          />
+          {healthResult ? (
+            <View style={styles.healthBox}>
+              <View style={styles.rowBetween}>
+                <Text style={styles.healthTitle}>
+                  Status: {healthResult.status.toUpperCase()}
+                </Text>
+                <Badge
+                  label={`${healthResult.latencyMs ?? 0}ms`}
+                  tone={healthResult.status === "healthy" ? "success" : "danger"}
+                />
+              </View>
+              <Text style={styles.helperText}>
+                DB: {healthResult.checks?.database ?? "unknown"} • Redis:{" "}
+                {healthResult.checks?.cache ?? "unknown"}
+              </Text>
+            </View>
+          ) : null}
+          {healthError ? (
+            <Text style={styles.healthErrorText}>{healthError}</Text>
+          ) : null}
+          <View style={{ height: spacing.sm }} />
+          <PrimaryButton
             title="Save Server URL"
             variant="secondary"
             onPress={handleSaveServerUrl}
@@ -543,4 +589,22 @@ const styles = StyleSheet.create({
   },
   backupTitle: { color: colors.warning, fontWeight: "700", fontSize: 13 },
   backupList: { color: colors.text, fontFamily: "monospace", fontSize: 12 },
+  healthBox: {
+    marginTop: spacing.sm,
+    backgroundColor: colors.surfaceElevated,
+    borderRadius: radius.sm,
+    borderWidth: 1,
+    borderColor: colors.borderLight,
+    padding: spacing.md,
+  },
+  healthTitle: {
+    color: colors.text,
+    fontSize: 13,
+    fontWeight: "700",
+  },
+  healthErrorText: {
+    color: "#fca5a5",
+    fontSize: 12,
+    marginTop: spacing.sm,
+  },
 });
