@@ -62,16 +62,18 @@ export const metadata: Metadata = {
     template: "%s | Bitgard Technologies",
   },
   description:
-    "Bitgard Technologies is a Sri Lanka-based commercial software company building offline-first desktop and cloud SaaS platforms for global businesses: Vigil Tour Management & Fleet OS, Bitgard POS + Inventory, and Bitgard HRM.",
+    "Bitgard Technologies builds offline-first desktop and cloud SaaS platforms for chauffeur services, tour operators, and retail businesses across the Middle East, UK, Europe, and USA: Vigil Chauffeur & Tour Fleet OS, Bitgard POS + Inventory, and Bitgard HRM.",
   keywords: [
     "Bitgard Technologies",
-    "Bitgard",
-    "Vigil tour management software",
-    "fleet management software Sri Lanka",
-    "tour operator software",
-    "Bitgard POS software Sri Lanka",
-    "inventory management software",
+    "Vigil chauffeur dispatch software",
+    "tour operator fleet management software",
+    "chauffeur fleet software UAE Dubai",
+    "executive transfer dispatch software UK Europe",
+    "limousine fleet management and billing USA",
+    "multi-currency tour billing and GPS telematics",
+    "vehicle hire management desktop software",
     "offline-first desktop SaaS",
+    "Bitgard POS inventory software",
     "Bitgard HRM payroll software",
   ],
   authors: [{ name: "Bitgard Technologies", url: siteUrl }],
@@ -104,9 +106,9 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     siteName: "Bitgard Technologies",
-    title: "Bitgard Technologies | Dreams Forged in Code",
+    title: "Bitgard Technologies | Chauffeur, Tour Fleet & Retail Operating Systems",
     description:
-      "Bitgard Technologies builds commercial SaaS and offline-first desktop suites: Vigil Tour & Fleet OS, Bitgard POS + Inventory, and Bitgard HRM.",
+      "Commercial desktop and cloud SaaS for chauffeur fleets, tour operators, and retail chains across the Middle East, UK, Europe, and USA: Vigil Fleet OS, Bitgard POS, and Bitgard HRM.",
     images: [
       {
         url: "/opengraph-image",
@@ -118,9 +120,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bitgard Technologies | Dreams Forged in Code",
+    title: "Bitgard Technologies | Chauffeur, Tour Fleet & Retail Operating Systems",
     description:
-      "Bitgard Technologies builds commercial SaaS and offline-first desktop suites: Vigil Tour & Fleet OS, Bitgard POS + Inventory, and Bitgard HRM.",
+      "Offline-first desktop and cloud SaaS for chauffeur services, tour operators, and retail operations worldwide: Vigil Fleet OS, Bitgard POS, and Bitgard HRM.",
     images: ["/twitter-image"],
   },
 };

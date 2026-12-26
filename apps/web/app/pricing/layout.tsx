@@ -10,15 +10,16 @@ import {
 } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Pricing & Plans — Vigil Fleet OS, Bitgard POS & HRM",
+  title: "Pricing & Plans — Vigil Chauffeur & Tour Fleet OS, Bitgard POS & HRM",
   description:
-    "Transparent monthly and annual subscription pricing for Vigil Tour Management & Fleet OS ($21/mo+), Bitgard POS ($29/mo+), and HRM ($2/emp/mo). Instant cryptographic license delivery.",
+    "Transparent USD monthly and annual subscription plans for 10, 25, and 75+ vehicle chauffeur & tour fleets (Vigil from $21/mo), Bitgard POS ($29/mo+), and HRM ($2/emp/mo). Instant global license delivery.",
   path: "/pricing",
   keywords: [
-    "Vigil software pricing",
+    "chauffeur dispatch software pricing",
+    "tour fleet management SaaS pricing",
+    "Vigil Fleet OS pricing",
+    "limousine fleet software subscription plans",
     "Bitgard POS pricing",
-    "tour management SaaS pricing",
-    "fleet software subscription plans",
   ],
 });
 

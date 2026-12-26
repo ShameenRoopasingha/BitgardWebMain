@@ -66,6 +66,18 @@ export function buildPageMetadata({
   };
 }
 
+const GLOBAL_TARGET_AREAS = [
+  { "@type": "Country", name: "United Arab Emirates" },
+  { "@type": "Country", name: "Saudi Arabia" },
+  { "@type": "Country", name: "Qatar" },
+  { "@type": "Country", name: "United Kingdom" },
+  { "@type": "Place", name: "Europe" },
+  { "@type": "Country", name: "United States" },
+  { "@type": "Place", name: "Middle East" },
+  { "@type": "Country", name: "Sri Lanka" },
+  { "@type": "Place", name: "Worldwide" },
+];
+
 export function createOrganizationSchema() {
   const siteUrl = getSiteUrl();
   return {
@@ -77,20 +89,18 @@ export function createOrganizationSchema() {
     alternateName: ["Bitgard"],
     url: siteUrl,
     logo: `${siteUrl}/logo.png`,
-    email: "support@bitgard.com",
+    email: "support@bitgard.tech",
     sameAs: ["https://vigil.bitgard.tech"],
     description:
-      "Bitgard Technologies is a commercial software engineering company in Sri Lanka building offline-resilient desktop and cloud SaaS platforms for global businesses: Vigil Tour Management & Fleet OS (tour itineraries, vehicle hire billing, and live GPS telematics), Bitgard POS + Inventory (offline retail and restaurant POS), and Bitgard HRM (attendance and payroll).",
-    areaServed: [
-      { "@type": "Country", name: "Sri Lanka" },
-      { "@type": "Place", name: "Worldwide" },
-    ],
+      "Bitgard Technologies engineers offline-resilient desktop and cloud SaaS platforms for global chauffeur services, tour operators, and retail businesses across the Middle East, UK, Europe, USA, and worldwide: Vigil Tour Management & Chauffeur Fleet OS, Bitgard POS + Inventory, and Bitgard HRM.",
+    areaServed: GLOBAL_TARGET_AREAS,
     knowsAbout: [
-      "Tour Management Software (Vigil)",
-      "Fleet Management & GPS Telematics (Vigil)",
-      "Point of Sale (Bitgard POS)",
-      "Inventory Management Software (Bitgard POS)",
-      "Human Resource Management (Bitgard HRM)",
+      "Chauffeur Dispatch & Executive Transfer Software (Vigil)",
+      "Tour Operator Itinerary & Fleet Management Software (Vigil)",
+      "Limousine & Vehicle Hire Multi-Currency Billing (Vigil)",
+      "Live Fleet GPS Telematics & Driver Mobile Sync (Vigil)",
+      "Offline Point of Sale & Inventory Management (Bitgard POS)",
+      "Human Resource Management & Payroll (Bitgard HRM)",
       "Offline-First Desktop SaaS",
     ],
     owns: [
@@ -158,9 +168,15 @@ export function createVigilSoftwareSchema() {
     "@type": "SoftwareApplication",
     "@id": `${siteUrl}/products/vigil#software`,
     name: "Vigil Tour Management & Fleet OS",
-    alternateName: ["Vigil", "Vigil Fleet OS", "Vigil Tour Management Platform"],
+    alternateName: [
+      "Vigil",
+      "Vigil Fleet OS",
+      "Vigil Chauffeur & Tour Dispatch Platform",
+      "Vigil Tour Management Platform",
+    ],
     applicationCategory: "BusinessApplication",
-    applicationSubCategory: "Tour Management, Vehicle Hire Billing & Fleet GPS Telematics",
+    applicationSubCategory:
+      "Chauffeur Dispatch, Tour Management, Vehicle Hire Billing & Fleet GPS Telematics",
     operatingSystem: "Windows 10, Windows 11, macOS, Linux, Web",
     softwareVersion: "0.1.2",
     url: `${siteUrl}/products/vigil`,
@@ -170,21 +186,19 @@ export function createVigilSoftwareSchema() {
     image: `${siteUrl}/opengraph-image`,
     screenshot: `${siteUrl}/opengraph-image`,
     description:
-      "Commercial tour operations, chauffeur dispatch, precision billing, itinerary builder, and live GPS fleet telematics software for travel agencies and vehicle rental companies.",
+      "All-in-one chauffeur dispatch, tour operator management, precision multi-currency billing (USD, EUR, GBP, AED), itinerary builder, and live GPS fleet telematics software for 10 to 75+ vehicle fleets across the Middle East, UK, Europe, and USA.",
     disambiguatingDescription:
-      "Vigil is exclusively a Tour Management, Vehicle Hire Billing, and Live GPS Fleet Operations platform by Bitgard. Vigil is not a Human Resource Management (HRM) or payroll system; Bitgard's separate HR product is Bitgard HRM (/products/hrm).",
+      "Vigil is exclusively a Chauffeur Dispatch, Tour Management, Vehicle Hire Billing, and Live GPS Fleet Operations platform by Bitgard. Vigil is not a Human Resource Management (HRM) or payroll system; Bitgard's separate HR product is Bitgard HRM (/products/hrm).",
     featureList: [
-      "Tour itinerary & quotation builder",
-      "Live driver GPS telematics & radar",
-      "Vehicle utilization, maintenance & swap logs",
-      "Multi-currency precision invoicing",
-      "Offline-capable Windows desktop suite with cloud sync",
-      "Metered extra-vehicle scaling per tier",
+      "Chauffeur dispatch & executive transfer scheduling",
+      "Day-by-day tour itinerary & quotation builder",
+      "Live driver GPS telematics, radar & SOS alerts",
+      "Vehicle utilization, preventive maintenance & swap audit logs",
+      "Multi-currency precision invoicing (USD, EUR, GBP, AED, LKR)",
+      "Offline-capable Windows desktop suite with real-time cloud sync",
+      "Metered extra-vehicle scaling for 10, 25, and 75+ vehicle fleets",
     ],
-    areaServed: [
-      { "@type": "Country", name: "Sri Lanka" },
-      { "@type": "Place", name: "Worldwide" },
-    ],
+    areaServed: GLOBAL_TARGET_AREAS,
     publisher: { "@id": `${siteUrl}/#organization` },
     offers: {
       "@type": "AggregateOffer",
@@ -231,10 +245,7 @@ export function createPosSoftwareSchema() {
     url: `${siteUrl}/products/pos`,
     description:
       "High-throughput point of sale and batch inventory management platform with offline SQLite resilience, thermal ESC/POS printing, and multi-store real-time cloud sync.",
-    areaServed: [
-      { "@type": "Country", name: "Sri Lanka" },
-      { "@type": "Place", name: "Worldwide" },
-    ],
+    areaServed: GLOBAL_TARGET_AREAS,
     publisher: { "@id": `${siteUrl}/#organization` },
     offers: {
       "@type": "AggregateOffer",

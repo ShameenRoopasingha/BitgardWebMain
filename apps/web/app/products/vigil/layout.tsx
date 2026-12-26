@@ -8,16 +8,19 @@ import {
 } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Vigil — Tour Management, Fleet Operations & GPS Telematics Software",
+  title: "Vigil — Chauffeur Dispatch, Tour Management & Fleet GPS Telematics OS",
   description:
-    "Run your travel agency or rental fleet with Vigil by Bitgard. Offline Windows desktop suite, tour itineraries, multi-currency billing, vehicle utilization, and live driver GPS sync.",
+    "Run your chauffeur service, executive transfer fleet, or tour agency with Vigil by Bitgard. Built for 10–75+ vehicle fleets across the Middle East (UAE/GCC), UK, Europe, and USA with live GPS radar, multi-currency billing, and driver mobile sync.",
   path: "/products/vigil",
   keywords: [
-    "Vigil tour management software",
-    "fleet management software Sri Lanka",
-    "tour operator billing software",
-    "car rental management desktop app",
-    "live GPS driver tracking",
+    "chauffeur dispatch software",
+    "chauffeur fleet management software UAE Dubai",
+    "executive transfer software UK Europe",
+    "limousine dispatch and billing software USA",
+    "tour operator fleet management software",
+    "multi-currency vehicle hire billing",
+    "live GPS driver tracking app",
+    "Vigil Fleet OS",
   ],
 });
 
