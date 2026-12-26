@@ -13,9 +13,24 @@
 import { prisma } from "./db";
 import { requireCmsAdmin } from "./auth";
 import { revalidatePath, revalidateTag, unstable_cache } from "next/cache";
-import { Prisma } from "@prisma/client";
+import { deleteCacheKeys, Prisma } from "@bitgard/database";
 
 const CACHE_TTL_SECONDS = 60;
+
+async function invalidatePublicWeb(cacheKeys: string[], paths: string[]): Promise<void> {
+    await deleteCacheKeys(...cacheKeys).catch(() => {});
+
+    const webUrl = process.env.NEXT_PUBLIC_WEB_URL?.trim().replace(/\/+$/, "");
+    const secret = process.env.REVALIDATION_SECRET?.trim();
+    if (!webUrl || !secret || paths.length === 0) return;
+
+    await fetch(`${webUrl}/api/revalidate`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ secret, paths }),
+        signal: AbortSignal.timeout(4000),
+    }).catch(() => {});
+}
 
 // =============================================================================
 // SERVICES ACTIONS
@@ -61,6 +76,7 @@ export async function createService(data: ServiceInput) {
     revalidateTag("cms-services");
     revalidateTag("cms-dashboard");
     revalidatePath("/dashboard/services");
+    await invalidatePublicWeb(["web:services:active"], ["/", "/solutions", "/contact"]);
     return service;
 }
 
@@ -72,6 +88,7 @@ export async function updateService(id: string, data: Partial<ServiceInput>) {
     });
     revalidateTag("cms-services");
     revalidatePath("/dashboard/services");
+    await invalidatePublicWeb(["web:services:active"], ["/", "/solutions", "/contact"]);
     return service;
 }
 
@@ -83,6 +100,7 @@ export async function deleteService(id: string) {
     revalidateTag("cms-services");
     revalidateTag("cms-dashboard");
     revalidatePath("/dashboard/services");
+    await invalidatePublicWeb(["web:services:active"], ["/", "/solutions", "/contact"]);
 }
 
 export async function toggleServiceStatus(id: string) {
@@ -99,6 +117,7 @@ export async function toggleServiceStatus(id: string) {
     });
     revalidateTag("cms-services");
     revalidatePath("/dashboard/services");
+    await invalidatePublicWeb(["web:services:active"], ["/", "/solutions", "/contact"]);
     return updated;
 }
 
@@ -150,6 +169,7 @@ export async function createTeamMember(data: TeamMemberInput) {
     revalidateTag("cms-team");
     revalidateTag("cms-dashboard");
     revalidatePath("/dashboard/team");
+    await invalidatePublicWeb(["web:team:active"], ["/", "/about"]);
     return member;
 }
 
@@ -162,6 +182,7 @@ export async function updateTeamMember(id: string, data: Partial<TeamMemberInput
     revalidateTag("cms-team");
     revalidateTag("cms-dashboard");
     revalidatePath("/dashboard/team");
+    await invalidatePublicWeb(["web:team:active"], ["/", "/about"]);
     return member;
 }
 
@@ -173,6 +194,7 @@ export async function deleteTeamMember(id: string) {
     revalidateTag("cms-team");
     revalidateTag("cms-dashboard");
     revalidatePath("/dashboard/team");
+    await invalidatePublicWeb(["web:team:active"], ["/", "/about"]);
 }
 
 export async function toggleTeamMemberStatus(id: string) {
@@ -189,6 +211,7 @@ export async function toggleTeamMemberStatus(id: string) {
     });
     revalidateTag("cms-team");
     revalidatePath("/dashboard/team");
+    await invalidatePublicWeb(["web:team:active"], ["/", "/about"]);
     return updated;
 }
 
@@ -236,6 +259,7 @@ export async function createTestimonial(data: TestimonialInput) {
     revalidateTag("cms-testimonials");
     revalidateTag("cms-dashboard");
     revalidatePath("/dashboard/testimonials");
+    await invalidatePublicWeb(["web:testimonials:active"], ["/", "/case-studies"]);
     return testimonial;
 }
 
@@ -247,6 +271,7 @@ export async function updateTestimonial(id: string, data: Partial<TestimonialInp
     });
     revalidateTag("cms-testimonials");
     revalidatePath("/dashboard/testimonials");
+    await invalidatePublicWeb(["web:testimonials:active"], ["/", "/case-studies"]);
     return testimonial;
 }
 
@@ -258,6 +283,7 @@ export async function deleteTestimonial(id: string) {
     revalidateTag("cms-testimonials");
     revalidateTag("cms-dashboard");
     revalidatePath("/dashboard/testimonials");
+    await invalidatePublicWeb(["web:testimonials:active"], ["/", "/case-studies"]);
 }
 
 export async function toggleTestimonialStatus(id: string) {
@@ -274,6 +300,7 @@ export async function toggleTestimonialStatus(id: string) {
     });
     revalidateTag("cms-testimonials");
     revalidatePath("/dashboard/testimonials");
+    await invalidatePublicWeb(["web:testimonials:active"], ["/", "/case-studies"]);
     return updated;
 }
 
@@ -329,6 +356,7 @@ export async function createProduct(data: ProductInput) {
     revalidateTag("cms-products");
     revalidateTag("cms-dashboard");
     revalidatePath("/dashboard/products");
+    await invalidatePublicWeb(["web:products:active"], ["/", "/products", "/pricing", "/contact", "/sitemap.xml"]);
     return product;
 }
 
@@ -341,6 +369,7 @@ export async function updateProduct(id: string, data: Partial<ProductInput>) {
     revalidateTag("cms-products");
     revalidateTag("cms-dashboard");
     revalidatePath("/dashboard/products");
+    await invalidatePublicWeb(["web:products:active"], ["/", "/products", "/pricing", "/contact", "/sitemap.xml"]);
     return product;
 }
 
@@ -352,6 +381,7 @@ export async function deleteProduct(id: string) {
     revalidateTag("cms-products");
     revalidateTag("cms-dashboard");
     revalidatePath("/dashboard/products");
+    await invalidatePublicWeb(["web:products:active"], ["/", "/products", "/pricing", "/contact", "/sitemap.xml"]);
 }
 
 export async function toggleProductStatus(id: string) {
@@ -368,6 +398,7 @@ export async function toggleProductStatus(id: string) {
     });
     revalidateTag("cms-products");
     revalidatePath("/dashboard/products");
+    await invalidatePublicWeb(["web:products:active"], ["/", "/products", "/pricing", "/contact", "/sitemap.xml"]);
     return updated;
 }
 
@@ -482,11 +513,19 @@ export async function createBlogPost(data: BlogPostInput) {
     revalidateTag("cms-blog");
     revalidateTag("cms-dashboard");
     revalidatePath("/dashboard/blog");
+    await invalidatePublicWeb(
+        ["web:blogs:published", `web:blog:${post.slug}`],
+        ["/blog", `/blog/${post.slug}`, "/sitemap.xml"]
+    );
     return post;
 }
 
 export async function updateBlogPost(id: string, data: Partial<BlogPostInput>) {
     await requireCmsAdmin();
+    const existing = await prisma.blogPost.findUnique({
+        where: { id },
+        select: { slug: true },
+    });
     const post = await prisma.blogPost.update({
         where: { id },
         data: {
@@ -499,24 +538,42 @@ export async function updateBlogPost(id: string, data: Partial<BlogPostInput>) {
     revalidateTag("cms-blog");
     revalidateTag("cms-dashboard");
     revalidatePath("/dashboard/blog");
+    const keys = ["web:blogs:published", `web:blog:${post.slug}`];
+    const paths = ["/blog", `/blog/${post.slug}`, "/sitemap.xml"];
+    if (existing?.slug && existing.slug !== post.slug) {
+        keys.push(`web:blog:${existing.slug}`);
+        paths.push(`/blog/${existing.slug}`);
+    }
+    await invalidatePublicWeb(keys, paths);
     return post;
 }
 
 export async function deleteBlogPost(id: string) {
     await requireCmsAdmin();
+    const existing = await prisma.blogPost.findUnique({
+        where: { id },
+        select: { slug: true },
+    });
     await prisma.blogPost.delete({
         where: { id },
     });
     revalidateTag("cms-blog");
     revalidateTag("cms-dashboard");
     revalidatePath("/dashboard/blog");
+    const keys = ["web:blogs:published"];
+    const paths = ["/blog", "/sitemap.xml"];
+    if (existing?.slug) {
+        keys.push(`web:blog:${existing.slug}`);
+        paths.push(`/blog/${existing.slug}`);
+    }
+    await invalidatePublicWeb(keys, paths);
 }
 
 export async function toggleBlogPostPublish(id: string) {
     await requireCmsAdmin();
     const post = await prisma.blogPost.findUnique({
         where: { id },
-        select: { isPublished: true },
+        select: { isPublished: true, slug: true },
     });
     if (!post) throw new Error("Blog post not found");
 
@@ -530,6 +587,10 @@ export async function toggleBlogPostPublish(id: string) {
     revalidateTag("cms-blog");
     revalidateTag("cms-dashboard");
     revalidatePath("/dashboard/blog");
+    await invalidatePublicWeb(
+        ["web:blogs:published", `web:blog:${post.slug}`],
+        ["/blog", `/blog/${post.slug}`, "/sitemap.xml"]
+    );
     return updated;
 }
 
@@ -687,5 +748,6 @@ export async function upsertSiteSettings(data: {
     });
     revalidateTag("cms-settings");
     revalidatePath("/dashboard/settings");
+    await invalidatePublicWeb(["web:settings:main"], ["/", "/contact", "/about"]);
     return settings;
 }

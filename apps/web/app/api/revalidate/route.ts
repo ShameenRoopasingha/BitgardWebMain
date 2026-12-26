@@ -34,13 +34,21 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ message: "Invalid secret" }, { status: 401 });
         }
 
+        const bodyPaths = Array.isArray(body.paths)
+            ? body.paths.filter((p: unknown): p is string => typeof p === "string" && p.startsWith("/")).slice(0, 20)
+            : [];
         const rawPath = typeof body.path === "string"
             ? body.path
             : request.nextUrl.searchParams.get("path") || "/";
-        const path = rawPath.startsWith("/") ? rawPath : "/";
-        revalidatePath(path);
+        const paths = bodyPaths.length > 0
+            ? bodyPaths
+            : [rawPath.startsWith("/") ? rawPath : "/"];
 
-        return NextResponse.json({ revalidated: true, now: Date.now(), path });
+        for (const p of paths) {
+            revalidatePath(p);
+        }
+
+        return NextResponse.json({ revalidated: true, now: Date.now(), paths });
     } catch {
         return NextResponse.json({ message: "Error revalidating" }, { status: 500 });
     }

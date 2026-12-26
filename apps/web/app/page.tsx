@@ -1,36 +1,58 @@
-"use client";
-
-/**
- * =============================================================================
- * BITGARD HOMEPAGE - REDESIGNED COMMERCIAL SAAS EXPERIENCE
- * =============================================================================
- * 
- * Engineered in strict compliance with the Landing Page Design System:
- * - One clear offer: Commercial retail and fleet operations desktop software
- * - One primary action: "Explore products and subscribe"
- * - Authentic UI screenshots from running software (Vigil and POS)
- * - Geist typography, strict spacing tokens, flat dark surfaces (#000000, #181818)
- * - Mandatory scroll-driven tagline reveal section (B11)
- * - Full objection-handling FAQ and zero-risk commercial licensing terms
- */
-
 import React from "react";
 import { HomepageHero } from "@/components/sections/HomepageHero";
-import { FlagshipProducts } from "@/components/sections/FlagshipProducts";
+import {
+  FlagshipProducts,
+  type FlagshipProductItem,
+} from "@/components/sections/FlagshipProducts";
 import { TaglineReveal } from "@/components/sections/TaglineReveal";
 import { HomepageBenefits } from "@/components/sections/HomepageBenefits";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { HomepageFaq } from "@/components/sections/HomepageFaq";
 import { HomepageCta } from "@/components/sections/HomepageCta";
+import { TestimonialsClient } from "@/components/sections/TestimonialsClient";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { HOMEPAGE_FAQS } from "@/lib/faq-data";
+import {
+  getActiveProducts,
+  getActiveTestimonials,
+  parsePricingTiers,
+  parseStringList,
+} from "@/lib/db";
 import {
   createFaqSchema,
   createPosSoftwareSchema,
   createVigilSoftwareSchema,
 } from "@/lib/seo";
 
-export default function Home() {
+export const revalidate = 60;
+
+export default async function Home() {
+  const [dbProducts, dbTestimonials] = await Promise.all([
+    getActiveProducts(),
+    getActiveTestimonials(),
+  ]);
+
+  const products: FlagshipProductItem[] = dbProducts.map((p) => ({
+    id: p.id,
+    name: p.name,
+    slug: p.slug,
+    tagline: p.tagline,
+    description: p.description,
+    features: parseStringList(p.features),
+    image: p.image,
+    demoUrl: p.demoUrl,
+    pricingTiers: parsePricingTiers(p.pricingTiers),
+  }));
+
+  const testimonials = dbTestimonials.map((t) => ({
+    id: t.id,
+    clientName: t.clientName,
+    clientTitle: t.clientTitle,
+    company: t.company,
+    content: t.content,
+    rating: t.rating,
+  }));
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -48,8 +70,8 @@ export default function Home() {
       {/* 1. Above the fold: Hero Section & Product Showcase Mockup */}
       <HomepageHero />
 
-      {/* 2. Mid page argument: Problem-to-Solution & Flagship Products */}
-      <FlagshipProducts />
+      {/* 2. Mid page argument: Problem-to-Solution & Live DB Flagship Products */}
+      <FlagshipProducts products={products} />
 
       {/* 3. Mandatory Tagline Reveal Section (B11) */}
       <TaglineReveal />
@@ -60,10 +82,15 @@ export default function Home() {
       {/* 5. How It Works (3 Steps) & Engineering Specifications */}
       <HowItWorks />
 
-      {/* 6. Objection Handling: FAQ Section */}
+      {/* 6. Live DB Testimonials (automatically appears when added in CMS) */}
+      {testimonials.length > 0 ? (
+        <TestimonialsClient testimonials={testimonials} />
+      ) : null}
+
+      {/* 7. Objection Handling: FAQ Section */}
       <HomepageFaq />
 
-      {/* 7. Final Action & Risk Reversal Banner */}
+      {/* 8. Final Action & Risk Reversal Banner */}
       <HomepageCta />
     </div>
   );
